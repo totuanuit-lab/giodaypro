@@ -1,0 +1,38 @@
+# Xuất bản GiờDạy Pro lên GitHub Pages – CHỈ đưa các tệp của ứng dụng web (không đưa máy chủ LAN, không đưa dữ liệu)
+name: Xuất bản GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra không có dữ liệu cá nhân trong kho
+        run: |
+          if git ls-files | grep -Ei '(^|/)(DuLieu|SaoLuu|LuuTru)/|tokens\.json$|state.*\.json$|GioDayPro_(DuLieu|saoluu|LuuTru)'; then
+            echo "::error::Phát hiện tệp dữ liệu cá nhân trong kho – hãy xoá khỏi git trước khi xuất bản"; exit 1; fi
+      - name: Gom tệp web
+        run: |
+          mkdir -p _site/icons
+          cp index.html manifest.webmanifest sw.js _site/
+          cp icons/*.png _site/icons/
+          cp Mau_Nhap_LichDay_GioDayPro.xlsx _site/ 2>/dev/null || true
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
