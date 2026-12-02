@@ -1,0 +1,293 @@
+﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
+=================================
+
+★ PHIÊN BẢN 3.0 – CHẠY ONLINE (GITHUB PAGES) & GIA CỐ BẢO MẬT
+   - Mở trực tiếp trên mạng: https://<tên-tài-khoản>.github.io/<tên-kho>/ (xem README.md để xuất bản).
+     Bản online lưu dữ liệu TRONG TRÌNH DUYỆT của từng máy; dùng "Chọn thư mục lưu tự động" (Chrome/Edge máy tính),
+     "Sao lưu ngay" hoặc máy chủ LAN để chuyển dữ liệu giữa các máy. Cài lên màn hình chính để dùng cả khi mất mạng.
+   - Dữ liệu cũ: trên máy cũ bấm "Sao lưu ngay" → mở bản online → "Khôi phục". (Mỗi địa chỉ web có kho lưu trữ riêng.)
+   - Bản công khai KHÔNG còn nhúng dữ liệu mẫu cá nhân; lần đầu mở là dữ liệu trống → nhập thông tin trường/giáo viên
+     tại "Cấu hình hệ thống".
+   - KHOÁ DỮ LIỆU TRÊN MÁY (mới): Cài đặt › Bảo mật › Đặt mật khẩu bảo vệ dữ liệu › tích "Khoá dữ liệu trên máy này".
+     Toàn bộ dữ liệu trong trình duyệt (kể cả ảnh minh chứng, điểm khôi phục) được mã hoá AES-256-GCM, không lưu khoá,
+     mỗi lần mở phải nhập mật khẩu. RẤT NÊN BẬT khi dùng bản online, điện thoại hoặc máy dùng chung.
+     Quên mật khẩu = không mở được dữ liệu đã mã hoá → luôn giữ một bản sao lưu.
+   - Đổi / tắt mật khẩu nay phải nhập mật khẩu hiện tại. Mật khẩu mới tối thiểu 10 ký tự.
+   - Trang được bảo vệ bằng Content-Security-Policy: chỉ các khối mã của ứng dụng (đã băm SHA-256) được chạy, nội dung
+     nhập từ Excel/PDF/sao lưu không thể chèn mã độc; không cho nhúng ứng dụng vào trang khác.
+   - Đồng bộ LAN từ bản online: trình duyệt chỉ cho trang https kết nối máy chủ trên CHÍNH máy đó (http://localhost:8686)
+     và máy chủ phải đặt GDP_ORIGINS=https://<tên-tài-khoản>.github.io. Điện thoại vẫn mở thẳng http://<IP-máy-tính>:8686.
+
+1) DÙNG NGAY TRÊN 1 MÁY (không cần mạng)
+   - Bấm đúp index.html → mở bằng Chrome hoặc Edge.
+   - Vào "Dữ liệu, sao lưu & đồng bộ" → "Chọn thư mục lưu tự động trên ổ cứng"
+     (VD: D:\GioDayPro hoặc thư mục OneDrive/Google Drive). Từ đó mọi thay đổi được ghi ra
+     GioDayPro_DuLieu.json và mỗi ngày một bản trong SaoLuu\.
+
+2) DÙNG CHUNG MÁY TÍNH + ĐIỆN THOẠI + MÁY TÍNH BẢNG (cùng wifi / mạng LAN)
+   - Giải nén cả thư mục này vào ổ cứng máy tính (VD: D:\GioDayPro).
+   - Lần đầu: bấm chuột phải MoTuongLua_ChayQuyenAdmin.bat → Run as administrator
+     (mở cổng 8686 để điện thoại kết nối được; wifi phải để chế độ Private/Riêng tư).
+   - Mỗi lần dùng: bấm đúp ChayMayChu_Windows.bat (có Python thì dùng Python,
+     không có thì tự dùng PowerShell sẵn có của Windows). Cửa sổ đen hiện địa chỉ, ví dụ
+         http://192.168.1.10:8686
+   - Trên máy tính: mở http://localhost:8686
+     Trên điện thoại/iPad: mở địa chỉ trên bằng Safari/Chrome (hoặc quét mã QR trong mục
+     "Dữ liệu, sao lưu & đồng bộ"), rồi Chia sẻ → "Thêm vào Màn hình chính".
+   - BẢO MẬT – MÃ PIN: cửa sổ đen hiện "MÃ PIN GHÉP NỐI THIẾT BỊ" (6 số, đổi mỗi lần chạy).
+     Lần đầu mở trên điện thoại/máy khác, ứng dụng hỏi mã PIN → nhập 1 lần, thiết bị được cấp khoá
+     riêng và nhớ mãi. Người lạ cùng wifi không có PIN thì không đọc/ghi được dữ liệu.
+     Nhập sai 5 lần bị khoá 5 phút. Thu hồi tất cả thiết bị: xoá tệp DuLieu\tokens.json.
+     Muốn PIN cố định: đặt biến môi trường GDP_PIN (VD: set GDP_PIN=246810 trước khi chạy).
+     v3: máy chủ chỉ lưu MÃ BĂM của khoá thiết bị; xem/thu hồi: python GioDayPro_MayChu.py --devices / --revoke-all.
+     v3: mở index.html bằng bấm đúp (file://) cũng phải nhập PIN một lần (trước đây được miễn – dễ bị lợi dụng).
+     v3: máy chủ từ chối địa chỉ/tên miền lạ (chống tấn công DNS rebinding) – nếu mở bằng tên máy riêng, đặt GDP_HOSTS.
+   - Đồng bộ lần đầu mà cả máy và máy chủ đều có dữ liệu: ứng dụng hỏi "Dùng dữ liệu máy chủ /
+     Gửi dữ liệu máy này / Gộp hai bên" – không tự trộn để tránh nhân đôi.
+   - Khôi phục bản sao lưu kiểu "Thay thế", khôi phục điểm khôi phục, xoá toàn bộ, đóng năm học:
+     các máy khác sẽ nhận nguyên bản mới (không làm "sống lại" dữ liệu đã xoá).
+   - Hai máy cùng sửa một mục: ứng dụng gộp THEO TỪNG TRƯỜNG (máy A sửa ghi chú, máy B sửa
+     phòng → giữ cả hai); chỉ khi cùng sửa một trường mới giữ bản mới hơn và báo xung đột.
+     Cài đặt, logo, biểu mẫu sửa ở 2 máy khác nhau cũng được gộp. Giờ ghi nhận lấy theo đồng hồ
+     máy chủ, máy chạy sai giờ không còn "luôn thắng". Máy chủ bận → tự thử lại, giãn cách dần.
+   - Ảnh minh chứng không còn dùng (quá 7 ngày) được chuyển vào DuLieu\Anh\_Rac (không xoá hẳn).
+   - Dữ liệu được lưu cứng trong thư mục DuLieu\ cạnh máy chủ:
+         state.json (dữ liệu), Anh\ (ảnh minh chứng), SaoLuu\ (90 bản sao lưu tự động),
+         LuuTru\ (gói lưu trữ các năm học).
+   - Các máy tự đồng bộ sau mỗi lần sửa (khoảng 4 giây) và mỗi 1,5 phút. Nếu 2 máy cùng sửa
+     một mục, ứng dụng giữ bản sửa sau cùng và ghi lại "xung đột" để bạn chọn lại.
+   - Điện thoại mang ra ngoài vẫn xem/sửa được trong phiên đang mở; về lại wifi sẽ tự đồng bộ.
+
+3) CUỐI NĂM HỌC
+   Mục "Dữ liệu, sao lưu & đồng bộ" → Đóng gói & chuyển năm học:
+   1. Tải gói lưu trữ  2. Sổ tổng hợp Excel  3. Báo cáo năm A4  4. Kết thúc năm học & làm mới.
+   Chỉ đóng được năm học ĐÃ KẾT THÚC; phải gõ lại tên năm học (VD 2025-2026) để xác nhận.
+   Dữ liệu năm cũ nằm trong Kho lưu trữ – xem, xuất Excel, khôi phục bất cứ lúc nào.
+
+4) HỒ SƠ TRÌNH KÝ / THANH TOÁN
+   - Công tác phí → chọn đợt → "Hồ sơ thanh toán": Giấy đề nghị thanh toán + Bảng kê +
+     Phụ lục minh chứng (1/2/4 ảnh mỗi trang A4). In/Lưu PDF, Word (.doc) hoặc Excel.
+   - Bảng kê giờ dạy → "Hồ sơ trình ký / thanh toán": bảng kê (A. giảng dạy + B. công việc
+     quy đổi), bảng thanh toán vượt giờ (nhập đơn giá tiết vượt trong Cài đặt).
+   - Bảng kê giờ: mỗi buổi dạy/công việc chỉ thuộc 1 học kỳ (công việc tính theo ngày hoàn thành,
+     số tiết kê khai theo ngày kết thúc) → Cả năm = HK I + HK II, không cộng trùng.
+     Mặc định "Tính đến hôm nay": buổi đã xếp lịch nhưng chưa dạy hiện riêng, không đưa vào bảng kê.
+     Nhãn "TỪ … ĐẾN …" in đúng khoảng ngày thực có dữ liệu.
+   - Báo cáo thống kê: gói gọn trên 1–2 trang A4, chọn "Tiết kiệm giấy".
+
+   - KHOÁ CHỨNG TỪ: chuyển đợt công tác phí sang "Đã nộp" → cấp số chứng từ CTP-năm-số thứ tự
+     (đánh lại từ 001 mỗi năm dương lịch) và KHOÁ đợt: không đổi tên, tính lại, xoá được.
+     Cần sửa: bấm "Điều chỉnh…", ghi lý do → sửa → "Khoá lại"; ứng dụng ghi lần điều chỉnh,
+     ngày, lý do và chênh lệch tiền, in kèm trên bảng kê. Nút "Lịch sử" xem ai/khi nào sửa gì.
+   - Không lập được đợt mới khi còn buổi dạy ở địa điểm chưa có định mức; không nộp được đợt
+     khi còn buổi thiếu định mức. Đợt vắt qua 31/12 được cảnh báo và có nút "Tách theo năm".
+   - Định mức: ghi "Căn cứ" (số quyết định / quy chế chi tiêu nội bộ) – in lên bảng kê.
+   - Nhập lại tệp Excel công tác phí: nhận diện trùng theo từng dòng (ngày + nơi đến + số tiền),
+     đổi tên sheet cũng không nhập trùng.
+
+4b) BÁO CÁO CÔNG VIỆC CUỐI THÁNG (menu "Báo cáo công việc tháng")
+   - Chọn tháng → ứng dụng tự lập theo mẫu BCCV của Bộ môn:
+       1. Kết quả tháng: từng học phần đã dạy (tiết từ–đến, ngày, phòng, đã kết thúc HP chưa,
+          x/tổng tiết), công việc quy đổi hoàn thành trong tháng, việc thường xuyên, chuẩn bị
+          đề cương cho học phần bắt đầu tháng sau; dòng tổng tiết theo từng lớp.
+       2. Tự đánh giá / Bộ môn xếp loại.
+       3. Kế hoạch tháng sau: lịch dạy từng lớp, ngày hoàn thành, "tiếp tục T..", thi kết thúc HP.
+   - Sửa trực tiếp mọi ô, thêm/xoá/đổi thứ tự dòng. "Sinh lại tự động" cập nhật các dòng ⟳
+     theo lịch mới nhưng giữ nguyên dòng bạn tự thêm. Tổng tiết luôn tự cộng lại từ các dòng.
+   - Tự kiểm tra: ngày không tồn tại (VD 31/11), tổng tiết lệch, dòng tổng ghi sai tháng.
+   - "Tải Word (.docx)": điền thẳng vào mẫu Word của Bộ môn, tên tệp BCCV.T10.2026.NguyenAn.docx.
+     Có thể chọn mẫu Word khác của trường. "In / PDF": 1–2 trang A4 dọc.
+   - "Chốt báo cáo" để khoá sau khi nộp. Tiêu đề, người ký sửa tại Cấu hình hệ thống › Biểu mẫu.
+
+5) CÔNG VIỆC QUY ĐỔI RA TIẾT
+   Soạn chương trình khung, ôn tập bồi dưỡng, hướng dẫn thực tập doanh nghiệp, NCKH,
+   sáng kiến kinh nghiệm, ra đề/chấm/coi thi, chủ nhiệm, tuyển sinh…
+   Căn cứ: Thông tư 05/2026/TT-BGDĐT (hiệu lực 12/02/2026, thay TT 07/2017/TT-BLĐTBXH); nhiệm vụ
+   đã được chi trả riêng thì không quy đổi thành tiết. Giấy đề nghị thanh toán theo Mẫu 05-TT
+   kèm Thông tư 99/2025/TT-BTC (thay TT 200/2014 từ 01/01/2026).
+   Định mức mặc định chỉ để tham khảo – sửa theo quy chế chi tiêu nội bộ của trường tại
+   "Công việc quy đổi tiết" → "Danh mục & định mức".
+
+0) NÂNG CẤP PHIÊN BẢN MỚI (GIỮ NGUYÊN DỮ LIỆU)
+   - Giải nén gói mới, CHÉP ĐÈ toàn bộ tệp vào đúng thư mục đang dùng (chọn "Thay thế"). Từ v3 tệp ứng dụng
+     tên là index.html – có thể xoá tệp cũ GioDayPro_QuanLyGiangDay.html (máy chủ LAN tự ưu tiên index.html). KHÔNG xoá thư mục DuLieu (máy chủ LAN lưu dữ liệu ở đó).
+   - Dữ liệu trong trình duyệt và thư mục DuLieu không bị ảnh hưởng. Lần mở đầu tiên bản mới tự tạo
+     điểm khôi phục "Trước khi nâng cấp …" (Dữ liệu, sao lưu & đồng bộ › Điểm khôi phục).
+   - Mở bằng CÙNG trình duyệt như trước (Chrome/Edge). Nên bấm "Sao lưu ngay" trước khi chép đè.
+
+4h) SINH LỊCH TỰ ĐỘNG – CẢ NGÀY
+   - Chọn Buổi = "Cả ngày": mỗi ngày tự tách 2 buổi riêng – sáng (mặc định 4 tiết) và chiều
+     (4 tiết, sửa được), tiết nối tiếp: sáng t.1–4, chiều t.5–8, buổi sau t.9–12… đến hết tổng tiết.
+   - "Buổi đầu tiên (tiết)" để trống = như thường; nhập 5 nếu buổi đầu dạy 5 tiết.
+   - Mặc định bỏ qua buổi đã có lịch dạy / tập huấn và ngày nghỉ lễ, dồn tiết sang buổi kế tiếp.
+     "Xem trước" liệt kê từng buổi và các buổi bị bỏ qua.
+   - Buổi "Cả ngày" cũ (bản trước sinh sai): Đối soát hoặc mở buổi → "Tách sáng / chiều", tự đánh
+     lại tiết các buổi sau.
+
+4i) BUỔI TỐI
+   - Buổi dạy có thêm lựa chọn "Tối" (mặc định 18:00–21:00, sửa ở Cài đặt → Giờ buổi tối).
+   - Sinh lịch tự động: Sáng / Chiều / Tối / Cả ngày (sáng+chiều) / Chiều + tối / Sáng + tối /
+     Sáng + chiều + tối. Mỗi buổi nhập số tiết riêng (tối mặc định 3), tiết nối tiếp liên tục,
+     VD Chiều + tối: chiều t.1–4, tối t.5–7, buổi sau t.8–11…
+   - TKB tuần tự hiện hàng "Tối" khi tuần có buổi tối. Nhập Excel/PDF: cột Buổi ghi "Tối".
+   - Buổi tối tính 1 buổi công tác phí như sáng/chiều; xuất lịch .ics đúng giờ tối.
+
+4j) ĐỐI SOÁT – KHẢO THÍ: TỰ CẬP NHẬT · BỎ QUA CẢNH BÁO CŨ
+   - Đối soát tự kiểm tra lại mỗi khi dữ liệu thay đổi (sửa/thêm/xoá buổi, đánh lại tiết, đồng bộ,
+     khôi phục). Có nút "Kiểm tra lại" và giờ kiểm tra gần nhất; cảnh báo đã xử lý xong sẽ biến mất
+     kèm thông báo "✓ Đã xử lý xong…". Số trên menu luôn khớp.
+   - Hổng tiết: ghi rõ chỗ hổng nằm giữa buổi nào (VD t.54–57 sau buổi 05/11, trước buổi 12/11).
+     Nút "Thêm buổi t.54–57" mở sẵn buổi dạy điền tiết; nút "Đánh lại tiết" nếu do đánh số sai.
+     "Xem n buổi" mở các buổi hai bên chỗ hổng; ở danh sách có liên kết "← về Đối soát".
+   - Buổi "Dạy thay" (lớp vẫn học) và buổi "Đụng lịch / Nghỉ phép" chưa có buổi bù vẫn giữ chỗ các
+     tiết trong chuỗi – không báo Hổng tiết; buổi đụng lịch/nghỉ được nhắc ở mục "chưa có lịch dạy bù".
+   - "Bỏ qua" từng cảnh báo, hoặc "Bỏ qua cả nhóm": không hiện nữa, không tính vào số trên menu.
+   - "Chỉ đối soát dữ liệu từ ngày" / "Bỏ qua các năm học trước": ẩn mọi cảnh báo của dữ liệu cũ đã
+     hạch toán. Dữ liệu không bị xoá.
+   - Mục "Đã bỏ qua (n)" cuối trang: xem lại và bấm "Hiện lại" khi cần. Thiết lập đồng bộ qua LAN.
+
+4g) TẬP HUẤN & SỰ KIỆN PHÁT SINH TRONG THÁNG
+   - Menu "Tập huấn & sự kiện" hoặc nút "+ Tập huấn" ở Thời khóa biểu / Báo cáo công việc tháng:
+     nội dung, loại (tập huấn, hội thảo, họp, coi/chấm thi…), ngày (có thể nhiều ngày), buổi/giờ,
+     đơn vị tổ chức, địa điểm, vai trò, số QĐ/giấy mời, minh chứng (giấy mời, danh sách ký, ảnh).
+     Nhiều buổi lẻ ngày (VD 3 buổi = 1,5 ngày): Ngày 18/11, Đến ngày 19/11, Bắt đầu từ Sáng,
+     Kết thúc ngày cuối vào Buổi sáng → ứng dụng tính 3 buổi (sáng+chiều 18/11, sáng 19/11).
+   - Tính giờ tuỳ từng buổi: tích "được tính giờ" + số tiết quy đổi → vào phần B bảng kê giờ
+     và tổng tiết báo cáo tháng; không tích → chỉ ghi vào báo cáo, không tính giờ.
+   - Hiện trên thời khóa biểu (khung viền đứt). Trùng buổi dạy → hỏi ghi buổi dạy là "Đụng lịch"
+     (trừ giờ, nhắc dạy bù).
+   - Báo cáo tháng đã lập trước vẫn TỰ BỔ SUNG buổi tập huấn nhập sau (buổi đã diễn ra → mục 1;
+     buổi đã có lịch của tháng sau → mục 3 kế hoạch). Lịch dạy đổi sau khi lập báo cáo → nhắc
+     "Sinh lại tự động".
+
+4f) XOÁ / SỬA BUỔI DẠY – TỰ ĐÁNH LẠI SỐ TIẾT
+   - Xoá buổi: hộp thoại xem trước các buổi sau sẽ đổi tiết (cũ → mới), mặc định tích "Tự động đánh
+     lại số tiết các buổi sau" – giữ nguyên số tiết mỗi buổi, tiết liên tục từ 1. Báo học phần còn
+     thiếu bao nhiêu tiết để thêm buổi / dạy bù.
+   - Thêm buổi xen giữa hoặc sửa số tiết một buổi → hỏi đánh lại tiết các buổi sau.
+   - Học phần › "Đánh lại số tiết theo trình tự": sửa toàn bộ học phần một lần.
+   - Buổi thuộc đợt công tác phí ĐÃ NỘP không bị tự đổi (và không xoá được) – lập bản điều chỉnh đợt.
+     Buổi nghỉ phép / đụng lịch đứng ngoài chuỗi tiết, lấy theo tiết của buổi dạy bù.
+
+4e) HỌC PHẦN & LỚP – ĐỒNG BỘ VỚI CÁC PHÂN HỆ
+   - Học phần mới (chưa có buổi dạy) hiện ngay ở: bộ lọc lớp/học phần của Buổi dạy, Thời khóa biểu,
+     Minh chứng, Minh chứng lịch tháng, Sổ tay GV, dự báo giờ. Trên thẻ học phần có "Sinh lịch" /
+     "Thêm buổi" (tự lấy địa điểm, phòng của học phần).
+   - Khi lưu: kiểm tra mã lớp (VD 04THA2), năm học (tự sửa 2026-27 → 2026-2027), chặn thêm học phần
+     trùng (cùng lớp, cùng tên, cùng năm học). Tên học phần được chuẩn hoá để khớp bảng kê CTP/Excel.
+   - Lớp đã có danh sách học sinh ở học phần khác → học phần mới tự chép danh sách.
+   - Đổi địa điểm / phòng của học phần → hỏi cập nhật các buổi chưa dạy (và buổi đã dạy chưa kê CTP).
+   - Xoá học phần: chặn nếu buổi dạy đã nằm trong đợt CTP đã nộp; tạo điểm khôi phục trước khi xoá.
+   - Đối soát / Học phần & lớp báo lỗi đồng bộ (học phần trùng, sai năm học, buổi lệch tên, buổi
+     không thuộc học phần) → nút "Đồng bộ học phần" sửa tự động.
+
+4d) NẠP DỮ LIỆU TỪ TỆP (EXCEL / PDF) – KIỂM SOÁT TRƯỚC KHI NHẬP
+   - Menu "Nạp dữ liệu từ tệp (Excel/PDF)": kéo thả tệp, ứng dụng tự nhận loại:
+       • Lịch dạy theo MẪU EXCEL (nút "Tải mẫu Excel nhập lịch dạy" – có danh sách chọn lớp,
+         học phần, buổi, địa điểm, phương tiện).
+       • Bảng kê giờ dạy: PDF xuất từ Word/Excel (có chữ) hoặc tệp Excel.
+       • Bảng kê công tác phí (Excel).   • TKB dạng PDF có chữ.
+   - Kiểm tra từng ô: ngày có tồn tại (bắt lỗi 31/11), buổi, mã lớp, tiết là số – tiết đến ≥ tiết từ –
+     các buổi nối tiếp không chồng tiết, không vượt tổng tiết học phần, địa điểm có trong danh mục,
+     trùng dòng trong tệp, đụng lịch / trùng tiết với dữ liệu đã có; bảng kê giờ: tổng tiết × hệ số =
+     quy đổi, LT + TH = tổng, ngày bắt đầu/kết thúc, dòng Cộng, năm học, bằng chữ; công tác phí:
+     ăn + đi lại + lưu trú = thành tiền, dòng CỘNG, số tiền bằng chữ, nơi đến.
+   - TỆP HỢP LỆ: hiện bảng xem trước → "Nhập … dòng vào hệ thống" (tự tạo điểm khôi phục trước).
+     Dòng đã có trong hệ thống tự bỏ qua (nạp lại cùng tệp không bị nhân đôi).
+   - TỆP CÓ LỖI: KHÔNG nhập dòng nào. Danh sách chỉ rõ vị trí (VD LichDay!A5, hoặc "trang 1, dòng 30"
+     với PDF) và nội dung sai. "Tải tệp báo lỗi": bản sao tệp Excel với ô sai tô ĐỎ, ô cần lưu ý tô
+     VÀNG, ghi chú tại ô và cột "LỖI CẦN SỬA". Sửa tệp gốc rồi nạp lại.
+   - PDF dạng ảnh scan (không có chữ): ứng dụng báo không nhập tự động được và đề nghị dùng làm minh
+     chứng lịch tháng.
+
+4c) MINH CHỨNG LỊCH THÁNG
+   - Nhận TKB theo tháng: chỉ cần gắn ẢNH LỊCH THÁNG MỘT LẦN. Cách 1: Buổi dạy › "Minh chứng lịch
+     tháng" → chọn tháng, tích các lớp có trên ảnh, chọn ảnh/PDF. Cách 2: mở 1 buổi bất kỳ, thả ảnh
+     vào, để mặc định "Ảnh TKB tháng … dùng chung cho mọi buổi của lớp".
+   - Ảnh tự áp cho mọi buổi của các lớp đó trong tháng, kể cả buổi nhập thêm sau này.
+   - Buổi dạy thêm / đổi lịch không có trên TKB tháng: tích "Buổi ngoài TKB tháng" → cần minh chứng
+     riêng (tin nhắn Zalo…). Buổi dạy bù dùng ảnh TKB bổ sung.
+   - Cùng một ảnh chỉ lưu một lần. Kho minh chứng › "Gộp ảnh trùng" gộp các minh chứng cũ đã lỡ
+     gắn lặp lại cho từng buổi và giải phóng dung lượng.
+   - Danh sách buổi dạy có thêm ô lọc theo học phần.
+
+5) ĐỤNG LỊCH · NGHỈ PHÉP · DẠY THAY · DẠY BÙ
+   - Mở buổi dạy › "Tình trạng buổi dạy": Đụng lịch / Nghỉ phép / GV khác dạy thay / Huỷ buổi,
+     ghi số đơn – quyết định, lý do, tên GV dạy thay. Nhiều ngày một lúc: Buổi dạy hoặc
+     Thời khóa biểu › "Nghỉ / dạy bù" › chọn từ ngày – đến ngày, lớp, tình trạng › Áp dụng.
+   - Buổi đó hiện gạch ngang + nhãn trên TKB, và TỰ ĐỘNG TRỪ khỏi: bảng kê giờ, báo cáo công
+     việc tháng, công tác phí (đợt mới), dự báo giờ. Đã kê CTP rồi thì Đối soát báo để điều chỉnh.
+   - Bảng kê giờ: cột Ghi chú ghi cụ thể "Trừ 8 tiết: 07/10 t.14–17 (Nghỉ phép, đơn…; bù 21/11);
+     14/10 t.30–33 (Nguyễn Văn An dạy thay)" và thêm mục C liệt kê từng buổi không tính.
+   - Dạy bù: nút "Lên lịch dạy bù (TKB bổ sung)…" → chọn ngày, buổi, phòng; buổi bù có nhãn "Bù",
+     giữ đúng số tiết, được tính giờ khi đã dạy. Đính kèm ảnh TKB bổ sung (loại minh chứng
+     "TKB bổ sung / dạy bù"). Dạy thay thì lớp đã học nên không bắt buộc dạy bù.
+   - "In TKB bổ sung & buổi nghỉ" theo tháng: lịch dạy bù + danh sách buổi không trực tiếp dạy.
+   - Đối soát › đụng lịch: nút "Xử lý đụng lịch" chọn buổi thầy dạy, buổi kia ghi đụng lịch /
+     dạy thay rồi lên lịch bù ngay. Đối soát nhắc buổi nghỉ chưa có lịch bù, buổi bù chưa có
+     minh chứng, nghỉ phép chưa ghi số đơn, dạy thay chưa ghi tên GV.
+   - Điểm danh / sổ tay GV: buổi GV khác dạy thay vẫn giữ (lớp vẫn học); buổi nghỉ, huỷ bị bỏ.
+
+5a) GIỜ CHUẨN, KẾ HOẠCH, HẠN NỘP, TRÌNH KÝ
+   - Mỗi buổi có loại giờ Lý thuyết / Thực hành / Tích hợp (mặc định theo học phần; phòng "TH…"
+     là thực hành). Bảng kê giờ in đúng cột LT / TH. Cài đặt › "Giờ chuẩn…": hệ số theo loại giờ,
+     sĩ số chuẩn (LT 35, TH 18 – TT 05/2026) và bảng hệ số sĩ số theo quy chế chi tiêu nội bộ.
+   - Công việc quy đổi theo luồng: Đề xuất → Được giao (ghi số QĐ) → Hoàn thành (có minh chứng)
+     → Được duyệt (người duyệt, ngày duyệt). Chỉ việc Hoàn thành/Được duyệt mới được tính.
+     Đánh dấu "Đã nhận thù lao" → tự loại khỏi phần B bảng kê (TT 05/2026).
+   - Bảng kê giờ dạy › "Kế hoạch & dự báo": số tiết phân công (sửa được), đã dạy, đã xếp lịch,
+     chưa xếp, dự báo cuối năm và dự báo vượt/thiếu giờ, biểu đồ theo tháng.
+     Buổi hôm nay chỉ tính "đã dạy" sau giờ kết thúc buổi.
+   - Tổng quan › "Hạn nộp sắp tới": báo cáo tháng, bảng kê CTP, bảng kê giờ HK, sổ tay GV mỗi
+     học phần, hạn công việc được giao. "Lịch hạn nộp…" để sửa quy tắc, thêm hạn riêng, tải
+     tệp .ics nhắc lịch trên điện thoại.
+   - "Trình ký…" (đợt CTP, bảng kê giờ): ghi trình ai, ngày nào, bị trả lại vì sao, đã ký,
+     nộp kế toán; chụp/đính kèm bản đã ký đóng dấu.
+   - Công tác phí: ô "Đối chiếu năm tài chính" (đã đề nghị / đã nhận / còn phải thu). Khi chuyển
+     đợt sang "Đã nhận tiền" ứng dụng hỏi số tiền thực nhận để theo dõi chênh lệch.
+   - Tiền làm tròn ở từng dòng (đến đồng/trăm/nghìn đồng – chọn trong Cài đặt). Đọc số tiền
+     bằng chữ đúng cả với số rất lớn (nghìn tỷ…).
+
+5c) PDF, BẢO MẬT
+   - Cài đặt › "Xuất văn bản": trên iPhone/iPad/Firefox ứng dụng tự tạo tệp PDF (mỗi trang
+     đúng chiều ngang/dọc) thay cho hộp thoại In; có thể chọn luôn tạo PDF.
+   - Mã PIN mở ứng dụng (từng máy): tự khoá sau 1–30 phút không dùng; sai 5 lần phải chờ.
+   - Mật khẩu bảo vệ dữ liệu: mã hoá AES-256-GCM dữ liệu đồng bộ qua LAN, dữ liệu lưu trên máy
+     chủ, ảnh minh chứng, bản sao lưu, gói lưu trữ năm, tệp lưu tự động. Đặt CÙNG mật khẩu trên
+     mọi máy; máy chưa có mật khẩu sẽ được hỏi khi mở dữ liệu. QUÊN MẬT KHẨU = KHÔNG MỞ ĐƯỢC
+     bản sao lưu đã mã hoá – hãy ghi lại nơi an toàn.
+   - Sao lưu có dữ liệu học sinh mà chưa đặt mật khẩu: ứng dụng nhắc trước khi xuất tệp.
+
+5b) ĐIỀU KIỆN DỰ THI THEO KHOÁ TUYỂN SINH (Sổ tay GV › Cấm thi › "Quy tắc dự thi…")
+   - Hai bộ quy tắc sẵn: khoá tuyển trước 10/11/2026 (quy chế cũ) và từ 10/11/2026 (TT 79/2026).
+     Sửa ngưỡng nghỉ LT, TH, điểm TB tối thiểu, căn cứ cho đúng quy chế của trường.
+   - Nhập ngày tuyển sinh từng lớp → ứng dụng tự chọn bộ quy tắc. Buổi phòng "TH…" = thực hành.
+   - Số bài kiểm tra bắt buộc (Cài đặt hoặc từng học phần): thiếu bài → "chưa đủ điều kiện,
+     cần kiểm tra bù". Cảnh báo sớm học sinh sắp vượt ngưỡng nghỉ.
+   - Cài đặt › "Năm học & học kỳ": sửa ngày đầu/cuối HK I, HK II dùng chung toàn ứng dụng.
+   - Đổi mã lớp (Học phần & lớp): hỏi đổi cho toàn lớp → cập nhật minh chứng, nội dung công tác
+     phí, ngày tuyển sinh. Đổi tên/gộp địa điểm cập nhật dây chuyền; không xoá được địa điểm đang dùng.
+
+6) DANH SÁCH HỌC SINH – NHẬP/XUẤT EXCEL HÀNG LOẠT
+   Sổ tay giáo viên → Danh sách HS:
+   - "Tải form mẫu": tệp Excel có sẵn cột TT | MSSV | Họ đệm | Tên | Ngày sinh | Giới tính | SĐT | Ghi chú.
+   - "Nhập từ Excel": đọc form mẫu, tệp của phòng Đào tạo, mẫu Sổ tay GV (STGV.xlsx), .xls, .csv.
+     Tự tìm dòng tiêu đề, tự tách Họ đệm/Tên, chuẩn hoá ngày sinh, báo dòng trùng/sai trước khi nhập.
+     Nhiều lớp một lần: mỗi lớp một trang tính đặt tên theo mã lớp (VD 04THA2, 04THA4).
+     Cách nhập: Gộp (thêm mới + cập nhật theo MSSV) hoặc Thay thế toàn bộ; áp dụng cho mọi học phần của lớp.
+   - "Xuất danh sách lớp" / "Xuất tất cả lớp": cùng định dạng form mẫu → sửa rồi nhập lại được.
+   - "Xuất sổ tay (mẫu trường)": điền thẳng vào mẫu STGV.xlsx của trường (điểm danh + bảng điểm),
+     giữ nguyên khung kẻ, tự thêm dòng khi lớp quá 31 học sinh.
+
+7) CẤU HÌNH HỆ THỐNG (menu "Cấu hình hệ thống")
+   - Đơn vị & logo: sửa tên trường, cơ quan chủ quản, khoa/bộ môn, chức danh ký; tải logo trường
+     (hiện ở menu, bìa sổ tay và tuỳ chọn trên tiêu đề văn bản).
+   - Tiêu đề văn bản: dòng trái/phải, dòng ngày tháng, phông chữ, cỡ chữ dùng chung cho mọi mẫu in.
+   - Biểu mẫu in ấn: sửa tên văn bản, dòng phụ, "Kính gửi", dòng thông tin, ghi chú, phần ký tên
+     (thêm/bớt/đổi thứ tự người ký) cho từng mẫu: bảng kê CTP, giấy đề nghị thanh toán, bảng kê giờ,
+     bảng thanh toán vượt giờ, báo cáo thống kê, lịch dạy, điểm danh, bảng điểm, cấm thi, phụ lục.
+     Xem trước ngay bằng dữ liệu thật, bấm "In thử".
+   - Bìa sổ tay: dòng đầu trang, logo, tên sổ, các dòng thông tin, dòng cuối, kiểu viền.
+   - Biến tự điền: {truong} {coquan} {bomon} {truongbomon} {giaovien} {lop} {hocphan} {namhoc}
+     {sotc} {sotiet} {siso} {tinh} {dd}/{mm}/{yyyy} … ; định dạng **đậm** *nghiêng* __gạch chân__.
+   - Sao chép cấu hình: xuất tệp cấu hình gửi đồng nghiệp cùng trường để dùng chung biểu mẫu.
