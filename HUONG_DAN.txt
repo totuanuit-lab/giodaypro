@@ -1,6 +1,13 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.1 – XUẤT PDF TỔNG HỢP MINH CHỨNG
+   - Kho minh chứng › "Xuất PDF tổng hợp": chọn một hay nhiều tháng (có nút "năm học hiện tại"), lọc theo lớp,
+     loại minh chứng, chất lượng ảnh (Cao / Tiêu chuẩn / Tiết kiệm để gửi Zalo).
+   - Tệp PDF gồm: trang bìa + mục lục đánh mã MC01, MC02…, danh sách buổi dạy chưa có minh chứng (tuỳ chọn),
+     rồi mỗi ảnh minh chứng một trang có dòng tiêu đề (mã, loại, tháng, lớp, khoảng ngày, số buổi chứng minh).
+     Ảnh ngang tự đặt trang ngang. Minh chứng trải nhiều tháng chỉ in một lần.
+
 ★ PHIÊN BẢN 3.0 – CHẠY ONLINE (GITHUB PAGES) & GIA CỐ BẢO MẬT
    - Mở trực tiếp trên mạng: https://<tên-tài-khoản>.github.io/<tên-kho>/ (xem README.md để xuất bản).
      Bản online lưu dữ liệu TRONG TRÌNH DUYỆT của từng máy; dùng "Chọn thư mục lưu tự động" (Chrome/Edge máy tính),

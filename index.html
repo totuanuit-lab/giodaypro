@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-YURWcizF5iA2KgBLDXqOxrim54xk85CHg61gbiL7jbo=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-hcvdY/CPGCrXqu7/21MC6Cx/KN3Brr2ozxDnengDpmY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-YURWcizF5iA2KgBLDXqOxrim54xk85CHg61gbiL7jbo=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-1eAm209xO6fF0f0l+LHcLGzRN0fpDZqZ9jdO9ICh7S8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -6148,14 +6148,14 @@ function vEv(ct) {
   const cls = [...new Set(S.evidences.flatMap(e => e.classCodes || []))].sort();
   ct.innerHTML = `<div class="drop" id="dz" style="margin-bottom:14px">${ico('up').replace('<svg', '<svg width="22" height="22" style="vertical-align:-5px"')} <b>Kéo thả ảnh / PDF thời khóa biểu</b> vào đây · <b>Ctrl+V</b> để dán ảnh chụp tin nhắn Zalo · hoặc <label style="color:var(--brand);cursor:pointer;text-decoration:underline">chọn tệp<input type="file" id="evF" accept="image/*,.pdf" multiple hidden></label>
     <div class="small muted" style="margin-top:4px">Tên file như <i>04THA2_T11.pdf</i> sẽ được tự nhận lớp & tháng. PDF được chuyển thành ảnh để in kèm bảng kê.</div></div>
-  <div class="toolbar"><select id="eT"><option value="">Mọi loại</option>${Object.entries(EVT).map(([k, v]) => opt(k, v[0], F.type)).join('')}</select><select id="eC"><option value="">Mọi lớp</option>${cls.map(c => opt(c, c, F.cls)).join('')}</select><button class="btn" id="evMon2">${ico('clip')}Minh chứng lịch tháng</button><button class="btn" id="evDedup" title="Gộp các minh chứng dùng cùng một ảnh, xoá ảnh trùng để tiết kiệm dung lượng">Gộp ảnh trùng</button><span class="sp"></span><span class="muted">${list.length} minh chứng · ${list.reduce((a, e) => a + (e.blobIds || []).length, 0)} trang ảnh · ${evStorageMB()} MB</span></div>
+  <div class="toolbar"><select id="eT"><option value="">Mọi loại</option>${Object.entries(EVT).map(([k, v]) => opt(k, v[0], F.type)).join('')}</select><select id="eC"><option value="">Mọi lớp</option>${cls.map(c => opt(c, c, F.cls)).join('')}</select><button class="btn" id="evMon2">${ico('clip')}Minh chứng lịch tháng</button><button class="btn" id="evPdf" title="Gom mọi minh chứng của các tháng đã chọn thành một tệp PDF">${ico('print')}Xuất PDF tổng hợp</button><button class="btn" id="evDedup" title="Gộp các minh chứng dùng cùng một ảnh, xoá ảnh trùng để tiết kiệm dung lượng">Gộp ảnh trùng</button><span class="sp"></span><span class="muted">${list.length} minh chứng · ${list.reduce((a, e) => a + (e.blobIds || []).length, 0)} trang ảnh · ${evStorageMB()} MB</span></div>
   <div class="gal">${list.map(e => { const cov = evCoverage(e).length; return `<div class="card ev" data-e="${e.id}"><div class="im" style="background-image:url(${BLOB[(e.blobIds || [])[0]] || ''})"></div><div class="in">
     <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag ${EVT[e.type][1]}">${EVT[e.type][0]}</span>${(e.blobIds || []).length > 1 ? `<span class="tag mute">${e.blobIds.length} trang</span>` : ''}<span class="tag ${cov ? 'good' : 'mute'}">${cov} buổi</span>${evWorkN(e) ? `<span class="tag info">${evWorkN(e)} công việc</span>` : ''}</div>
     <div class="tt">${esc(e.title)}</div><div class="small muted">${e.from ? C.dmy(e.from) + (e.to && e.to !== e.from ? ' → ' + C.dmy(e.to) : '') : 'Không giới hạn ngày'}${(e.classCodes || []).length ? ' · ' + e.classCodes.join(', ') : ''}</div></div></div>`; }).join('') || '<div class="empty">Chưa có minh chứng</div>'}</div>`;
   const dz = $('#dz');
   dz.ondragover = e => { e.preventDefault(); dz.classList.add('on'); }; dz.ondragleave = () => dz.classList.remove('on');
   dz.ondrop = async e => { e.preventDefault(); dz.classList.remove('on'); addEvidenceFiles([...e.dataTransfer.files]); };
-  $('#evF').onchange = e => addEvidenceFiles([...e.target.files]); $('#evMon2').onclick = () => monthEvidenceModal(); $('#evDedup').onclick = () => dedupeEvidence();
+  $('#evF').onchange = e => addEvidenceFiles([...e.target.files]); $('#evMon2').onclick = () => monthEvidenceModal(); $('#evPdf').onclick = () => evidencePdfModal(); $('#evDedup').onclick = () => dedupeEvidence();
   $('#eT').onchange = e => { F.type = e.target.value; render(); }; $('#eC').onchange = e => { F.cls = e.target.value; render(); };
   $$('[data-e]', ct).forEach(x => x.onclick = () => evidenceModal(S.evidences.find(e => e.id === x.dataset.e)));
 }
@@ -7994,6 +7994,182 @@ function secNoteV3() {
 /* PWA: chỉ đăng ký service worker khi chạy https (GitHub Pages) – dùng được khi mất mạng, cài lên màn hình chính */
 if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e)); });
 
+/* =================== phần MINH CHỨNG PDF (v3.1) – tổng hợp minh chứng các tháng đã chọn thành 1 tệp PDF =================== */
+/** Minh chứng có thuộc tháng [a,b] không: theo khoảng ngày; không có ngày thì theo buổi dạy / công việc đã gắn */
+function evInRange(e, a, b) {
+  if (e.from || e.to) { const f = e.from || e.to, t = e.to || e.from; return !(t < a || f > b); }
+  if (S.sessions.some(s => (e.sessionIds || []).includes(s.id) && s.date >= a && s.date <= b)) return true;
+  return (S.works || []).some(w => (e.workIds || []).includes(w.id) && (w.from || '') <= b && (w.to || w.from || '') >= a);
+}
+/** Danh sách tháng có dữ liệu (buổi dạy, minh chứng, công việc), mới nhất trước */
+function evPdfMonths() {
+  const ms = new Set([C.monthKey(TODAY())]);
+  S.sessions.forEach(s => ms.add(C.monthKey(s.date)));
+  S.evidences.forEach(e => { if (e.from) { let m = e.from.slice(0, 7); const end = (e.to || e.from).slice(0, 7); for (let i = 0; i < 24 && m <= end; i++) { ms.add(m); const d = new Date(+m.slice(0, 4), +m.slice(5, 7), 1); m = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); } } });
+  (S.works || []).forEach(w => { if (w.from) ms.add(w.from.slice(0, 7)); });
+  return [...ms].filter(Boolean).sort().reverse();
+}
+const mLabel = m => 'Tháng ' + m.slice(5) + '/' + m.slice(0, 4);
+/** Gom minh chứng theo tháng đã chọn. Mỗi minh chứng chỉ in một lần (ở tháng đầu tiên nó thuộc về) */
+function evPdfCollect(months, opt) {
+  const seen = new Set(), groups = [];
+  for (const m of [...months].sort()) {
+    const [a, b] = monthRange(m);
+    const ses = S.sessions.filter(s => s.date >= a && s.date <= b && C.counted(s) && (!opt.cls || String(s.classCode).split(',').includes(opt.cls)));
+    let evs = S.evidences.filter(e => opt.types.includes(e.type) && (e.blobIds || []).length && evInRange(e, a, b));
+    if (opt.cls) evs = evs.filter(e => (e.classCodes || []).map(C.normClass).includes(C.normClass(opt.cls)) || (!(e.classCodes || []).length && ses.some(s => C.evidenceFor(s, [e]).length)) || (e.workIds || []).length);
+    if (!opt.works) evs = evs.filter(e => (e.classCodes || []).length || (e.sessionIds || []).length || e.from || !(e.workIds || []).length);
+    const order = { TKB: 1, TKBBS: 2, NGHI: 3, ZALO: 4, KHAC: 5 };
+    evs.sort((x, y) => (order[x.type] || 9) - (order[y.type] || 9) || (x.from || '').localeCompare(y.from || '') || (x.title || '').localeCompare(y.title || ''));
+    const items = [];
+    for (const e of evs) {
+      if (seen.has(e.id)) continue; seen.add(e.id);
+      const cov = ses.filter(s => C.evidenceFor(s, [e]).length);
+      const wk = (S.works || []).filter(w => (e.workIds || []).includes(w.id));
+      items.push({ e, cov, wk, pages: (e.blobIds || []).filter(id => BLOB[id]), lost: (e.blobIds || []).filter(id => !BLOB[id]).length });
+    }
+    const done = ses.filter(s => s.date <= TODAY());
+    groups.push({ m, a, b, items, ses: done, noEv: done.filter(s => !C.evidenceFor(s, S.evidences).length) });
+  }
+  return groups;
+}
+function evidencePdfModal() {
+  const months = evPdfMonths(), cur = C.monthKey(TODAY());
+  const cls = [...new Set(S.sessions.flatMap(s => String(s.classCode).split(',')).filter(Boolean))].sort();
+  modal({ title: 'Xuất PDF tổng hợp minh chứng theo tháng', wide: true, body: `
+    <div class="small t2" style="margin-bottom:8px">Chọn một hay nhiều tháng. Ứng dụng gom mọi ảnh minh chứng (TKB tháng, TKB bổ sung, đơn nghỉ / quyết định, tin nhắn Zalo, minh chứng công việc quy đổi…) thuộc các tháng đó thành <b>một tệp PDF</b>: trang bìa, mục lục đánh số MC01, MC02…, rồi từng ảnh một trang có tiêu đề. Minh chứng trải nhiều tháng chỉ in một lần.</div>
+    <div class="b" style="margin-bottom:4px">Tháng <span class="small muted">(<a href="#" id="epAll">chọn tất cả</a> · <a href="#" id="epNone">bỏ chọn</a> · <a href="#" id="epYear">năm học hiện tại</a>)</span></div>
+    <div class="btns" id="epM" style="max-height:150px;overflow:auto;margin-bottom:8px">${months.map(m => `<label class="chip"><input type="checkbox" class="epm" value="${m}" ${m === cur ? 'checked' : ''}> ${m.slice(5)}/${m.slice(0, 4)}</label>`).join('')}</div>
+    <div class="grid2">
+      <label class="f">Lớp<select id="epC"><option value="">Tất cả lớp</option>${cls.map(c => opt(c, c, '')).join('')}</select></label>
+      <label class="f">Chất lượng ảnh<select id="epQ"><option value="std">Tiêu chuẩn (rõ nét, tệp vừa)</option><option value="hi">Cao (in ấn, tệp lớn)</option><option value="eco">Tiết kiệm (gửi Zalo / email)</option></select></label>
+    </div>
+    <div class="b" style="margin:6px 0 4px">Loại minh chứng</div>
+    <div class="btns">${Object.entries(EVT).map(([k, v]) => `<label class="chip"><input type="checkbox" class="ept" value="${k}" checked> ${esc(v[0])}</label>`).join('')}<label class="chip"><input type="checkbox" id="epW" checked> Minh chứng công việc quy đổi</label></div>
+    <div class="btns" style="margin-top:8px"><label class="chip"><input type="checkbox" id="epCv" checked> Trang bìa + mục lục</label><label class="chip"><input type="checkbox" id="epNo" checked> Kèm danh sách buổi dạy chưa có minh chứng</label><label class="chip"><input type="checkbox" id="epPn" checked> Đánh số trang</label></div>
+    <div id="epP" class="small" style="margin-top:10px"></div>`,
+    foot: `<button class="btn" data-x2>Đóng</button><button class="btn pri" data-ok>${ico('print')}Xuất PDF</button>`,
+    onMount: (el, close) => {
+      const get = () => ({ months: $$('.epm', el).filter(x => x.checked).map(x => x.value), cls: $('#epC', el).value, types: $$('.ept', el).filter(x => x.checked).map(x => x.value), works: $('#epW', el).checked, cover: $('#epCv', el).checked, noEv: $('#epNo', el).checked, pageNo: $('#epPn', el).checked, q: $('#epQ', el).value });
+      const prev = () => {
+        const o = get(); if (!o.months.length) { $('#epP', el).innerHTML = '<span class="muted">Chưa chọn tháng nào.</span>'; return; }
+        const g = evPdfCollect(o.months, o), n = g.reduce((a, x) => a + x.items.length, 0), p = g.reduce((a, x) => a + x.items.reduce((b, i) => b + i.pages.length, 0), 0), lost = g.reduce((a, x) => a + x.items.reduce((b, i) => b + i.lost, 0), 0);
+        $('#epP', el).innerHTML = `<div class="tbl-wrap"><table class="t"><tr><th>Tháng</th><th>Minh chứng</th><th>Trang ảnh</th><th>Buổi đã dạy</th><th>Chưa có MC</th></tr>${g.map(x => `<tr><td>${mLabel(x.m)}</td><td class="n">${x.items.length}</td><td class="n">${x.items.reduce((b, i) => b + i.pages.length, 0)}</td><td class="n">${x.ses.length}</td><td class="n" style="${x.noEv.length ? 'color:var(--crit);font-weight:700' : ''}">${x.noEv.length}</td></tr>`).join('')}<tr><th>Cộng</th><th class="n">${n}</th><th class="n">${p}</th><th class="n">${g.reduce((a, x) => a + x.ses.length, 0)}</th><th class="n">${g.reduce((a, x) => a + x.noEv.length, 0)}</th></tr></table></div>`
+          + (lost ? `<div class="banner warn" style="margin-top:6px">${lost} ảnh chưa có trên máy này (chưa đồng bộ về) – sẽ bị bỏ qua. Hãy đồng bộ với máy chủ hoặc khôi phục bản sao lưu đầy đủ.</div>` : '')
+          + (p > 150 ? `<div class="small t2" style="margin-top:6px">Tệp có ${p} trang ảnh – có thể mất vài phút; nên chọn chất lượng “Tiết kiệm” nếu gửi qua Zalo.</div>` : '');
+      };
+      $$('input,select', el).forEach(x => x.addEventListener('change', prev));
+      const setM = f => { $$('.epm', el).forEach(x => x.checked = f(x.value)); prev(); };
+      $('#epAll', el).onclick = e => { e.preventDefault(); setM(() => true); };
+      $('#epNone', el).onclick = e => { e.preventDefault(); setM(() => false); };
+      $('#epYear', el).onclick = e => { e.preventDefault(); const y = C.schoolYear(TODAY()); setM(m => C.schoolYear(m + '-15') === y); };
+      $('[data-x2]', el).onclick = close; prev();
+      $('[data-ok]', el).onclick = async () => {
+        const o = get(); if (!o.months.length) return toast('Chọn ít nhất một tháng'); if (!o.types.length) return toast('Chọn ít nhất một loại minh chứng');
+        const b = $('[data-ok]', el); b.disabled = true;
+        try { await buildEvidencePdf(o); close(); } finally { b.disabled = false; }
+      };
+    } });
+}
+/** Vẽ một dòng / vài dòng chữ tiếng Việt thành ảnh (jsPDF không có phông tiếng Việt) */
+function evTextImage(lines, wmm, opt = {}) {
+  const k = 9, cv = document.createElement('canvas'), fs = (opt.size || 3.6) * k, lh = fs * 1.35, pad = 1.2 * k;
+  cv.width = Math.round(wmm * k); cv.height = Math.round(pad * 2 + lh * lines.length);
+  const g = cv.getContext('2d'); g.fillStyle = opt.bg || '#ffffff'; g.fillRect(0, 0, cv.width, cv.height);
+  lines.forEach((l, i) => {
+    g.font = `${i === 0 ? '700 ' : ''}${i === 0 ? fs : fs * 0.86}px Arial, "Segoe UI", sans-serif`; g.fillStyle = i === 0 ? '#000' : '#333'; g.textBaseline = 'top';
+    let t = String(l); while (t.length > 3 && g.measureText(t).width > cv.width - pad * 2) t = t.slice(0, -2);
+    if (t !== String(l)) t = t.replace(/.$/, '…');
+    g.fillText(t, pad, pad + i * lh);
+  });
+  g.strokeStyle = '#999'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, cv.height - 1); g.lineTo(cv.width, cv.height - 1); g.stroke();
+  return { data: cv.toDataURL('image/jpeg', 0.9), h: cv.height / k };
+}
+/** Chuẩn hoá ảnh: thu nhỏ theo chất lượng, chuyển JPEG */
+async function evPrepImage(src, q) {
+  const img = new Image(); img.src = src;
+  try { await img.decode(); } catch (e) { await new Promise((r, j) => { img.onload = r; img.onerror = () => j(new Error('Ảnh hỏng')); }); }
+  const max = q === 'hi' ? 3000 : q === 'eco' ? 1400 : 2000, qual = q === 'hi' ? 0.9 : q === 'eco' ? 0.7 : 0.82;
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.naturalWidth * s)); cv.height = Math.max(1, Math.round(img.naturalHeight * s));
+  const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+  const d = cv.toDataURL('image/jpeg', qual); cv.width = cv.height = 0;
+  return { data: d, w: img.naturalWidth, h: img.naturalHeight };
+}
+/** Dựng các trang HTML (bìa, mục lục) bằng html2canvas và nối vào pdf – cùng cách cắt trang như doPDF */
+async function evHtmlPages(pdf, html) {
+  const hc = cfg().head, mm = 96 / 25.4, M = [12, 12, 12, 18];
+  const host = document.createElement('div'); host.className = 'paper'; host.style.cssText = `position:fixed;left:-20000px;top:0;background:#fff;color:#000;font-family:'${hc.font}',serif;font-size:${hc.size}px;line-height:1.35`;
+  host.innerHTML = html; document.body.appendChild(host);
+  try {
+    await Promise.all($$('img', host).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
+    for (const pg of $$(':scope > .pg', host)) {
+      const W = 210, Hh = 297, cw = W - M[1] - M[3], ch = Hh - M[0] - M[2];
+      pg.style.width = cw * mm + 'px'; pg.style.boxSizing = 'border-box';
+      const top = pg.getBoundingClientRect().top, total = pg.scrollHeight, pageH = ch * mm;
+      const cands = [...new Set($$('tr, p, h4, .p-title, .p-sub, :scope > div', pg).map(e => Math.ceil(e.getBoundingClientRect().bottom - top)))].sort((a, b) => a - b);
+      const canvas = await html2canvas(pg, { scale: 2, backgroundColor: '#ffffff', logging: false, windowWidth: Math.ceil(cw * mm) + 40 });
+      const k = canvas.width / pg.offsetWidth; let y = 0;
+      while (y < total - 2) {
+        let end = y + pageH;
+        if (end < total) { const c = cands.filter(v => v > y + pageH * 0.3 && v <= end); if (c.length) end = c[c.length - 1]; } else end = total;
+        const sh = Math.max(1, Math.round((end - y) * k)), part = document.createElement('canvas'); part.width = canvas.width; part.height = sh;
+        part.getContext('2d').drawImage(canvas, 0, Math.round(y * k), canvas.width, sh, 0, 0, canvas.width, sh);
+        if (!pdf) pdf = new (window.jspdf.jsPDF)({ orientation: 'p', unit: 'mm', format: 'a4', compress: true }); else pdf.addPage('a4', 'p');
+        pdf.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', M[3], M[0], cw, (end - y) / mm, undefined, 'FAST');
+        y = end;
+      }
+    }
+  } finally { host.remove(); }
+  return pdf;
+}
+async function buildEvidencePdf(o) {
+  if (!window.jspdf || !window.html2canvas) return toast('Thiếu thư viện tạo PDF');
+  const groups = evPdfCollect(o.months, o), all = groups.flatMap(g => g.items.map(i => ({ ...i, g })));
+  if (!all.some(i => i.pages.length)) return toast('Không có ảnh minh chứng nào trong các tháng đã chọn', 5000);
+  all.forEach((it, i) => it.code = 'MC' + String(i + 1).padStart(all.length > 99 ? 3 : 2, '0'));
+  const s = S.settings, ms = [...o.months].sort(), span = ms.length === 1 ? mLabel(ms[0]) : `${ms.length} tháng (${ms[0].slice(5)}/${ms[0].slice(0, 4)} – ${ms[ms.length - 1].slice(5)}/${ms[ms.length - 1].slice(0, 4)})`;
+  let pdf = null;
+  toast('Đang tạo PDF minh chứng…', 120000);
+  try {
+    if (o.cover) {
+      let head = ''; try { head = docHead('ctp', tctx()); } catch (e) { }
+      const tot = groups.reduce((a, g) => a + g.ses.length, 0), noTot = groups.reduce((a, g) => a + g.noEv.length, 0);
+      let html = `<div class="pg">${head}<div class="p-title" style="margin-top:40px;font-size:1.6em">TỔNG HỢP MINH CHỨNG GIẢNG DẠY</div><div class="p-sub">${esc(span)}${o.cls ? ' · Lớp ' + esc(o.cls) : ''}</div>
+        <p style="margin-top:22px">Giáo viên: <b>${esc(s.teacher || '……………………………')}</b>${s.dept ? ` &nbsp;·&nbsp; ${esc(s.dept)}` : ''}</p>
+        <p>Số minh chứng: <b>${all.length}</b> · số trang ảnh: <b>${all.reduce((a, i) => a + i.pages.length, 0)}</b> · buổi đã dạy: <b>${tot}</b> · buổi chưa có minh chứng: <b>${noTot}</b></p>
+        <h4 style="margin:16px 0 6px">MỤC LỤC MINH CHỨNG</h4>
+        <table class="p"><tr><th style="width:9%">Mã</th><th style="width:15%">Tháng</th><th style="width:18%">Loại</th><th>Nội dung</th><th style="width:15%">Lớp</th><th style="width:15%">Áp dụng</th><th style="width:8%">Buổi</th></tr>
+        ${all.map(i => `<tr><td class="c"><b>${i.code}</b></td><td class="c">${i.g.m.slice(5)}/${i.g.m.slice(0, 4)}</td><td>${esc((EVT[i.e.type] || ['Khác'])[0])}</td><td>${esc(i.e.title || '')}${i.e.note ? `<br><i>${esc(i.e.note)}</i>` : ''}${i.wk.length ? `<br><i>Công việc: ${esc(i.wk.map(w => w.title).join('; '))}</i>` : ''}${i.pages.length > 1 ? ` (${i.pages.length} trang)` : ''}${i.lost ? ` <i>– thiếu ${i.lost} ảnh</i>` : ''}</td><td>${esc((i.e.classCodes || []).join(', '))}</td><td class="c">${i.e.from ? C.dmy(i.e.from) + (i.e.to && i.e.to !== i.e.from ? '<br>→ ' + C.dmy(i.e.to) : '') : ''}</td><td class="n">${i.cov.length}</td></tr>`).join('')}</table>`;
+      if (o.noEv && noTot) html += `<h4 style="margin:16px 0 6px">BUỔI DẠY CHƯA CÓ MINH CHỨNG</h4><table class="p"><tr><th style="width:6%">TT</th><th style="width:14%">Ngày</th><th style="width:10%">Buổi</th><th style="width:16%">Lớp</th><th>Học phần</th><th style="width:12%">Tiết</th></tr>${groups.flatMap(g => g.noEv).map((x, k) => `<tr><td class="c">${k + 1}</td><td class="c">${C.dmy(x.date)}</td><td class="c">${esc(C.SHIFTS[x.shift] || '')}</td><td>${esc(x.classCode)}</td><td>${esc((courseOf(x) || {}).subject || '')}</td><td class="c">${x.pFrom}–${x.pTo}</td></tr>`).join('')}</table>`;
+      html += `<p style="margin-top:14px;font-style:italic">Lập ngày ${C.dmy(TODAY())} bằng GiờDạy Pro.</p></div>`;
+      pdf = await evHtmlPages(pdf, html);
+    }
+    const { jsPDF } = window.jspdf; let n = 0; const N = all.reduce((a, i) => a + i.pages.length, 0);
+    for (const it of all) {
+      for (let p = 0; p < it.pages.length; p++) {
+        n++; if (n % 3 === 1) toast(`Đang thêm ảnh minh chứng ${n}/${N}…`, 120000);
+        let im; try { im = await evPrepImage(BLOB[it.pages[p]], o.q); } catch (e) { console.warn('bỏ ảnh hỏng', it.code, e); continue; }
+        const land = im.w > im.h * 1.15, W = land ? 297 : 210, H = land ? 210 : 297, M = 10;
+        if (!pdf) pdf = new jsPDF({ orientation: land ? 'l' : 'p', unit: 'mm', format: 'a4', compress: true }); else pdf.addPage('a4', land ? 'l' : 'p');
+        const e = it.e, dates = e.from ? C.dmy(e.from) + (e.to && e.to !== e.from ? ' → ' + C.dmy(e.to) : '') : '';
+        const cap = evTextImage([`${it.code}${it.pages.length > 1 ? ` (${p + 1}/${it.pages.length})` : ''} · ${(EVT[e.type] || ['Khác'])[0]} · ${mLabel(it.g.m)}`,
+          [e.title, (e.classCodes || []).length ? 'Lớp ' + e.classCodes.join(', ') : '', dates, it.cov.length ? `chứng minh ${it.cov.length} buổi` : ''].filter(Boolean).join(' · ')], W - 2 * M);
+        pdf.addImage(cap.data, 'JPEG', M, M, W - 2 * M, cap.h, undefined, 'FAST');
+        const top = M + cap.h + 3, aw = W - 2 * M, ah = H - top - M - (o.pageNo ? 4 : 0), r = Math.min(aw / im.w, ah / im.h), iw = im.w * r, ih = im.h * r;
+        pdf.addImage(im.data, 'JPEG', M + (aw - iw) / 2, top, iw, ih, undefined, 'FAST');
+        await new Promise(r2 => setTimeout(r2, 0));
+      }
+    }
+    if (!pdf) return toast('Không có trang để xuất');
+    if (o.pageNo) { const T = pdf.getNumberOfPages(); for (let i = 1; i <= T; i++) { pdf.setPage(i); const sz = pdf.internal.pageSize; pdf.setFontSize(8); pdf.setTextColor(110); pdf.text(`${i} / ${T}`, sz.getWidth() - 10, sz.getHeight() - 5, { align: 'right' }); } }
+    const who = (s.teacher || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '');
+    const name = `MinhChung_${ms.length === 1 ? 'T' + ms[0].slice(5) + '.' + ms[0].slice(0, 4) : 'T' + ms[0].slice(5) + '.' + ms[0].slice(0, 4) + '-T' + ms[ms.length - 1].slice(5) + '.' + ms[ms.length - 1].slice(0, 4)}${o.cls ? '_' + o.cls.replace(/[^\w]+/g, '') : ''}${who ? '_' + who : ''}.pdf`;
+    await shareOrDownload(name, pdf.output('blob'), 'application/pdf');
+    toast(`Đã xuất ${all.length} minh chứng (${pdf.getNumberOfPages()} trang)`, 5000);
+  } catch (e) { console.error(e); toast('Lỗi tạo PDF minh chứng: ' + e.message, 7000); }
+}
+
 /* =================== phần 11: đụng lịch · nghỉ phép · dạy thay · dạy bù (TKB bổ sung) =================== */
 (() => { const st = document.createElement('style'); st.textContent = `
   .ses.off,.mchip.off{opacity:.62;background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--warn) 12%,transparent) 6px 12px)}
@@ -8143,7 +8319,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.0.0';
+const APP_VER = '3.1.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
