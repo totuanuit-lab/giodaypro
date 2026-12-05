@@ -1,6 +1,14 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.4.1 – MINH CHỨNG CHO LỊCH NGHỈ LỄ, TẾT
+   - Mỗi dịp nghỉ có mục "📎 + tải thông báo / QĐ": tải ảnh chụp hoặc PDF thông báo, quyết định nghỉ của trường.
+     Vào: nút "🎌 Nghỉ lễ / Tết" › bảng "Lịch nghỉ đã có" (dưới tên từng dịp), hoặc bấm vào ngày nghỉ trên lịch tháng.
+     Khi đánh dấu ngày nghỉ mới trên lịch tháng có thể đính kèm tệp ngay.
+   - Tệp được lưu vào Kho minh chứng với loại mới "Thông báo / QĐ nghỉ lễ, Tết", tự gắn đúng khoảng ngày nghỉ;
+     có trong PDF tổng hợp minh chứng theo tháng; báo cáo tháng ghi "Minh chứng kèm theo: … (n trang)".
+   - Dịp nghỉ của trường chưa có thông báo hiện nhắc "Chưa có thông báo / quyết định" màu cam.
+
 ★ PHIÊN BẢN 3.4 – XUẤT LỊCH .ICS ĐẦY ĐỦ ĐỂ ĐỒNG BỘ ỨNG DỤNG LỊCH
    - Thời khóa biểu › "Xuất lịch .ics" (hoặc Dữ liệu, sao lưu & đồng bộ › Xuất lịch): chọn phạm vi (năm học, từ hôm nay,
      toàn bộ, tuỳ chọn), lớp, nội dung: buổi dạy · tập huấn/hội thảo/họp/coi thi · nghỉ lễ, Tết, nghỉ bù, làm bù ·
