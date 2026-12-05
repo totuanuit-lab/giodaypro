@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-raLPflLRu/M9tYmqyuWCbFJSYl0OqjOkV5DR3pMEDi0=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-g8U3NH46+vt7UQdRE20ZZm3cb8V1IgQql0+qFXuRgKo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-raLPflLRu/M9tYmqyuWCbFJSYl0OqjOkV5DR3pMEDi0=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-ikrGb+llEoVX1GTkcdefYmnhOTUnpslfuY64G+GMfGQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -5673,7 +5673,7 @@ function vTT(ct) {
   let head = `<div class="toolbar"><div class="seg">${[['week', 'Tuần'], ['month', 'Tháng'], ['gantt', 'Tiến độ học phần'], ['year', 'Cả năm']].map(([k, l]) => `<button data-m="${k}" class="${UI.ttMode === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   if (UI.ttMode === 'week' || UI.ttMode === 'month') head += `<div class="btns"><button class="btn" data-nav="-1">${ico('left')}</button><button class="btn" data-nav="0">Hôm nay</button><button class="btn" data-nav="1">${ico('right')}</button></div><b id="ttLbl" style="font-size:15px"></b>`;
   head += `<span class="sp"></span><select id="fCls"><option value="">Tất cả lớp</option>${classes.map(c => opt(c, c, UI.ttClass)).join('')}</select><select id="fLoc"><option value="">Mọi địa điểm</option>${locs.map(c => opt(c, c, UI.ttLoc)).join('')}</select>
-    <button class="btn" id="evT">${ico('cal')}+ Tập huấn</button><button class="btn" id="offT">${ico('alert')}Nghỉ / dạy bù</button><button class="btn" id="addS">${ico('plus')}Thêm buổi</button><button class="btn" id="icsB" title="Nhập vào Google Calendar / điện thoại">${ico('dl')}Xuất lịch .ics</button><button class="btn" id="prTT">${ico('print')}In</button></div>`;
+    <button class="btn" id="evT">${ico('cal')}+ Tập huấn</button><button class="btn" id="holT" title="Đánh dấu ngày nghỉ lễ, Tết; nạp lịch nghỉ theo quy định Nhà nước">🎌 Nghỉ lễ / Tết</button><button class="btn" id="offT">${ico('alert')}Nghỉ / dạy bù</button><button class="btn" id="addS">${ico('plus')}Thêm buổi</button><button class="btn" id="icsB" title="Nhập vào Google Calendar / điện thoại">${ico('dl')}Xuất lịch .ics</button><button class="btn" id="prTT">${ico('print')}In</button></div>`;
   let body = '';
   if (UI.ttMode === 'week') body = weekView();
   if (UI.ttMode === 'month') body = monthView();
@@ -5685,8 +5685,8 @@ function vTT(ct) {
   $('#fCls').onchange = e => { UI.ttClass = e.target.value; render(); };
   $('#fLoc').onchange = e => { UI.ttLoc = e.target.value; render(); };
   $('#addS').onclick = () => sessionModal(null); $('#offT').onclick = () => offModal(); $('#evT').onclick = () => eventModal(null);
-  $('#icsB').onclick = () => { const [a, b] = yearRange(UI.year); download('lich-giang-day-' + UI.year + '.ics', C.toICS(ttFilter(S.sessions.filter(s => s.date >= a && s.date <= b)), S.courses, S.settings), 'text/calendar'); toast('Đã xuất lịch .ics – mở bằng Google Calendar/Outlook để nhận nhắc lịch.'); };
-  $('#prTT').onclick = () => printTT();
+  $('#icsB').onclick = () => icsModal(); const icsOld = () => { const [a, b] = yearRange(UI.year); download('lich-giang-day-' + UI.year + '.ics', C.toICS(ttFilter(S.sessions.filter(s => s.date >= a && s.date <= b)), S.courses, S.settings), 'text/calendar'); toast('Đã xuất lịch .ics – mở bằng Google Calendar/Outlook để nhận nhắc lịch.'); };
+  $('#prTT').onclick = () => printTT(); bindHolCells(ct);
   bindSes(ct);
   $$('[data-gc]', ct).forEach(b => b.onclick = () => courseModal(cById(b.dataset.gc)));
 }
@@ -5737,8 +5737,8 @@ function monthView() {
   for (let i = 0; i < 42; i++) {
     const d = C.addDays(start, i); if (i >= 35 && d > last) break;
     const ss = list.filter(s => s.date === d).sort((a, b) => C.shiftOrd(a.shift) - C.shiftOrd(b.shift));
-    h += `<div class="d ${d.slice(0, 7) !== UI.month ? 'out' : ''} ${d === t ? 'today' : ''}"><div class="n"><span>${+d.slice(8)}</span>${ss.length ? `<small class="muted">${ss.reduce((a, s) => a + C.periods(s), 0)}t</small>` : ''}</div>
-      ${evOn(d).map(e => `<div class="mchip ev" data-evt="${e.id}" title="${esc(e.title)}">${ico('cal').replace('<svg', '<svg width="10" height="10"')} ${esc(e.title)}</div>`).join('')}
+    h += `<div class="d ${d.slice(0, 7) !== UI.month ? 'out' : ''} ${d === t ? 'today' : ''} ${offOn(d).length ? 'hol' : ''}" data-day="${d}"><div class="n"><span>${+d.slice(8)}<small class="lun" title="Âm lịch: ${LUNAR.label(d)}">${lunCell(d)}</small></span>${ss.length ? `<small class="muted">${ss.reduce((a, s) => a + C.periods(s), 0)}t</small>` : ''}</div>
+      ${holCell(d)}${evOn(d).map(e => `<div class="mchip ev" data-evt="${e.id}" title="${esc(e.title)}">${ico('cal').replace('<svg', '<svg width="10" height="10"')} ${esc(e.title)}</div>`).join('')}
       ${ss.map(s => `<div class="mchip ${C.counted(s) ? '' : 'off'} ${s.makeupOf ? 'mk' : ''}" style="--c:${sesColor(s)}" data-s="${s.id}" data-tip="${esc(`<b>${s.classCode}</b> – ${courseOf(s).subject}${C.counted(s) ? '' : ' · <b>' + C.stText(s, S) + '</b>'}${s.makeupOf ? ' · <b>Dạy bù</b>' : ''}<br>${C.SHIFTS[s.shift]} · tiết ${s.pFrom}–${s.pTo} · ${s.room || ''} ${s.location || ''}`)}">${s.shift === 'T' ? '🌙T' : s.shift} · ${esc(s.classCode)} ${s.pFrom ?? ''}-${s.pTo ?? ''}</div>`).join('')}</div>`;
   }
   return h + '</div>';
@@ -6810,7 +6810,7 @@ async function vData(ct) {
   $$('[data-ars]', ct).forEach(b => b.onclick = () => confirmBox(`Đưa dữ liệu năm học ${esc(b.dataset.ars)} trở lại dữ liệu hiện hành (gộp)?`, async () => { const v = archs[b.dataset.ars]; await snapshot('Trước khi khôi phục lưu trữ'); const st = C.migrate(JSON.parse(JSON.stringify({ ...S, ...v.state, sessions: v.state.sessions, deleted: {} }))); for (const k of C.COLLS) { const now = Date.now(); st[k].forEach(o => o.upd = now); } S = C.mergeStates(S, st, 0).state; for (const k in (v.blobs || {})) { BLOB[k] = v.blobs[k]; await DB.put('blobs', k, v.blobs[k]); } (st.sessions.concat(st.claims, st.works, st.evidences, st.courses)).forEach(o => { for (const c of C.COLLS) delete S.deleted[c + ':' + o.id]; }); HASH = null; changed(); layout(); render(); toast('Đã khôi phục năm học ' + b.dataset.ars); }));
   $$('[data-arm]', ct).forEach(b => b.onclick = () => confirmBox(`Xoá gói lưu trữ năm ${esc(b.dataset.arm)} khỏi trình duyệt? (Hãy chắc chắn đã tải về)`, async () => { await DB.del('archives', b.dataset.arm); render(); }));
   $('#imX').onchange = async e => { const f = e.target.files[0]; if (!f) return; impFile(f); };
-  on('#ics', () => download('lich-giang-day.ics', C.toICS(S.sessions, S.courses, S.settings), 'text/calendar'));
+  on('#ics', () => icsModal());
   on('#reseed', () => confirmBox('Xoá dữ liệu hiện tại và nạp lại dữ liệu mẫu từ hồ sơ ban đầu?', async () => { await snapshot('Trước khi nạp mẫu'); await DB.clear('blobs'); BLOB = {}; HASH = null; await seed(); S.gen = Date.now(); changed(); layout(); render(); }));
   on('#wipe', () => confirmBox('Xoá TOÀN BỘ dữ liệu? (đã tự tạo điểm khôi phục)', async () => { await snapshot('Trước khi xoá toàn bộ'); const old = S; S = blankState(); C.migrate(S); S.gen = Date.now(); S.deleted = {}; for (const k of C.COLLS) (old[k] || []).forEach(o => { if (!['workTypes', 'rates', 'locations'].includes(k)) S.deleted[k + ':' + o.id] = Date.now(); }); changed(); layout(); render(); }));
 }
@@ -6833,7 +6833,7 @@ function vSet(ct) {
     <div class="card"><div class="hd"><h3>Năm học & học kỳ (dùng chung cho bảng kê giờ, báo cáo, đóng năm)</h3></div><div class="bd grid3" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
       ${[['yearStart', 'Năm học bắt đầu'], ['hk1Start', 'HK I từ'], ['hk1End', 'HK I đến'], ['hk2Start', 'HK II từ'], ['hk2End', 'HK II đến']].map(([k, l]) => `<label class="f">${l}<input type="text" data-term="${k}" value="${C.terms(S)[k].split('-').reverse().join('/')}" placeholder="dd/mm" maxlength="5"></label>`).join('')}
       <div class="small muted" style="grid-column:1/-1">Ngày/tháng (dd/mm). Buổi dạy sau ngày kết thúc HK II (học hè) vẫn tính vào HK II của năm học đó. Đang áp dụng: ${C.termLabel(S, UI.year, 'hk1')} · ${C.termLabel(S, UI.year, 'hk2')}</div></div></div>
-    <div class="card"><div class="hd"><h3>Ngày nghỉ lễ (để phát hiện lịch dạy sai)</h3></div><div class="bd"><textarea id="hol" placeholder="dd/mm/yyyy, mỗi ngày một dòng">${(s.holidays || []).map(C.dmy).join('\n')}</textarea><div class="small muted">Thêm các ngày nghỉ Tết Nguyên đán, Giỗ Tổ Hùng Vương… theo thông báo của trường mỗi năm.</div></div></div>
+    <div class="card"><div class="hd"><h3>Ngày nghỉ lễ (để phát hiện lịch dạy sai)</h3><span class="sp"></span><button class="btn sm" id="holS">🎌 Lịch nghỉ lễ, Tết…</button></div><div class="bd"><textarea id="hol" placeholder="dd/mm/yyyy, mỗi ngày một dòng">${(s.holidays || []).map(C.dmy).join('\n')}</textarea><div class="small muted">Thêm các ngày nghỉ Tết Nguyên đán, Giỗ Tổ Hùng Vương… theo thông báo của trường mỗi năm.</div></div></div>
   </div><div class="stack">
     <div class="card"><div class="hd"><h3>Định mức công tác phí (theo thời điểm áp dụng)</h3><span class="sp"></span><button class="btn sm" id="addR">${ico('plus')}Thêm mức</button></div><div class="tbl-wrap"><table class="t noresp"><tr><th>Địa điểm</th><th>Áp dụng từ</th><th class="num">Đi lại (khứ hồi)</th><th class="num">Tiền ăn/buổi</th><th>Căn cứ (số QĐ / quy chế)</th><th></th></tr>
       ${S.rates.map((r, i) => `<tr><td><select data-r="${i}|location">${S.locations.map(l => opt(l.name, l.name, r.location)).join('')}</select></td><td><input type="date" data-r="${i}|from" value="${r.from}"></td><td><input type="number" data-r="${i}|travel" value="${r.travel}" style="width:110px;text-align:right"></td><td><input type="number" data-r="${i}|meal" value="${r.meal}" style="width:100px;text-align:right"></td><td><input type="text" data-r="${i}|basis" value="${esc(r.basis || '')}" placeholder="VD: QĐ 123/QĐ-CĐBMT; Quy chế CTNB 2026" style="width:200px"></td><td><button class="btn sm ghost" data-dr="${i}">${ico('x')}</button></td></tr>`).join('')}</table></div>
@@ -6849,7 +6849,7 @@ function vSet(ct) {
   $('#bLow').onchange = e => { s.banLowGrade = e.target.checked; changed(); };
   $$('[data-term]', ct).forEach(i => i.onchange = () => { const m = /^(\d{1,2})\/(\d{1,2})$/.exec(i.value.trim()); const d = m && new Date(2001, +m[2] - 1, +m[1]); if (!m || d.getDate() !== +m[1]) { toast('Nhập ngày dạng dd/mm, VD 01/09'); i.value = C.terms(S)[i.dataset.term].split('-').reverse().join('/'); return; } s.terms = { ...C.terms(S), [i.dataset.term]: C.pad(+m[2]) + '-' + C.pad(+m[1]) }; changed(); setTimeout(render, 0); });
   $('#exR2').onclick = () => examRulesModal();
-  $('#hol').onchange = e => { s.holidays = e.target.value.split(/[\n,;]+/).map(x => C.fromDMY(x.trim())).filter(Boolean).sort(); changed(); };
+  $('#hol').onchange = e => { s.holidays = e.target.value.split(/[\n,;]+/).map(x => C.fromDMY(x.trim())).filter(Boolean).sort(); holSync(s, true); changed(); }; $('#holS').onclick = () => offManager();
   $('#wtM').onclick = workTypesModal;
   $$('[data-l]', ct).forEach(i => i.onchange = () => { const [k, f] = i.dataset.l.split('|'); const L = S.locations[+k]; if (f === 'aliases') { L.aliases = i.value.split(',').map(x => x.trim()).filter(Boolean); changed(); return; }
     const old = L.name, nn = i.value.trim(); if (!nn || nn === old) { i.value = old; return; }
@@ -8244,6 +8244,336 @@ function examRulesModal(course) {
     } });
 }
 
+/* =================== phần LỊCH NGHỈ LỄ, TẾT (v3.3) – âm lịch, lịch nghỉ theo quy định, đưa vào báo cáo tháng =================== */
+/* Âm lịch Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ +7) */
+const LUNAR = (() => {
+  const INT = Math.floor, PI = Math.PI, TZ = 7;
+  function jdFromDate(dd, mm, yy) { const a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3; let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045; if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083; return jd; }
+  function jdToDate(jd) { let a, b, c; if (jd > 2299160) { a = jd + 32044; b = INT((4 * a + 3) / 146097); c = a - INT((b * 146097) / 4); } else { b = 0; c = jd + 32082; } const d = INT((4 * c + 3) / 1461), e = c - INT((1461 * d) / 4), m = INT((5 * e + 2) / 153); return [e - INT((153 * m + 2) / 5) + 1, m + 3 - 12 * INT(m / 10), b * 100 + d - 4800 + INT(m / 10)]; }
+  function newMoon(k) {
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    let J = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3; J += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3, Mp = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3, F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mp * dr) + 0.0161 * Math.sin(dr * 2 * Mp) - 0.0004 * Math.sin(dr * 3 * Mp);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mp)) - 0.0074 * Math.sin(dr * (M - Mp)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mp)) + 0.0010 * Math.sin(dr * (2 * F - Mp)) + 0.0005 * Math.sin(dr * (2 * Mp + M));
+    const dt = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3 : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return J + C1 - dt;
+  }
+  function sunLong(jdn) { const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = PI / 180, M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2, L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2; let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M); DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M); let L = (L0 + DL) * dr; return L - PI * 2 * INT(L / (PI * 2)); }
+  const gSun = d => INT(sunLong(d - 0.5 - TZ / 24) / PI * 6), gNM = k => INT(newMoon(k) + 0.5 + TZ / 24);
+  function m11(yy) { const off = jdFromDate(31, 12, yy) - 2415021, k = INT(off / 29.530588853); let nm = gNM(k); if (gSun(nm) >= 9) nm = gNM(k - 1); return nm; }
+  function leapOff(a11) { const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5); let last, i = 1, arc = gSun(gNM(k + i)); do { last = arc; i++; arc = gSun(gNM(k + i)); } while (arc !== last && i < 14); return i - 1; }
+  const memo = new Map();
+  function fromSolar(iso) {
+    if (memo.has(iso)) return memo.get(iso);
+    const [yy, mm, dd] = iso.split('-').map(Number), dn = jdFromDate(dd, mm, yy), k = INT((dn - 2415021.076998695) / 29.530588853);
+    let ms = gNM(k + 1); if (ms > dn) ms = gNM(k);
+    let a11 = m11(yy), b11 = a11, ly; if (a11 >= ms) { ly = yy; a11 = m11(yy - 1); } else { ly = yy + 1; b11 = m11(yy + 1); }
+    const ld = dn - ms + 1, diff = INT((ms - a11) / 29); let leap = 0, lm = diff + 11;
+    if (b11 - a11 > 365) { const lo = leapOff(a11); if (diff >= lo) { lm = diff + 10; if (diff === lo) leap = 1; } }
+    if (lm > 12) lm -= 12; if (lm >= 11 && diff < 4) ly -= 1;
+    const r = { d: ld, m: lm, y: ly, leap }; if (memo.size > 5000) memo.clear(); memo.set(iso, r); return r;
+  }
+  function toSolar(ld, lm, ly, leap = 0) {
+    let a11, b11; if (lm < 11) { a11 = m11(ly - 1); b11 = m11(ly); } else { a11 = m11(ly); b11 = m11(ly + 1); }
+    const k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853); let off = lm - 11; if (off < 0) off += 12;
+    if (b11 - a11 > 365) { const lo = leapOff(a11); let lmo = lo - 2; if (lmo < 0) lmo += 12; if (leap && lm !== lmo) return null; if (leap || off >= lo) off += 1; }
+    const [d, m, y] = jdToDate(gNM(k + off) + ld - 1); return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'], CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+  const canChi = y => CAN[y % 10] + ' ' + CHI[y % 12];
+  const MN = ['', 'Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Một', 'Chạp'];
+  const label = iso => { const l = fromSolar(iso); return (l.d <= 10 && l.m === 1 ? 'mùng ' + l.d : l.d) + ' tháng ' + MN[l.m] + (l.leap ? ' (nhuận)' : ''); };
+  return { fromSolar, toSolar, canChi, label, MN };
+})();
+C.lunar = LUNAR;
+
+/* ---- Lịch nghỉ: S.settings.offDays = [{id, name, kind, from, to, basis, report}] ---- */
+const OFF_KIND = { le: 'Nghỉ lễ', tet: 'Tết Nguyên đán', bu: 'Nghỉ bù', truong: 'Lịch nghỉ của trường', he: 'Nghỉ hè', khac: 'Nghỉ khác' };
+/* Lịch đã được Thủ tướng quyết định / Bộ Nội vụ thông báo (ghi đè cách tính theo luật). Cập nhật mỗi năm khi có thông báo mới. */
+const OFF_OFFICIAL = {
+  2026: { vhvn: { from: '2026-11-24', to: '2026-11-24', basis: 'Công văn 10065/VPCP-KGVX ngày 02/10/2026; Nghị quyết 28/2026/QH16' } },
+  2027: {
+    tet: { from: '2027-02-04', to: '2027-02-10', basis: 'Thông báo 11483/TB-BNV ngày 09/10/2026 của Bộ Nội vụ (5 ngày nghỉ Tết gồm 2 ngày trước Tết, 3 ngày sau Tết + 2 ngày nghỉ bù)', comp: [{ date: '2027-02-09', for: '2027-02-06', note: 'mùng 1 Tết trùng thứ Bảy' }, { date: '2027-02-10', for: '2027-02-07', note: 'mùng 2 Tết trùng Chủ nhật' }] },
+    qk: { from: '2027-09-02', to: '2027-09-05', basis: 'Thông báo 11483/TB-BNV ngày 09/10/2026 của Bộ Nội vụ (nghỉ 02/9 và 03/9 + 2 ngày nghỉ hằng tuần)' }
+  }
+};
+const OFF_LAW = 'Điều 112 Bộ luật Lao động 2019 (sửa đổi, bổ sung năm 2026)';
+const offDates = o => { const out = []; for (let d = o.from; d && d <= (o.to || o.from) && out.length < 400; d = C.addDays(d, 1)) out.push(d); return out; };
+const isWE = d => C.weekdayNum(d) >= 7;
+const offAll = o => [...new Set([...offDates(o), ...(o.comp || []).map(c => c.date)])].filter(d => !(o.swap || []).some(w => w.date === d)).sort();
+const compOn = d => (S.settings.offDays || []).flatMap(o => (o.comp || []).filter(c => c.date === d).map(c => ({ o, c })));
+const swapOn = d => (S.settings.offDays || []).flatMap(o => (o.swap || []).filter(c => c.date === d).map(c => ({ o, c })));
+const bu1 = c => `${C.thu(c.date)} ${C.dmy(c.date)}${c.for ? ` (bù cho ${C.thu(c.for)} ${C.dmy(c.for)})` : ''}${c.note ? ' – ' + c.note : ''}`;
+/** Đồng bộ danh sách ngày nghỉ (dùng để cảnh báo xếp lịch) = ngày nhập tay ∪ các khoảng nghỉ */
+function holSync(s, fromText) {
+  const exp = new Set((s.offDays || []).flatMap(offAll));
+  if (fromText || !Array.isArray(s.holidaysManual)) s.holidaysManual = (s.holidays || []).filter(d => !exp.has(d));
+  s.holidays = [...new Set([...(s.holidaysManual || []), ...exp])].sort();
+}
+(() => { const m0 = C.migrate; C.migrate = st => { m0(st); const s = st.settings; if (!Array.isArray(s.offDays)) { s.offDays = []; s.holidaysManual = (s.holidays || []).slice(); } if (!s.schoolTet) s.schoolTet = { from: 23, to: 7 }; return st; }; })();
+const offOn = d => (S.settings.offDays || []).filter(o => offAll(o).includes(d));
+/** Đề xuất lịch nghỉ theo quy định của năm Y (thông báo chính thức nếu đã có, nếu không thì tính theo luật + nghỉ bù) */
+function offPresets(Y) {
+  const off = OFF_OFFICIAL[Y] || {}, res = [], hol = new Set();
+  const block = (key, name, kind, days, basisLaw) => {
+    if (off[key]) { res.push({ name, kind, from: off[key].from, to: off[key].to, basis: off[key].basis, official: true, comp: (off[key].comp || []).map(c => ({ ...c })), swap: (off[key].swap || []).map(c => ({ ...c })) }); offDates(off[key]).forEach(d => hol.add(d)); return; }
+    days = days.filter(Boolean).sort(); days.forEach(d => hol.add(d));
+    let to = days[days.length - 1], need = days.filter(isWE).length, bu = [];
+    // nghỉ bù: ngày lễ trùng ngày nghỉ hằng tuần (thứ Bảy, Chủ nhật) → nghỉ bù vào ngày làm việc kế tiếp
+    for (let d = C.addDays(to, 1); need > 0; d = C.addDays(d, 1)) { if (isWE(d)) continue; if (hol.has(d)) continue; bu.push(d); hol.add(d); need--; }
+    const weH = days.filter(isWE), comp = bu.map((d, i) => ({ date: d, for: weH[i], note: `${C.thu(weH[i])} ${C.dm(weH[i])} trùng ngày nghỉ hằng tuần` }));
+    if (bu.length) to = bu[bu.length - 1];
+    let from = days[0]; while (isWE(C.addDays(from, -1))) from = C.addDays(from, -1);
+    while (isWE(C.addDays(to, 1))) to = C.addDays(to, 1);
+    res.push({ name, kind, from, to, comp, swap: [], basis: basisLaw + ' (dự kiến theo luật – đối chiếu thông báo của Bộ Nội vụ)' });
+  };
+  const p = n => String(n).padStart(2, '0'), dd = (m, d) => `${Y}-${p(m)}-${p(d)}`;
+  block('dl', 'Tết Dương lịch ' + Y, 'le', [dd(1, 1)], OFF_LAW);
+  const tet = LUNAR.toSolar(1, 1, Y), tetDays = [C.addDays(tet, -1), tet, C.addDays(tet, 1), C.addDays(tet, 2), C.addDays(tet, 3)];
+  block('tet', `Tết Nguyên đán ${LUNAR.canChi(Y)} ${Y}`, 'tet', tetDays, OFF_LAW + ': 5 ngày');
+  block('hv', 'Giỗ Tổ Hùng Vương (10/3 âm lịch)', 'le', [LUNAR.toSolar(10, 3, Y)], OFF_LAW);
+  block('3004', 'Ngày Chiến thắng 30/4 và Quốc tế Lao động 1/5', 'le', [dd(4, 30), dd(5, 1)], OFF_LAW);
+  if (Y >= 2027) block('2707', 'Ngày Tổ quốc tri ân – Thương binh, liệt sĩ 27/7', 'le', [dd(7, 27)], OFF_LAW + ' (hiệu lực 01/3/2027)');
+  const run = x => { let n = 1, a = x, b = x; while (isWE(C.addDays(a, -1))) { a = C.addDays(a, -1); n++; } while (isWE(C.addDays(b, 1))) { b = C.addDays(b, 1); n++; } return n; };
+  const q1 = dd(9, 1), q3 = dd(9, 3), qx = run(q3) >= run(q1) ? q3 : q1;
+  block('qk', 'Quốc khánh 2/9', 'le', [dd(9, 2), qx], OFF_LAW + ': 2 ngày (02/9 và 1 ngày liền kề)');
+  if (Y >= 2026) block('vhvn', 'Ngày Văn hóa Việt Nam 24/11', 'le', [dd(11, 24)], 'Nghị quyết 28/2026/QH16; ' + OFF_LAW);
+  return res;
+}
+const offSpan = o => { const n = offAll(o).length; return `${C.thu(o.from)} ${C.dmy(o.from)}${o.to && o.to !== o.from ? ` – ${C.thu(o.to)} ${C.dmy(o.to)}` : ''} (${n} ngày)`; };
+function offAdd(list) {
+  const s = S.settings; s.offDays = s.offDays || []; let n = 0;
+  for (const o of list) { if (s.offDays.some(x => x.from === o.from && x.to === o.to && x.name === o.name)) continue; s.offDays.push({ id: C.uid(), report: true, ...o, official: undefined }); n++; }
+  s.offDays.sort((a, b) => a.from.localeCompare(b.from)); holSync(s); changed(); return n;
+}
+const sesOnOff = o => { const set = new Set(offAll(o)); return S.sessions.filter(x => set.has(x.date) && C.counted(x)); };
+/** Hộp thoại quản lý lịch nghỉ lễ, Tết */
+function offManager(year) {
+  let Y = +(year || UI.month || TODAY()).slice(0, 4); if (+(UI.month || '').slice(5, 7) >= 11 && !year) Y += 1;
+  modal({ title: 'Lịch nghỉ lễ, Tết', wide: true, body: '<div id="offB"></div>', foot: '<button class="btn pri" data-x2>Xong</button>', onMount: (el, close) => {
+    const B = $('#offB', el); $('[data-x2]', el).onclick = () => { close(); render(); };
+    const draw = () => {
+      const s = S.settings, st = s.schoolTet || { from: 23, to: 7 }, list = (s.offDays || []).filter(o => o.from.slice(0, 4) == Y || (o.to || o.from).slice(0, 4) == Y);
+      const pre = offPresets(Y), tB = LUNAR.toSolar(st.to, 1, Y); let tA = LUNAR.toSolar(st.from, 12, Y - 1); if (!tA || LUNAR.fromSolar(tA).m !== 12) tA = LUNAR.toSolar(29, 12, Y - 1);
+      B.innerHTML = `<div class="toolbar" style="margin-bottom:8px"><button class="btn" data-y="-1">${ico('left')}</button><b style="font-size:16px">Năm ${Y}</b><button class="btn" data-y="1">${ico('right')}</button><span class="sp"></span><span class="small t2">Tết ${LUNAR.canChi(Y)}: mùng 1 = ${C.thu(LUNAR.toSolar(1, 1, Y))} ${C.dmy(LUNAR.toSolar(1, 1, Y))}</span></div>
+        <div class="card" style="padding:10px 12px;margin-bottom:10px"><b>1. Lịch nghỉ theo quy định Nhà nước năm ${Y}</b>
+          <div class="small t2" style="margin:4px 0 6px">Dòng có dấu ✔ là lịch đã được Thủ tướng/Bộ Nội vụ chính thức thông báo; dòng còn lại tính theo Bộ luật Lao động (kèm nghỉ bù khi trùng thứ Bảy, Chủ nhật) – kiểm tra lại khi có thông báo mới. Ngày lễ áp dụng cho cán bộ, công chức, viên chức nghỉ thứ Bảy và Chủ nhật.</div>
+          <div class="tbl-wrap"><table class="t noresp"><tr><th></th><th>Dịp nghỉ</th><th>Thời gian</th><th>Căn cứ</th></tr>${pre.map((o, i) => { const has = list.some(x => x.from === o.from && x.to === o.to && x.name === o.name); return `<tr><td><input type="checkbox" class="pr" data-i="${i}" ${has ? 'disabled' : 'checked'}></td><td>${o.official ? '✔ ' : ''}<b>${esc(o.name)}</b>${has ? ' <span class="small muted">(đã có)</span>' : ''}</td><td class="nowrap">${offSpan(o)}${(o.comp || []).map(c => `<div class="small" style="color:#e65100">🔁 Nghỉ bù ${esc(bu1(c))}</div>`).join('')}</td><td class="small">${esc(o.basis)}</td></tr>`; }).join('')}</table></div>
+          <button class="btn pri sm" id="prAdd" style="margin-top:6px">${ico('plus')}Thêm các dịp đã chọn vào lịch</button></div>
+        <div class="card" style="padding:10px 12px;margin-bottom:10px"><b>2. Lịch nghỉ Tết của trường (giáo viên, học sinh) theo âm lịch</b>
+          <div class="small t2" style="margin:4px 0 6px">Nhiều trường cho giáo viên, học sinh nghỉ Tết dài hơn công chức (theo kế hoạch năm học của Bộ GD&ĐT / UBND tỉnh). Nhập theo âm lịch, ứng dụng tự đổi sang dương lịch.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label class="f" style="width:150px">Từ ngày (tháng Chạp)<input type="number" min="1" max="30" id="stA" value="${st.from}"></label><label class="f" style="width:150px">đến hết mùng (tháng Giêng)<input type="number" min="1" max="30" id="stB" value="${st.to}"></label>
+          <div class="small" style="padding-bottom:8px">→ <b>${tA && tB ? offSpan({ from: tA, to: tB }) : '—'}</b></div><button class="btn sm" id="stAdd" ${tA && tB ? '' : 'disabled'}>${ico('plus')}Thêm vào lịch</button></div>
+          <label class="f" style="margin-top:6px">Căn cứ (số quyết định / kế hoạch năm học của trường)<input id="stBasis" placeholder="VD: Kế hoạch năm học 2026–2027 của trường"></label></div>
+        <div class="card" style="padding:10px 12px;margin-bottom:10px"><b>3. Thêm ngày nghỉ khác</b> <span class="small t2">(nghỉ hè, nghỉ theo quyết định của trường, nghỉ đột xuất…)</span>
+          <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px"><label class="f">Tên<input id="oN" placeholder="VD: Nghỉ hè 2027"></label><label class="f">Loại<select id="oK">${Object.entries(OFF_KIND).map(([k, v]) => opt(k, v, 'khac')).join('')}</select></label><label class="f">Từ ngày<input type="date" id="oF"></label><label class="f">Đến hết ngày<input type="date" id="oT"></label><label class="f">Căn cứ<input id="oB"></label></div>
+          <button class="btn sm" id="oAdd" style="margin-top:6px">${ico('plus')}Thêm</button></div>
+        <b>Lịch nghỉ đã có năm ${Y} (${list.length})</b>
+        <div class="tbl-wrap" style="margin-top:4px"><table class="t noresp"><tr><th>Dịp nghỉ</th><th>Loại</th><th>Thời gian</th><th>Âm lịch</th><th>Nghỉ bù / làm bù</th><th title="Ghi vào báo cáo công việc tháng">Vào báo cáo</th><th></th></tr>
+          ${list.map(o => { const n = sesOnOff(o).length; return `<tr><td><input data-o="${o.id}|name" value="${esc(o.name)}" style="width:100%;min-width:180px">${n ? `<div class="small" style="color:var(--warn)">⚠ ${n} buổi dạy rơi vào thời gian nghỉ</div>` : ''}</td><td><select data-o="${o.id}|kind">${Object.entries(OFF_KIND).map(([k, v]) => opt(k, v, o.kind)).join('')}</select></td><td class="nowrap"><input type="date" data-o="${o.id}|from" value="${o.from}"> → <input type="date" data-o="${o.id}|to" value="${o.to || o.from}"></td><td class="small nowrap">${LUNAR.label(o.from)}${o.to && o.to !== o.from ? '<br>→ ' + LUNAR.label(o.to) : ''}</td><td class="small" style="min-width:230px">${(o.comp || []).map((c, k) => `<div style="color:#e65100">🔁 ${esc(bu1(c))} <a href="#" data-cx="${o.id}|comp|${k}" title="Xoá">✕</a></div>`).join('')}${(o.swap || []).map((c, k) => `<div style="color:#1565c0">💼 Làm bù ${C.thu(c.date)} ${C.dmy(c.date)}${c.for ? ` (thay ${C.dm(c.for)})` : ''}${c.note ? ' – ' + esc(c.note) : ''} <a href="#" data-cx="${o.id}|swap|${k}" title="Xoá">✕</a></div>`).join('')}${compForm(o)}</td><td class="center"><input type="checkbox" data-o="${o.id}|report" ${o.report !== false ? 'checked' : ''}></td><td><button class="btn sm ghost" data-del="${o.id}" title="Xoá">${ico('x')}</button></td></tr>`; }).join('') || '<tr><td colspan="7" class="muted">Chưa có – bấm “Thêm các dịp đã chọn” ở mục 1.</td></tr>'}</table></div>
+        <div class="small muted" style="margin-top:6px">Ngày nghỉ hiện trên Thời khóa biểu (chế độ Tháng), dùng để cảnh báo xếp lịch trùng ngày nghỉ, và được ghi vào <b>Báo cáo công việc tháng</b> (mục kết quả của tháng có ngày nghỉ, mục kế hoạch của tháng trước đó). Báo cáo đã lập: mở báo cáo, bấm “Sinh lại” để cập nhật.</div>`;
+      $$('[data-y]', B).forEach(b => b.onclick = () => { Y += +b.dataset.y; draw(); });
+      $('#prAdd', B).onclick = () => { const sel = $$('.pr', B).filter(x => x.checked && !x.disabled).map(x => pre[+x.dataset.i]); const n = offAdd(sel); toast(n ? `Đã thêm ${n} dịp nghỉ` : 'Không có dịp mới'); draw(); };
+      ['stA', 'stB'].forEach(id => $('#' + id, B).onchange = () => { s.schoolTet = { from: Math.max(1, Math.min(30, +$('#stA', B).value || 23)), to: Math.max(1, Math.min(30, +$('#stB', B).value || 7)) }; changed(); draw(); });
+      $('#stAdd', B).onclick = () => {
+        const name = `Nghỉ Tết Nguyên đán ${LUNAR.canChi(Y)} ${Y} (lịch của trường: ${st.from} tháng Chạp – mùng ${st.to} tháng Giêng)`;
+        const n = offAdd([{ name, kind: 'truong', from: tA, to: tB, basis: $('#stBasis', B).value.trim() || 'Kế hoạch năm học của nhà trường' }]);
+        // tránh ghi 2 lần vào báo cáo: bỏ chọn "vào báo cáo" cho lịch Tết chung nằm trong khoảng nghỉ của trường
+        (s.offDays || []).forEach(o => { if ((o.kind === 'tet' || o.kind === 'bu') && o.from >= tA && (o.to || o.from) <= tB) o.report = false; });
+        changed(); toast(n ? 'Đã thêm lịch nghỉ Tết của trường' : 'Đã có lịch này'); draw();
+      };
+      $('#oAdd', B).onclick = () => { const f = $('#oF', B).value, t = $('#oT', B).value || f, nm = $('#oN', B).value.trim(); if (!nm || !f) return toast('Nhập tên và ngày bắt đầu'); if (t < f) return toast('Ngày kết thúc phải sau ngày bắt đầu'); offAdd([{ name: nm, kind: $('#oK', B).value, from: f, to: t, basis: $('#oB', B).value.trim() }]); draw(); };
+      $$('[data-o]', B).forEach(i => i.onchange = () => { const [id, f] = i.dataset.o.split('|'), o = s.offDays.find(x => x.id === id); if (!o) return; o[f] = i.type === 'checkbox' ? i.checked : i.value; if (o.to < o.from) o.to = o.from; holSync(s); changed(); if (f !== 'name') draw(); });
+      $$('[data-del]', B).forEach(b => b.onclick = () => { s.offDays = s.offDays.filter(x => x.id !== b.dataset.del); holSync(s); changed(); draw(); });
+      $$('[data-cx]', B).forEach(a => a.onclick = e => { e.preventDefault(); const [id, f, k] = a.dataset.cx.split('|'), o = s.offDays.find(x => x.id === id); if (o && o[f]) { o[f].splice(+k, 1); holSync(s); changed(); draw(); } });
+      bindCompForms(B, draw);
+    };
+    draw();
+  } });
+}
+/** Ghép các ngày liên tiếp thành đoạn: "từ … đến hết …; và …" */
+function spanTxt(days) {
+  const g = []; days.forEach(d => { const l = g[g.length - 1]; if (l && C.addDays(l[1], 1) === d) l[1] = d; else g.push([d, d]); });
+  const one = d => `${C.thu(d)} ${C.dmy(d)} (${LUNAR.label(d)})`;
+  return g.map(([x, y], i) => (i ? '' : 'từ ') + (x === y ? (i ? 'ngày ' : '') + one(x) : `${i ? 'từ ' : ''}${one(x)} đến hết ${one(y)}`)).join('; và ');
+}
+/** Ô nhập nghỉ bù / làm bù cho một dịp nghỉ */
+function compSuggest(o) { const hol = new Set((S.settings.holidays || [])), days = offDates(o), we = days.filter(isWE).filter(d => !(o.comp || []).some(c => c.for === d)); let d = C.addDays(o.to || o.from, 1); while (isWE(d) || hol.has(d)) d = C.addDays(d, 1); return { date: d, for: we[0] || days[0] }; }
+function compForm(o) { const g = compSuggest(o); return `<details class="cpf" style="margin-top:3px"><summary class="small" style="cursor:pointer;color:var(--brand)">+ Ghi nghỉ bù / làm bù</summary><div style="display:grid;gap:4px;margin-top:4px">
+  <select data-cf="${o.id}|t"><option value="comp">Nghỉ bù (ngày nghỉ thêm)</option><option value="swap">Đi làm bù / hoán đổi (ngày phải đi làm)</option></select>
+  <label class="small">Ngày<input type="date" data-cf="${o.id}|d" value="${g.date}"></label><label class="small">Bù / thay cho ngày<input type="date" data-cf="${o.id}|f" value="${g.for || ''}"></label>
+  <input data-cf="${o.id}|n" placeholder="Ghi chú (VD: 1/5 trùng thứ Bảy; theo TB số …)"><button class="btn sm" data-cfok="${o.id}">Lưu</button></div></details>`; }
+function bindCompForms(root, after) {
+  $$('[data-cfok]', root).forEach(b => b.onclick = () => {
+    const id = b.dataset.cfok, v = k => ($(`[data-cf="${id}|${k}"]`, root) || {}).value || '', o = S.settings.offDays.find(x => x.id === id); if (!o) return;
+    const t = v('t'), d = v('d'); if (!d) return toast('Chọn ngày');
+    if (Math.abs((new Date(d) - new Date(o.from)) / 864e5) > 60) return toast('Ngày bù cách dịp nghỉ quá 60 ngày – kiểm tra lại');
+    (o[t] = o[t] || []).push({ date: d, for: v('f') || null, note: v('n').trim() }); o[t].sort((x, y) => x.date.localeCompare(y.date));
+    holSync(S.settings); changed(); toast(t === 'comp' ? `Đã ghi nghỉ bù ${C.dmy(d)}` : `Đã ghi đi làm bù ${C.dmy(d)}`); after && after();
+  });
+}
+/** Nhấp vào một ngày trên lịch tháng: đánh dấu / bỏ ngày nghỉ */
+function offDayModal(d) {
+  const ex = offOn(d), l = LUNAR.fromSolar(d), near = (S.settings.offDays || []).filter(o => Math.abs((new Date(d) - new Date(o.from)) / 864e5) <= 45 || Math.abs((new Date(d) - new Date(o.to || o.from)) / 864e5) <= 45).sort((x, y) => Math.abs(new Date(d) - new Date(x.from)) - Math.abs(new Date(d) - new Date(y.from)));
+  modal({ title: `${C.thu(d)} ${C.dmy(d)} · âm lịch ${LUNAR.label(d)} năm ${LUNAR.canChi(l.y)}`, body: `
+    ${ex.length ? `<div class="banner warn" style="margin-bottom:8px"><div>Ngày này thuộc: ${ex.map(o => `<b>${esc(o.name)}</b> (${offSpan(o)})`).join('; ')}</div></div>` : ''}${[...compOn(d).map(x => ['🔁 Nghỉ bù', x]), ...swapOn(d).map(x => ['💼 Đi làm bù', x])].map(([lb, x]) => `<div class="banner" style="margin-bottom:6px"><div>${lb}: ${esc(x.o.name)}${x.c.for ? ` – bù/thay cho ${C.dmy(x.c.for)}` : ''}${x.c.note ? ' – ' + esc(x.c.note) : ''}</div></div>`).join('')}
+    <div class="grid2"><label class="f">Tên ngày nghỉ<input id="dN" value="${ex.length ? '' : 'Nghỉ theo quyết định của trường'}"></label><label class="f">Loại<select id="dK">${Object.entries(OFF_KIND).map(([k, v]) => opt(k, v, 'truong')).join('')}</select></label>
+    <label class="f">Từ ngày<input type="date" id="dF" value="${d}"></label><label class="f">Đến hết ngày<input type="date" id="dT" value="${d}"></label></div>
+    <label class="f">Căn cứ<input id="dB" placeholder="Số thông báo / quyết định"></label>
+    ${near.length ? `<div class="card" style="padding:8px 10px;margin-top:8px"><b>Hoặc ghi ngày này là ngày bù của dịp lễ gần đó</b>
+      <div class="grid2" style="margin-top:6px"><label class="f">Dịp lễ<select id="cpO">${near.map(o => opt(o.id, `${o.name.replace(/\s*\(.*\)\s*$/, '')} (${C.dm(o.from)}–${C.dm(o.to || o.from)})`, near[0].id)).join('')}</select></label>
+      <label class="f">Loại<select id="cpT"><option value="comp" ${isWE(d) ? '' : 'selected'}>Nghỉ bù (được nghỉ ngày này)</option><option value="swap" ${isWE(d) ? 'selected' : ''}>Đi làm bù / hoán đổi (đi làm ngày này)</option></select></label>
+      <label class="f">Bù / thay cho ngày<input type="date" id="cpF" value="${(offDates(near[0]).filter(isWE)[0]) || near[0].from}"></label><label class="f">Ghi chú<input id="cpN" placeholder="VD: 1/5 trùng thứ Bảy"></label></div>
+      <button class="btn sm" id="cpOk" style="margin-top:6px">Lưu ghi chú bù</button></div>` : ''}`,
+    foot: `${[...compOn(d).map(x => ['comp', x]), ...swapOn(d).map(x => ['swap', x])].map(([t, x]) => `<button class="btn" data-rc="${x.o.id}|${t}">Bỏ ghi ${t === 'comp' ? 'nghỉ bù' : 'làm bù'}</button>`).join('')}${ex.filter(o => d >= o.from && d <= (o.to || o.from)).map(o => `<button class="btn danger" data-rm="${o.id}">Xoá “${esc(o.name.length > 28 ? o.name.slice(0, 26) + '…' : o.name)}”</button>`).join('')}<button class="btn" data-mg>Lịch nghỉ cả năm…</button><span class="sp" style="flex:1"></span><button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>Đánh dấu nghỉ</button>`,
+    onMount: (el, close) => {
+      $('[data-x2]', el).onclick = close; $('[data-mg]', el).onclick = () => { close(); offManager(d); };
+      const cpo = $('#cpO', el); if (cpo) { cpo.onchange = () => { const o = near.find(x => x.id === cpo.value); $('#cpF', el).value = offDates(o).filter(isWE)[0] || o.from; };
+        $('#cpOk', el).onclick = () => { const o = near.find(x => x.id === cpo.value), t = $('#cpT', el).value; (o[t] = o[t] || []).push({ date: d, for: $('#cpF', el).value || null, note: $('#cpN', el).value.trim() }); o[t].sort((x, y) => x.date.localeCompare(y.date)); holSync(S.settings); changed(); close(); render(); toast(t === 'comp' ? `Đã ghi ${C.dmy(d)} là ngày nghỉ bù – ${o.name}` : `Đã ghi ${C.dmy(d)} là ngày đi làm bù`, 5000); }; }
+      $$('[data-rc]', el).forEach(b => b.onclick = () => { const [id, t] = b.dataset.rc.split('|'), o = S.settings.offDays.find(x => x.id === id); if (o) o[t] = (o[t] || []).filter(c => c.date !== d); holSync(S.settings); changed(); close(); render(); toast('Đã bỏ ghi chú bù'); });
+      $$('[data-rm]', el).forEach(b => b.onclick = () => { S.settings.offDays = S.settings.offDays.filter(x => x.id !== b.dataset.rm); holSync(S.settings); changed(); close(); render(); toast('Đã xoá ngày nghỉ'); });
+      $('[data-ok]', el).onclick = () => { const f = $('#dF', el).value, t = $('#dT', el).value || f, nm = $('#dN', el).value.trim(); if (!nm || !f || t < f) return toast('Kiểm tra tên và khoảng ngày'); offAdd([{ name: nm, kind: $('#dK', el).value, from: f, to: t, basis: $('#dB', el).value.trim() }]); close(); render(); const n = sesOnOff({ from: f, to: t }).length; toast(n ? `Đã đánh dấu nghỉ – có ${n} buổi dạy trùng, hãy chuyển thành nghỉ / dạy bù` : 'Đã đánh dấu ngày nghỉ', 5000); };
+    } });
+}
+function bindHolCells(ct) {
+  const b = $('#holT', ct); if (b) b.onclick = () => offManager();
+  $$('.month .d[data-day]', ct).forEach(c => c.onclick = e => { if (e.target.closest('[data-s],[data-evt],a,button')) return; offDayModal(c.dataset.day); });
+}
+const holCell = d => { const cp = compOn(d)[0], sw = swapOn(d)[0];
+  if (sw) return `<div class="mchip swapc" title="${esc('Đi làm bù (hoán đổi) – ' + sw.o.name + (sw.c.note ? ' · ' + sw.c.note : ''))}">💼 Làm bù${sw.c.for ? ' cho ' + C.dm(sw.c.for) : ''}</div>`;
+  if (cp) return `<div class="mchip compc" title="${esc('Nghỉ bù – ' + cp.o.name + ' · ' + bu1(cp.c))}">🔁 Nghỉ bù${cp.c.for ? ' cho ' + C.dm(cp.c.for) : ''}</div>`;
+  const o = offOn(d)[0]; return o ? `<div class="mchip holc" title="${esc(o.name + ' · ' + offSpan(o) + (o.basis ? ' · ' + o.basis : ''))}">🎌 ${esc(o.name.replace(/\s*\(.*\)\s*$/, ''))}</div>` : ''; };
+const lunCell = d => { const l = LUNAR.fromSolar(d); return l.d === 1 || d.slice(8) === '01' ? `${l.d}/${l.m}${l.leap ? 'n' : ''}` : String(l.d); };
+(() => { try { const st = document.createElement('style'); st.textContent = '.month .d.hol{background:linear-gradient(0deg,rgba(229,57,53,.07),rgba(229,57,53,.07)),var(--surface)}.month .d[data-day]{cursor:pointer;min-width:0}.mchip.holc{background:#fdecea;color:#b71c1c;border-left:3px solid #e53935;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}.mchip.compc{background:#fff3e0;color:#e65100;border-left:3px solid #fb8c00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}.mchip.swapc{background:#e3f2fd;color:#1565c0;border-left:3px solid #1e88e5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}.month .d.swp{background:linear-gradient(0deg,rgba(30,136,229,.07),rgba(30,136,229,.07)),var(--surface)}.month .d .n small.lun{font-size:9.5px;font-weight:400;color:var(--text-3,#999);margin-left:5px}'; document.head.appendChild(st); } catch (e) { } })();
+
+/* ---- Báo cáo công việc tháng: ghi nhận thời gian nghỉ ---- */
+(() => {
+  const b0 = C.buildMonthReport;
+  C.buildMonthReport = function (state, m, opt = {}) {
+    const r = b0.apply(this, arguments); if (!r) return r;
+    const offs = (state.settings.offDays || []).filter(o => o.report !== false);
+    const lastD = mm => { const [y, mo] = mm.split('-').map(Number); return C.iso(new Date(y, mo, 0)); };
+    const inMon = (o, mm) => offAll(o).concat((o.swap || []).map(w => w.date)).some(d => d >= mm + '-01' && d <= lastD(mm));
+    const rowsFor = (mm, plan) => offs.filter(o => inMon(o, mm)).map(o => {
+      const full = offAll(o), all = full.filter(d => d >= mm + '-01' && d <= lastD(mm)), wd = all.filter(d => !isWE(d)).length;
+      const cps = (o.comp || []).filter(c => c.date >= mm + '-01' && c.date <= lastD(mm)), sws = (o.swap || []).filter(c => c.date >= mm + '-01' && c.date <= lastD(mm));
+      if (!all.length && !sws.length) return null;
+      const a = all[0], b = all[all.length - 1], cut = all.length && (a !== full[0] || b !== full[full.length - 1]);
+      const swT = sws.map(w => `${C.thu(w.date)} ${C.dmy(w.date)}${w.for ? ' (thay cho ' + C.thu(w.for) + ' ' + C.dmy(w.for) + ')' : ''}${w.note ? ' – ' + w.note : ''}`).join('; ');
+      const text = (all.length ? `${o.name}: nghỉ ${spanTxt(all)} – ${all.length} ngày${!wd ? ', trùng ngày nghỉ hằng tuần' : wd !== all.length ? `, trong đó ${wd} ngày làm việc` : ''}${cut ? ` (cả đợt: ${C.dmy(full[0])} – ${C.dmy(full[full.length - 1])})` : ''}.${cps.length ? `\nTrong đó nghỉ bù: ${cps.map(bu1).join('; ')}.` : ''}${sws.length ? `\nĐi làm bù (hoán đổi): ${swT}.` : ''}`
+        : `${o.name}: đi làm bù (hoán đổi) ${swT}.`) + (o.basis ? `\nCăn cứ: ${o.basis}.` : '');
+      return plan ? { auto: true, off: true, text, due: C.dmy(b || sws[0].date), partner: '' } : { auto: true, off: true, text, result: all.length ? 'Nghỉ theo quy định' : 'Thực hiện theo quy định', partner: '', tiet: 0 };
+    });
+    const put = (arr, rows) => { rows = rows.filter(Boolean); if (!rows.length || !arr) return; const i = arr.findIndex(x => x.std); arr.splice(i < 0 ? arr.length : i, 0, ...rows); };
+    put(r.items, rowsFor(m, false)); put(r.plan, rowsFor(C.nextMonth(m), true));
+    return r;
+  };
+})();
+
+/* =================== phần LỊCH .ICS ĐẦY ĐỦ (v3.4) – buổi dạy, tập huấn/sự kiện, nghỉ lễ/Tết/bù, công việc, hạn nộp =================== */
+const ICS = (() => {
+  const enc = new TextEncoder(), blen = s => enc.encode(s).length;
+  const esc = s => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const fold = l => { const out = []; let s = l; while (blen(s) > 74) { let i = Math.min(74, s.length); while (i > 1 && blen(s.slice(0, i)) > 74) i--; if (/[\uD800-\uDBFF]/.test(s[i - 1])) i--; out.push(s.slice(0, i)); s = ' ' + s.slice(i); } out.push(s); return out.join('\r\n'); };
+  const dt = (d, hm) => d.replace(/-/g, '') + 'T' + String(hm || '07:00').replace(':', '').padEnd(4, '0').slice(0, 4) + '00';
+  const dd = d => d.replace(/-/g, '');
+  const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const VTZ = ['BEGIN:VTIMEZONE', 'TZID:Asia/Ho_Chi_Minh', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0700', 'TZOFFSETTO:+0700', 'TZNAME:ICT', 'END:STANDARD', 'END:VTIMEZONE'];
+  return { esc, fold, dt, dd, stamp, VTZ };
+})();
+const hmOk = x => /^\d{1,2}:\d{2}$/.test(String(x || '').trim()) ? String(x).trim().padStart(5, '0') : null;
+/** Dựng tệp .ics đầy đủ. o = {from, to, cls, ses, cancelled, ev, off, works, dl, alarmSes, alarmEv} */
+function buildFullICS(o) {
+  const st = C.stimes(S.settings), ds = ICS.stamp(), seq = Math.max(0, Math.floor((Date.now() - Date.UTC(2026, 0, 1)) / 60000));
+  const T = ICS.esc, tz = 'TZID=Asia/Ho_Chi_Minh', inR = d => d >= o.from && d <= o.to, n = { ses: 0, ev: 0, off: 0, works: 0, dl: 0 };
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GioDayPro//Lich giang day v3//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + T('GiờDạy Pro' + (S.settings.teacher ? ' – ' + S.settings.teacher : '')), 'X-WR-CALDESC:' + T(`Lịch giảng dạy, tập huấn, nghỉ lễ – xuất ngày ${C.dmy(TODAY())}`), 'X-WR-TIMEZONE:Asia/Ho_Chi_Minh', ...ICS.VTZ];
+  const ev = (uid, f) => { L.push('BEGIN:VEVENT', 'UID:' + uid + '@giodaypro', 'DTSTAMP:' + ds, 'LAST-MODIFIED:' + ds, 'SEQUENCE:' + seq); f.filter(Boolean).forEach(x => L.push(x)); L.push('END:VEVENT'); };
+  const alarm = (min, text) => min ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT' + min + 'M', 'DESCRIPTION:' + T(text), 'END:VALARM'] : [];
+  const allDay = (a, b) => ['DTSTART;VALUE=DATE:' + ICS.dd(a), 'DTEND;VALUE=DATE:' + ICS.dd(C.addDays(b || a, 1))];
+  // 1. Buổi dạy
+  if (o.ses) for (const s of S.sessions.filter(x => inR(x.date) && (!o.cls || String(x.classCode).split(',').includes(o.cls))).sort((a, b) => a.date.localeCompare(b.date))) {
+    const on = C.counted(s); if (!on && !o.cancelled) continue;
+    const c = courseOf(s) || {}, a = (st[s.shift] || st.S)[0], b = s.shift === 'SC' ? st.C[1] : (st[s.shift] || st.C)[1];
+    const off = on ? '' : (C.stText ? C.stText(s, S) : 'Nghỉ');
+    const desc = [`Học phần: ${c.subject || s.subject || ''}${c.totalPeriods ? ` (${c.totalPeriods} tiết)` : ''}`, `Lớp: ${s.classCode}`, s.pFrom != null ? `Tiết ${s.pFrom}–${s.pTo} (${C.periods(s)} tiết)` : '', `Buổi: ${C.SHIFTS[s.shift] || s.shift} ${a}–${b}`, s.room ? 'Phòng: ' + s.room : '', s.location ? 'Địa điểm: ' + s.location : '', s.makeupOf ? 'Dạy bù' : '', s.isEnd ? 'Kết thúc học phần' : '', off ? 'Tình trạng: ' + off : '', s.note ? 'Ghi chú: ' + s.note : ''].filter(Boolean).join('\n');
+    ev(s.id, ['DTSTART;' + tz + ':' + ICS.dt(s.date, a), 'DTEND;' + tz + ':' + ICS.dt(s.date, b),
+      'SUMMARY:' + T(`${on ? '' : '[' + (off || 'Nghỉ') + '] '}${s.makeupOf ? '[Dạy bù] ' : ''}${s.classCode} · ${c.subject || s.subject || ''}${s.pFrom != null ? ` (tiết ${s.pFrom}-${s.pTo})` : ''}`),
+      'LOCATION:' + T([s.room, s.location].filter(Boolean).join(' – ')), 'DESCRIPTION:' + T(desc), 'CATEGORIES:' + T('Giảng dạy'), on ? 'STATUS:CONFIRMED' : 'STATUS:CANCELLED', on ? 'TRANSP:OPAQUE' : 'TRANSP:TRANSPARENT',
+      ...(on ? alarm(o.alarmSes, `Sắp đến giờ dạy ${s.classCode}${s.room ? ' – ' + s.room : ''}`) : [])]); n.ses++;
+  }
+  // 2. Tập huấn, hội thảo, họp, coi thi…
+  if (o.ev) for (const e of (S.events || []).filter(e => (e.date <= o.to && (e.dateTo || e.date) >= o.from))) {
+    if (e.status === 'cancel' && !o.cancelled) continue;
+    const kind = (C.EVENT_KINDS || {})[e.kind] || 'Sự kiện', desc = [kind, e.organizer ? 'Đơn vị tổ chức: ' + e.organizer : '', e.role ? 'Vai trò: ' + e.role : '', e.decisionNo ? 'Quyết định / giấy mời: ' + e.decisionNo : '', C.eventPeriods(e) ? `Tính ${C.eventPeriods(e)} tiết` : '', e.note ? 'Ghi chú: ' + e.note : ''].filter(Boolean).join('\n');
+    const base = ['SUMMARY:' + T(`${e.status === 'cancel' ? '[Huỷ] ' : ''}${kind.split(' /')[0]}: ${e.title}`), 'LOCATION:' + T(e.location || ''), 'DESCRIPTION:' + T(desc), 'CATEGORIES:' + T(kind),
+      e.status === 'cancel' ? 'STATUS:CANCELLED' : e.status === 'plan' ? 'STATUS:TENTATIVE' : 'STATUS:CONFIRMED'];
+    const tf = hmOk(e.timeFrom), tt = hmOk(e.timeTo);
+    if (tf && (!e.dateTo || e.dateTo === e.date)) { ev('ev-' + e.id, ['DTSTART;' + tz + ':' + ICS.dt(e.date, tf), 'DTEND;' + tz + ':' + ICS.dt(e.date, tt && tt > tf ? tt : (+tf.slice(0, 2) + 2 + '').padStart(2, '0') + tf.slice(2)), ...base, ...(e.status !== 'cancel' ? alarm(o.alarmEv, 'Sắp đến: ' + e.title) : [])]); n.ev++; continue; }
+    // theo buổi: mỗi ngày một khối từ buổi đầu đến buổi cuối của ngày đó
+    const byDay = {}; C.eventSlotList(e).forEach(([d, x]) => (byDay[d] = byDay[d] || []).push(x));
+    Object.entries(byDay).filter(([d]) => inR(d)).forEach(([d, xs], i, arr) => {
+      const a = xs.includes('S') ? st.S[0] : xs.includes('C') ? st.C[0] : st.T[0], b = xs.includes('T') ? st.T[1] : xs.includes('C') ? st.C[1] : st.S[1];
+      ev('ev-' + e.id + (arr.length > 1 ? '-' + ICS.dd(d) : ''), ['DTSTART;' + tz + ':' + ICS.dt(d, a), 'DTEND;' + tz + ':' + ICS.dt(d, b), ...base.map(x => arr.length > 1 && x.startsWith('SUMMARY:') ? x + T(` (ngày ${i + 1}/${arr.length})`) : x), ...(e.status !== 'cancel' && i === 0 ? alarm(o.alarmEv, 'Sắp đến: ' + e.title) : [])]); n.ev++;
+    });
+  }
+  // 3. Nghỉ lễ, Tết, nghỉ bù, làm bù
+  if (o.off) for (const x of (S.settings.offDays || []).filter(x => x.from <= o.to && (x.to || x.from) >= o.from)) {
+    const kind = (typeof OFF_KIND !== 'undefined' && OFF_KIND[x.kind]) || 'Nghỉ', lun = typeof LUNAR !== 'undefined' ? ` (âm lịch: ${LUNAR.label(x.from)}${x.to && x.to !== x.from ? ' → ' + LUNAR.label(x.to) : ''})` : '';
+    const comp = (x.comp || []).filter(c => inR(c.date)), swap = (x.swap || []).filter(c => inR(c.date));
+    ev('off-' + x.id, [...allDay(x.from, x.to || x.from), 'SUMMARY:' + T('🎌 ' + x.name), 'DESCRIPTION:' + T([kind + lun, comp.length ? 'Nghỉ bù: ' + comp.map(c => C.dmy(c.date) + (c.for ? ' (bù cho ' + C.dmy(c.for) + ')' : '')).join('; ') : '', swap.length ? 'Đi làm bù: ' + swap.map(c => C.dmy(c.date)).join('; ') : '', x.basis ? 'Căn cứ: ' + x.basis : ''].filter(Boolean).join('\n')), 'CATEGORIES:' + T('Nghỉ lễ'), 'TRANSP:TRANSPARENT']); n.off++;
+    comp.filter(c => c.date < x.from || c.date > (x.to || x.from)).forEach(c => { ev('off-' + x.id + '-bu-' + ICS.dd(c.date), [...allDay(c.date), 'SUMMARY:' + T(`🔁 Nghỉ bù${c.for ? ' cho ' + C.dm(c.for) : ''} – ${x.name}`), 'DESCRIPTION:' + T([c.note, x.basis ? 'Căn cứ: ' + x.basis : ''].filter(Boolean).join('\n')), 'CATEGORIES:' + T('Nghỉ lễ'), 'TRANSP:TRANSPARENT']); n.off++; });
+    swap.forEach(c => { ev('off-' + x.id + '-lb-' + ICS.dd(c.date), [...allDay(c.date), 'SUMMARY:' + T(`💼 Đi làm bù${c.for ? ' (thay ' + C.dm(c.for) + ')' : ''} – ${x.name}`), 'DESCRIPTION:' + T([c.note, x.basis ? 'Căn cứ: ' + x.basis : ''].filter(Boolean).join('\n')), 'CATEGORIES:' + T('Làm bù'), 'TRANSP:OPAQUE']); n.off++; });
+  }
+  // 4. Công việc quy đổi tiết
+  if (o.works) for (const w of (S.works || []).filter(w => w.from && w.from <= o.to && (w.to || w.from) >= o.from)) {
+    const t = (S.workTypes || []).find(x => x.id === w.typeId) || {}, p = C.workPeriods ? C.workPeriods(w, S.workTypes || []) : 0;
+    ev('w-' + w.id, [...allDay(w.from, w.to || w.from), 'SUMMARY:' + T(`📋 ${w.title}`), 'DESCRIPTION:' + T([t.name, p ? `Quy đổi ${p} tiết` : '', w.partner ? 'Phối hợp: ' + w.partner : '', w.note || '', { plan: 'Kế hoạch', proposed: 'Đề xuất', done: 'Đã hoàn thành' }[w.status] || ''].filter(Boolean).join('\n')), 'CATEGORIES:' + T('Công việc'), 'TRANSP:TRANSPARENT', w.status === 'plan' || w.status === 'proposed' ? 'STATUS:TENTATIVE' : 'STATUS:CONFIRMED']); n.works++;
+  }
+  // 5. Hạn nộp hồ sơ, báo cáo
+  if (o.dl && C.deadlines) { const seen = new Set(); [UI.year, C.schoolYear ? C.schoolYear(o.to) : UI.year].forEach(y => { try { C.deadlines(S, y).filter(x => !x.done && inR(x.date) && x.date >= TODAY() && !seen.has(x.key)).forEach(x => { seen.add(x.key);
+    ev('han-' + C.hash(x.key), [...allDay(x.date), 'SUMMARY:' + T('⏰ Hạn: ' + x.title), 'CATEGORIES:' + T('Hạn nộp'), 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P' + (x.remind || 3) + 'D', 'DESCRIPTION:' + T('Sắp đến hạn: ' + x.title), 'END:VALARM']); n.dl++; }); } catch (e) { } }); }
+  L.push('END:VCALENDAR');
+  return { text: L.map(ICS.fold).join('\r\n') + '\r\n', n };
+}
+function icsModal() {
+  const [ya, yb] = yearRange(UI.year), classes = classOptions(false), s0 = (() => { try { return JSON.parse(localStorage.getItem('gdp-icsopt') || '{}'); } catch (e) { return {}; } })();
+  const ck = (id, lb, def) => `<label class="chip"><input type="checkbox" id="${id}" ${(s0[id] ?? def) ? 'checked' : ''}> ${lb}</label>`;
+  modal({ title: 'Xuất lịch .ics – đồng bộ sang Google Calendar, iPhone, Outlook', wide: true, body: `
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px">
+      <label class="f">Phạm vi<select id="iR"><option value="year">Năm học ${UI.year}</option><option value="future">Từ hôm nay đến hết năm học</option><option value="all">Toàn bộ dữ liệu</option><option value="custom">Tuỳ chọn…</option></select></label>
+      <label class="f">Từ ngày<input type="date" id="iF" value="${ya}"></label><label class="f">Đến ngày<input type="date" id="iT" value="${yb}"></label>
+      <label class="f">Lớp<select id="iC"><option value="">Tất cả lớp</option>${classes.map(c => opt(c, c, '')).join('')}</select></label></div>
+    <div class="b" style="margin:10px 0 4px">Nội dung đưa vào lịch</div>
+    <div class="btns">${ck('iSes', '📚 Buổi dạy', true)}${ck('iEv', '🎓 Tập huấn / hội thảo / họp / coi thi', true)}${ck('iOff', '🎌 Nghỉ lễ, Tết, nghỉ bù, làm bù', true)}${ck('iW', '📋 Công việc quy đổi tiết', true)}${ck('iDl', '⏰ Hạn nộp hồ sơ, báo cáo (chưa hoàn thành, từ hôm nay)', true)}${ck('iX', 'Kèm buổi nghỉ / huỷ (đánh dấu đã huỷ)', true)}</div>
+    <div class="grid2" style="margin-top:8px"><label class="f">Nhắc trước buổi dạy<select id="iA1">${[[0, 'Không nhắc'], [15, '15 phút'], [30, '30 phút'], [60, '1 giờ'], [120, '2 giờ'], [1440, '1 ngày']].map(([v, l]) => opt(v, l, String(s0.iA1 ?? 60))).join('')}</select></label>
+      <label class="f">Nhắc trước tập huấn / sự kiện<select id="iA2">${[[0, 'Không nhắc'], [30, '30 phút'], [60, '1 giờ'], [1440, '1 ngày'], [2880, '2 ngày']].map(([v, l]) => opt(v, l, String(s0.iA2 ?? 1440))).join('')}</select></label></div>
+    <div id="iP" class="small" style="margin-top:8px"></div>
+    <details style="margin-top:8px"><summary class="small" style="cursor:pointer"><b>Cách đồng bộ vào ứng dụng lịch</b></summary><div class="small t2" style="margin-top:6px;line-height:1.6">
+      <b>Google Calendar</b> (máy tính): calendar.google.com › ⚙ Cài đặt › <i>Thêm lịch › Tạo lịch mới</i> (đặt tên “GiờDạy Pro”) › <i>Nhập và xuất › Nhập</i> › chọn tệp .ics, chọn lịch “GiờDạy Pro” › Nhập. Điện thoại Android dùng Google Calendar sẽ tự hiện.<br>
+      <b>iPhone / iPad</b>: gửi tệp .ics qua Zalo/Mail cho chính mình › mở tệp › <i>Thêm tất cả</i> (chọn lịch riêng nếu được hỏi).<br>
+      <b>Outlook</b>: Tệp › Mở và xuất › Nhập/Xuất › Nhập tệp iCalendar (.ics).<br>
+      <b>Cập nhật lần sau</b>: mỗi sự kiện có mã riêng (UID) không đổi. Outlook, Apple Lịch cập nhật được sự kiện đã nhập. Google Calendar có thể không ghi đè sự kiện đã có: cách chắc chắn nhất là dùng lịch riêng “GiờDạy Pro”, khi cần cập nhật thì xoá lịch đó, tạo lại rồi nhập tệp mới, để không bị trùng.</div></details>`,
+    foot: `<button class="btn" data-x2>Đóng</button><button class="btn pri" data-ok>${ico('dl')}Tải tệp .ics</button>`,
+    onMount: (el, close) => {
+      const g = () => { const r = $('#iR', el).value; if (r === 'year') { $('#iF', el).value = ya; $('#iT', el).value = yb; } if (r === 'future') { $('#iF', el).value = TODAY(); $('#iT', el).value = yb; }
+        if (r === 'all') { const ds = [...S.sessions.map(s => s.date), ...(S.events || []).map(e => e.date), ...(S.settings.offDays || []).map(x => x.to || x.from)].filter(Boolean).sort(); $('#iF', el).value = ds[0] || ya; $('#iT', el).value = ds[ds.length - 1] || yb; }
+        return { from: $('#iF', el).value, to: $('#iT', el).value, cls: $('#iC', el).value, ses: $('#iSes', el).checked, ev: $('#iEv', el).checked, off: $('#iOff', el).checked, works: $('#iW', el).checked, dl: $('#iDl', el).checked, cancelled: $('#iX', el).checked, alarmSes: +$('#iA1', el).value, alarmEv: +$('#iA2', el).value }; };
+      const prev = () => { const o = g(); if (!o.from || !o.to || o.to < o.from) return $('#iP', el).textContent = 'Kiểm tra khoảng ngày'; const { n } = buildFullICS(o);
+        $('#iP', el).innerHTML = `Sẽ xuất: <b>${n.ses}</b> buổi dạy · <b>${n.ev}</b> tập huấn/sự kiện · <b>${n.off}</b> mục nghỉ lễ/bù · <b>${n.works}</b> công việc · <b>${n.dl}</b> hạn nộp (${C.dmy(o.from)} – ${C.dmy(o.to)}).`; };
+      $$('input,select', el).forEach(x => x.addEventListener('change', () => { if (x.id === 'iF' || x.id === 'iT') $('#iR', el).value = 'custom'; prev(); }));
+      prev(); $('[data-x2]', el).onclick = close;
+      $('[data-ok]', el).onclick = () => { const o = g(); if (!o.from || !o.to || o.to < o.from) return toast('Kiểm tra khoảng ngày');
+        try { localStorage.setItem('gdp-icsopt', JSON.stringify({ iSes: o.ses, iEv: o.ev, iOff: o.off, iW: o.works, iDl: o.dl, iX: o.cancelled, iA1: o.alarmSes, iA2: o.alarmEv })); } catch (e) { }
+        const r = buildFullICS(o), tot = Object.values(r.n).reduce((a, b) => a + b, 0); if (!tot) return toast('Không có mục nào trong khoảng đã chọn');
+        download(`GioDayPro_Lich_${o.from.replace(/-/g, '')}-${o.to.replace(/-/g, '')}${o.cls ? '_' + o.cls.replace(/[^\w]+/g, '') : ''}.ics`, r.text, 'text/calendar');
+        toast(`Đã xuất ${tot} mục lịch – mở tệp bằng Google Calendar / Lịch iPhone / Outlook`, 6000); close(); };
+    } });
+}
+
 /* =================== phần 11: đụng lịch · nghỉ phép · dạy thay · dạy bù (TKB bổ sung) =================== */
 (() => { const st = document.createElement('style'); st.textContent = `
   .ses.off,.mchip.off{opacity:.62;background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--warn) 12%,transparent) 6px 12px)}
@@ -8393,7 +8723,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.2.0';
+const APP_VER = '3.4.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày

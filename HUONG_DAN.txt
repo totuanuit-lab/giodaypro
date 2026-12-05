@@ -1,6 +1,35 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.4 – XUẤT LỊCH .ICS ĐẦY ĐỦ ĐỂ ĐỒNG BỘ ỨNG DỤNG LỊCH
+   - Thời khóa biểu › "Xuất lịch .ics" (hoặc Dữ liệu, sao lưu & đồng bộ › Xuất lịch): chọn phạm vi (năm học, từ hôm nay,
+     toàn bộ, tuỳ chọn), lớp, nội dung: buổi dạy · tập huấn/hội thảo/họp/coi thi · nghỉ lễ, Tết, nghỉ bù, làm bù ·
+     công việc quy đổi · hạn nộp hồ sơ; chọn thời gian nhắc trước buổi dạy và trước sự kiện.
+   - Mỗi mục có mô tả đầy đủ (học phần, lớp, tiết, phòng, địa điểm, âm lịch, căn cứ…); buổi nghỉ/huỷ được đánh dấu
+     "đã huỷ" để lịch cập nhật; múi giờ Việt Nam (Asia/Ho_Chi_Minh).
+   - Nhập vào Google Calendar: tạo lịch riêng "GiờDạy Pro" › Cài đặt › Nhập và xuất › Nhập tệp .ics vào lịch đó.
+     iPhone: gửi tệp qua Zalo/Mail cho mình › mở › Thêm tất cả. Outlook: Tệp › Mở và xuất › Nhập/Xuất.
+     Cập nhật lần sau với Google: xoá lịch "GiờDạy Pro", tạo lại rồi nhập tệp mới để không bị trùng.
+
+★ PHIÊN BẢN 3.3 – LỊCH NGHỈ LỄ, TẾT (CÓ ÂM LỊCH) VÀ GHI VÀO BÁO CÁO THÁNG
+   - Thời khóa biểu › chế độ Tháng: mỗi ô hiện ngày âm lịch nhỏ cạnh ngày dương; ngày nghỉ tô đỏ nhạt kèm tên dịp nghỉ.
+     Bấm vào một ngày trống để đánh dấu / xoá ngày nghỉ (chọn được cả khoảng ngày).
+   - Nút "🎌 Nghỉ lễ / Tết" (hoặc Cài đặt › Ngày nghỉ lễ › "Lịch nghỉ lễ, Tết…"):
+       1) Nạp lịch nghỉ theo quy định Nhà nước của từng năm: Tết Dương lịch, Tết Nguyên đán, Giỗ Tổ 10/3 âm lịch,
+          30/4 – 1/5, 27/7 (từ 2027), Quốc khánh 2/9 (2 ngày), Ngày Văn hóa Việt Nam 24/11 – tự tính nghỉ bù khi trùng
+          thứ Bảy, Chủ nhật. Dòng có dấu ✔ là lịch đã được Bộ Nội vụ thông báo chính thức (Tết và Quốc khánh 2027).
+       2) Lịch nghỉ Tết của trường theo âm lịch, VD từ 23 tháng Chạp đến hết mùng 7 tháng Giêng → tự đổi sang dương lịch
+          (Tết Đinh Mùi 2027: 30/01/2027 – 12/02/2027).
+       3) Ngày nghỉ khác: nghỉ hè, nghỉ theo quyết định của trường…
+   - Báo cáo công việc tháng: tháng có ngày nghỉ được ghi một dòng "nghỉ từ … đến … (âm lịch), số ngày, căn cứ";
+     đợt nghỉ kéo sang tháng sau được ghi vào mục kế hoạch. Báo cáo đã lập trước đây: bấm "Sinh lại" để cập nhật.
+   - Mỗi năm khi Bộ Nội vụ có thông báo mới, sửa ngày ở bảng "Lịch nghỉ đã có" cho khớp thông báo.
+   - v3.3.1 – GHI CHÚ NGHỈ BÙ / LÀM BÙ: mỗi dịp lễ có danh sách ngày nghỉ bù (🔁, màu cam) và ngày đi làm bù /
+     hoán đổi (💼, màu xanh), mỗi ngày ghi rõ "bù cho ngày nào" và ghi chú. Lịch nạp theo quy định tự tính nghỉ bù khi
+     ngày lễ trùng thứ Bảy, Chủ nhật (VD 2027: nghỉ bù 09/02 và 10/02 cho mùng 1, mùng 2 Tết; 03/5 cho 01/5).
+     Thêm tay: bảng "Lịch nghỉ đã có" › "+ Ghi nghỉ bù / làm bù", hoặc bấm vào ngày trên lịch tháng › mục
+     "ghi ngày này là ngày bù của dịp lễ gần đó". Báo cáo tháng ghi kèm "Trong đó nghỉ bù: …", "Đi làm bù: …".
+
 ★ PHIÊN BẢN 3.2 – THÔNG SỐ SỔ TAY & ĐIỀU KIỆN DỰ THI
    - Vào: Cài đặt › Định mức giờ & thanh toán › "Thông số sổ tay & điều kiện dự thi…"
      hoặc Sổ tay giáo viên › tab Cấm thi › "Thông số cấm thi…".
