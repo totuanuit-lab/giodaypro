@@ -1,6 +1,16 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.2 – THÔNG SỐ SỔ TAY & ĐIỀU KIỆN DỰ THI
+   - Vào: Cài đặt › Định mức giờ & thanh toán › "Thông số sổ tay & điều kiện dự thi…"
+     hoặc Sổ tay giáo viên › tab Cấm thi › "Thông số cấm thi…".
+   - Mỗi bộ quy tắc: khoá tuyển sinh từ/đến ngày, % nghỉ LT và TH tối đa, cấm khi vượt (>) hay từ mức đó (≥),
+     có tính nghỉ có phép (P) không, mức cảnh báo sớm, điểm TB quá trình tối thiểu, căn cứ pháp lý.
+   - Quy chế thay đổi: bấm "Thêm bộ quy tắc mới", nhập ngày áp dụng và ngưỡng mới (VD 20%) – khoá cũ giữ quy chế cũ.
+     Muốn áp dụng ngay cho mọi lớp: sửa thẳng ngưỡng của bộ quy tắc đang dùng.
+   - Thông số chung: bộ quy tắc cho lớp chưa khai ngày tuyển sinh, số bài kiểm tra bắt buộc, hệ số các cột điểm
+     quá trình (mặc định 1, 1, 2, 2), bật/tắt cấm thi do điểm thấp.
+
 ★ PHIÊN BẢN 3.1 – XUẤT PDF TỔNG HỢP MINH CHỨNG
    - Kho minh chứng › "Xuất PDF tổng hợp": chọn một hay nhiều tháng (có nút "năm học hiện tại"), lọc theo lớp,
      loại minh chứng, chất lượng ảnh (Cao / Tiêu chuẩn / Tiết kiệm để gửi Zalo).

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-YURWcizF5iA2KgBLDXqOxrim54xk85CHg61gbiL7jbo=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-1eAm209xO6fF0f0l+LHcLGzRN0fpDZqZ9jdO9ICh7S8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-raLPflLRu/M9tYmqyuWCbFJSYl0OqjOkV5DR3pMEDi0=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-g8U3NH46+vt7UQdRE20ZZm3cb8V1IgQql0+qFXuRgKo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -3671,7 +3671,7 @@ window.BCCV_TPL="UEsDBBQAAAAIAAAAIQARkr29mAEAAGUHAAATAAAAW0NvbnRlbnRfVHlwZXNdLnh
   /* ---------- Sổ tay GV: điểm, chuyên cần, cấm thi ---------- */
   C.gradeAvg = g => {
     if (!g) return null;
-    const w = [1, 1, 2, 2]; let s = 0, n = 0;
+    const w = C.gradeWeights || [1, 1, 2, 2]; let s = 0, n = 0;
     g.forEach((v, i) => { if (v !== '' && v != null && !isNaN(v)) { s += +v * w[i]; n += w[i]; } });
     return n ? Math.round(s / n * 10) / 10 : null;
   };
@@ -4292,7 +4292,7 @@ window.BCCV_TPL="UEsDBBQAAAAIAAAAIQARkr29mAEAAGUHAAATAAAAW0NvbnRlbnRfVHlwZXNdLnh
   ];
   C.examRuleFor = function (state, classCode) {
     const rules = state.settings.examRules || C.EXAM_RULES_DEFAULT, intake = ((state.settings.classIntake || {})[classCode]) || '';
-    if (!intake) return rules[0];
+    if (!intake) return rules.find(r => r.id && r.id === state.settings.examRuleDefault) || rules[0];
     return rules.find(r => (!r.from || intake >= r.from) && (!r.before || intake < r.before)) || rules[0];
   };
   const isTH = s => s.kind ? s.kind === 'TH' : /^\s*(TH|X|XUONG|PTH)/i.test(s.room || '');
@@ -4312,16 +4312,16 @@ window.BCCV_TPL="UEsDBBQAAAAIAAAAIQARkr29mAEAAGUHAAATAAAAW0NvbnRlbnRfVHlwZXNdLnh
       for (const s of list) {
         const p = C.periods(s), th = isTH(s); if (th) pT += p; else pL += p;
         if (s.date > today) continue; if (th) dT += p; else dL += p;
-        const v = ((course.attendance || {})[s.id] || {})[k]; if (v === 'P' || v === 'K') { if (th) aT += p; else aL += p; }
+        const v = ((course.attendance || {})[s.id] || {})[k]; if (v === 'K' || (v === 'P' && rule.countExcused !== false)) { if (th) aT += p; else aL += p; }
       }
-      const pc = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0, reasons = [], warn = [];
-      if (pc(aL, pL) > rule.ltMax) reasons.push(`Nghỉ LT ${aL}/${pL} tiết (${pc(aL, pL)}%) > ${rule.ltMax}%`);
-      if (pc(aT, pT) > rule.thMax) reasons.push(`Nghỉ TH ${aT}/${pT} tiết (${pc(aT, pT)}%) > ${rule.thMax}%`);
+      const pc = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0, reasons = [], warn = [], over = (x, m) => rule.inclusive ? x >= m : x > m, cmp = rule.inclusive ? '≥' : '>', wf = (+rule.warnPct || 70) / 100, nk = rule.countExcused === false ? ' không phép' : '';
+      if (over(pc(aL, pL), rule.ltMax)) reasons.push(`Nghỉ${nk} LT ${aL}/${pL} tiết (${pc(aL, pL)}%) ${cmp} ${rule.ltMax}%`);
+      if (over(pc(aT, pT), rule.thMax)) reasons.push(`Nghỉ${nk} TH ${aT}/${pT} tiết (${pc(aT, pT)}%) ${cmp} ${rule.thMax}%`);
       const g = (course.grades || {})[k] || [], n = g.filter(v => v !== '' && v != null && !isNaN(v)).length;
       if (req && n < req) reasons.push(`Thiếu ${req - n}/${req} bài kiểm tra – cần kiểm tra bù`);
       const avg = C.gradeAvg(g);
       if (settings.banLowGrade && avg != null && n >= req && avg < (rule.minAvg || 5)) reasons.push(`Điểm quá trình ${avg} < ${rule.minAvg || 5}`);
-      if (!reasons.length) { if (pL > dL && pc(aL, pL) > rule.ltMax * 0.7) warn.push(`Nghỉ LT đã ${pc(aL, pL)}% – sắp vượt ${rule.ltMax}%`); if (pT > dT && pc(aT, pT) > rule.thMax * 0.7) warn.push(`Nghỉ TH đã ${pc(aT, pT)}% – sắp vượt ${rule.thMax}%`); }
+      if (!reasons.length) { if (pL > dL && pc(aL, pL) >= rule.ltMax * wf) warn.push(`Nghỉ LT đã ${pc(aL, pL)}% – sắp vượt ${rule.ltMax}%`); if (pT > dT && pc(aT, pT) >= rule.thMax * wf) warn.push(`Nghỉ TH đã ${pc(aT, pT)}% – sắp vượt ${rule.thMax}%`); }
       if (reasons.length || warn.length) out.push({ st, reasons: reasons.length ? reasons : warn, warnOnly: !reasons.length, rule });
     }
     return out;
@@ -6211,7 +6211,7 @@ function vNB(ct) {
       ${C.attendanceStats(c, S.sessions).map((a, i) => `<tr><td>${i + 1}</td><td class="nowrap">${esc(a.st.name)}</td>${ss.map(s => { const v = (c.attendance[s.id] || {})[key(a.st)] || ''; return `<td class="ck ${v}" data-ck="${s.id}|${esc(key(a.st))}">${v}</td>`; }).join('')}<td class="num">${a.P}</td><td class="num">${a.K}</td><td class="num ${a.ratio * 100 > S.settings.absentMax ? 'b' : ''}" style="${a.ratio * 100 > S.settings.absentMax ? 'color:var(--crit)' : ''}">${Math.round(a.ratio * 100)}%</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nhập danh sách học sinh trước.</div>';
     if (UI.nbTab === 'grade') body = c.roster.length ? `<div class="card tbl-wrap"><table class="t"><thead><tr><th>TT</th><th>MSSV</th><th>Họ và tên</th><th class="center">KTTX 1<br><small>HS1</small></th><th class="center">KTTX 2<br><small>HS1</small></th><th class="center">KTĐK 1<br><small>HS2</small></th><th class="center">KTĐK 2<br><small>HS2</small></th><th class="center">Điểm TB quá trình</th></tr></thead><tbody>
       ${c.roster.map((st, i) => { const g = c.grades[key(st)] || ['', '', '', '']; const av = C.gradeAvg(g); return `<tr><td>${i + 1}</td><td>${esc(st.mssv)}</td><td>${esc(st.name)}</td>${g.map((v, k) => `<td class="center"><input class="gi" type="number" step="0.1" min="0" max="10" value="${v}" data-g="${esc(key(st))}|${k}"></td>`).join('')}<td class="center b" style="${av != null && av < 5 ? 'color:var(--crit)' : ''}">${av ?? ''}</td></tr>`; }).join('')}</tbody></table></div><div class="small muted" style="margin-top:6px">ĐTB quá trình = (KTTX1 + KTTX2 + 2×KTĐK1 + 2×KTĐK2) / tổng hệ số các cột đã nhập. Trọng số điểm quá trình trong điểm học phần: 0,4.</div>` : '<div class="empty">Nhập danh sách học sinh trước.</div>';
-    if (UI.nbTab === 'ban') { const all = C.banList(c, S.sessions, S.settings, TODAY()), b = all.filter(x => !x.warnOnly), wn = all.filter(x => x.warnOnly), rl = C.examRuleFor(S, c.classCode), rq = +(c.requiredTests ?? S.settings.requiredTests ?? 0); body = `<div class="card"><div class="hd"><h3>Học sinh không đủ điều kiện dự thi (${b.length})</h3><span class="sp"></span><button class="btn sm" id="exR">Quy tắc dự thi…</button></div><div class="small t2" style="margin:-4px 0 8px">Áp dụng: <b>${esc(rl.name)}</b> – nghỉ LT > ${rl.ltMax}%, TH > ${rl.thMax}% tổng tiết${rq ? `, thiếu bài kiểm tra (bắt buộc ${rq} bài)` : ''}${S.settings.banLowGrade ? `, điểm quá trình < ${rl.minAvg}` : ''}. Căn cứ: ${esc(rl.basis || '')}</div>${wn.length ? `<div class="banner warn"><div><b>Sắp vượt ngưỡng nghỉ (${wn.length}):</b> ${wn.map(x => esc(x.st.name) + ' – ' + x.reasons.map(esc).join(', ')).join('; ')}</div></div>` : ''}<table class="t"><tr><th>STT</th><th>MSSV</th><th>Họ và tên</th><th>Lý do cấm thi</th></tr>${b.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.st.mssv)}</td><td>${esc(x.st.name)}</td><td>${x.reasons.map(esc).join('; ')}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Không có học sinh bị cấm thi.</td></tr>'}</table></div>`; }
+    if (UI.nbTab === 'ban') { const all = C.banList(c, S.sessions, S.settings, TODAY()), b = all.filter(x => !x.warnOnly), wn = all.filter(x => x.warnOnly), rl = C.examRuleFor(S, c.classCode), rq = +(c.requiredTests ?? S.settings.requiredTests ?? 0); body = `<div class="card"><div class="hd"><h3>Học sinh không đủ điều kiện dự thi (${b.length})</h3><span class="sp"></span><button class="btn sm" id="exR">Thông số cấm thi…</button></div><div class="small t2" style="margin:-4px 0 8px">Áp dụng: <b>${esc(rl.name)}</b> – ${ruleSummary(rl)} tổng tiết${rq ? `, thiếu bài kiểm tra (bắt buộc ${rq} bài)` : ''}${S.settings.banLowGrade ? `, điểm quá trình < ${rl.minAvg}` : ''}. Căn cứ: ${esc(rl.basis || '')}</div>${wn.length ? `<div class="banner warn"><div><b>Sắp vượt ngưỡng nghỉ (${wn.length}):</b> ${wn.map(x => esc(x.st.name) + ' – ' + x.reasons.map(esc).join(', ')).join('; ')}</div></div>` : ''}<table class="t"><tr><th>STT</th><th>MSSV</th><th>Họ và tên</th><th>Lý do cấm thi</th></tr>${b.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.st.mssv)}</td><td>${esc(x.st.name)}</td><td>${x.reasons.map(esc).join('; ')}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Không có học sinh bị cấm thi.</td></tr>'}</table></div>`; }
   }
   ct.innerHTML = `<div class="toolbar"><select id="nbC" style="min-width:320px">${list.map(x => opt(x.id, `${x.classCode} · ${x.subject}`, UI.nbCourse)).join('')}</select>
     <div class="seg">${[['roster', 'Danh sách HS'], ['att', 'Điểm danh'], ['grade', 'Bảng điểm'], ['ban', 'Cấm thi']].map(([k, l]) => `<button data-t="${k}" class="${UI.nbTab === k ? 'on' : ''}">${l}</button>`).join('')}</div><span class="sp"></span>
@@ -6827,7 +6827,7 @@ function vSet(ct) {
       <label class="f">Đơn giá tiết vượt giờ (đ/tiết)<input type="number" data-s="overtimeRate" value="${s.overtimeRate || 0}"></label>
       <label class="f">Trần tiết công việc quy đổi/năm (0 = không giới hạn)<input type="number" data-s="workCap" value="${s.workCap || 0}"></label>
       <label class="f">Số bài kiểm tra bắt buộc (mặc định)<input type="number" min="0" max="4" data-s="requiredTests" value="${s.requiredTests || 0}"></label>
-      <div class="f"><span>Điều kiện dự thi</span><button class="btn" id="exR2">Quy tắc theo khoá tuyển sinh…</button></div>
+      <div class="f"><span>Điều kiện dự thi</span><button class="btn" id="exR2">Thông số sổ tay & điều kiện dự thi…</button></div>
       <label class="f">Giờ buổi sáng<input type="text" id="tS" value="${s.shiftTimes.S.join('-')}"></label><label class="f">Giờ buổi chiều<input type="text" id="tC" value="${s.shiftTimes.C.join('-')}"></label><label class="f">Giờ buổi tối<input type="text" id="tT" value="${C.stimes(s).T.join('-')}"></label>
       <label style="display:flex;gap:8px;align-items:center" class="small"><input type="checkbox" id="bLow" ${s.banLowGrade ? 'checked' : ''}> Cấm thi khi điểm quá trình &lt; 5</label></div></div>
     <div class="card"><div class="hd"><h3>Năm học & học kỳ (dùng chung cho bảng kê giờ, báo cáo, đóng năm)</h3></div><div class="bd grid3" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
@@ -7589,7 +7589,7 @@ function bindClaimCtl(ct, cl) {
 }
 
 /* ---------- C9/C10/R4: quy tắc dự thi theo khoá tuyển sinh ---------- */
-function examRulesModal(course) {
+function examRulesModal_v2(course) {
   const s = S.settings, rules = JSON.parse(JSON.stringify(s.examRules || C.EXAM_RULES_DEFAULT));
   const classes = [...new Set(S.courses.map(c => c.classCode))].sort(), intake = { ...(s.classIntake || {}) };
   modal({ title: 'Quy tắc điều kiện dự thi theo khoá tuyển sinh', wide: true, body: `
@@ -8170,6 +8170,80 @@ async function buildEvidencePdf(o) {
   } catch (e) { console.error(e); toast('Lỗi tạo PDF minh chứng: ' + e.message, 7000); }
 }
 
+/* =================== phần THÔNG SỐ SỔ TAY (v3.2) – cấu hình điều kiện dự thi khi quy chế đào tạo thay đổi =================== */
+/* Hệ số cột điểm quá trình lấy từ Cài đặt (mặc định 1,1,2,2) */
+try { Object.defineProperty(C, 'gradeWeights', { configurable: true, get() { try { const w = S && S.settings && S.settings.gradeWeights; return Array.isArray(w) && w.length ? w : null; } catch (e) { return null; } } }); } catch (e) { }
+const NB_RULE_NEW = () => ({ id: 'r' + Date.now().toString(36), name: 'Quy định mới', from: TODAY(), before: null, ltMax: 20, thMax: 20, inclusive: false, countExcused: true, warnPct: 70, minAvg: 5, basis: '' });
+const ruleSummary = r => `nghỉ LT ${r.inclusive ? '≥' : '>'} ${r.ltMax}%, TH ${r.inclusive ? '≥' : '>'} ${r.thMax}%${r.countExcused === false ? ' (chỉ tính nghỉ không phép)' : ''}`;
+function examRulesModal(course) {
+  const s = S.settings, rules = JSON.parse(JSON.stringify(s.examRules || C.EXAM_RULES_DEFAULT));
+  rules.forEach(r => { if (r.inclusive == null) r.inclusive = false; if (r.countExcused == null) r.countExcused = true; if (!r.warnPct) r.warnPct = 70; if (!r.id) r.id = 'r' + Math.random().toString(36).slice(2, 8); });
+  const classes = [...new Set(S.courses.map(c => c.classCode))].sort(), intake = { ...(s.classIntake || {}) };
+  let defId = s.examRuleDefault || (rules[0] || {}).id;
+  modal({ title: 'Thông số sổ tay & điều kiện dự thi', wide: true, body: `<div id="nbcfg"></div>`,
+    foot: `<button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>Lưu thông số</button>`,
+    onMount: (el, close) => {
+      const box = $('#nbcfg', el);
+      const pick = () => {   // đọc lại giá trị đang nhập trước khi vẽ lại
+        $$('[data-x]', box).forEach(i => { const [k, f] = i.dataset.x.split('|'); const r = rules[+k]; if (!r) return;
+          r[f] = i.type === 'checkbox' ? i.checked : i.type === 'number' ? (i.value === '' ? null : +i.value) : f === 'inclusive' ? i.value === '1' : (i.value || null); });
+        $$('[data-in]', box).forEach(i => { if (i.value) intake[i.dataset.in] = i.value; else delete intake[i.dataset.in]; });
+        if ($('#nbDef', box)) defId = $('#nbDef', box).value;
+      };
+      const ruleOf = c => { const d = intake[c]; if (!d) return rules.find(r => r.id === defId) || rules[0]; return rules.find(r => (!r.from || d >= r.from) && (!r.before || d < r.before)) || rules[0]; };
+      const draw = () => {
+        box.innerHTML = `<div class="small t2" style="margin-bottom:10px">Khi quy chế đào tạo thay đổi (VD tỉ lệ nghỉ cấm thi từ 30% xuống <b>20%</b>), <b>không sửa bộ quy tắc cũ</b> – bấm <b>“Thêm bộ quy tắc mới”</b> và nhập ngày tuyển sinh áp dụng. Khoá tuyển trước đó vẫn theo quy chế cũ; khoá tuyển từ ngày đó áp dụng quy chế mới. Muốn áp dụng ngay cho mọi lớp, sửa thẳng ngưỡng % của bộ quy tắc đang dùng.</div>
+        <div class="stack" style="gap:10px">${rules.map((r, i) => `<div class="card" style="padding:10px 12px;border-left:4px solid var(--brand)">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input data-x="${i}|name" value="${esc(r.name || '')}" style="flex:1;font-weight:700" placeholder="Tên bộ quy tắc"><button class="btn sm ghost" data-rm="${i}" title="Xoá bộ quy tắc" ${rules.length < 2 ? 'disabled' : ''}>${ico('trash')}</button></div>
+          <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+            <label class="f">Khoá tuyển sinh từ ngày<input type="date" data-x="${i}|from" value="${r.from || ''}"></label>
+            <label class="f">đến trước ngày<input type="date" data-x="${i}|before" value="${r.before || ''}"></label>
+            <label class="f">Nghỉ LT tối đa (%)<input type="number" min="0" max="100" step="0.5" data-x="${i}|ltMax" value="${r.ltMax}"></label>
+            <label class="f">Nghỉ TH tối đa (%)<input type="number" min="0" max="100" step="0.5" data-x="${i}|thMax" value="${r.thMax}"></label>
+            <label class="f">Bị cấm thi khi tỉ lệ nghỉ<select data-x="${i}|inclusive"><option value="0" ${!r.inclusive ? 'selected' : ''}>vượt quá ngưỡng (&gt;)</option><option value="1" ${r.inclusive ? 'selected' : ''}>bằng hoặc vượt (≥)</option></select></label>
+            <label class="f">Cảnh báo sớm khi đạt (% ngưỡng)<input type="number" min="10" max="100" data-x="${i}|warnPct" value="${r.warnPct}"></label>
+            <label class="f">Điểm TB quá trình tối thiểu<input type="number" min="0" max="10" step="0.1" data-x="${i}|minAvg" value="${r.minAvg}"></label>
+            <label class="chip" style="align-self:end"><input type="checkbox" data-x="${i}|countExcused" ${r.countExcused !== false ? 'checked' : ''}> Tính cả nghỉ có phép (P)</label>
+          </div>
+          <label class="f" style="margin-top:6px">Căn cứ (số thông tư / quyết định / quy chế)<input data-x="${i}|basis" value="${esc(r.basis || '')}"></label></div>`).join('')}</div>
+        <button class="btn" id="nbAdd" style="margin-top:8px">${ico('plus')}Thêm bộ quy tắc mới (quy định thay đổi)</button>
+        <h4 style="margin:16px 0 6px">Thông số chung của sổ tay</h4>
+        <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+          <label class="f">Lớp chưa khai ngày tuyển sinh áp dụng<select id="nbDef">${rules.map(r => opt(r.id, r.name, defId)).join('')}</select></label>
+          <label class="f">Số bài kiểm tra bắt buộc (mặc định)<input type="number" min="0" max="10" id="nbReq" value="${s.requiredTests || 0}"></label>
+          <label class="f">Hệ số các cột điểm quá trình<input type="text" id="nbW" value="${(s.gradeWeights || [1, 1, 2, 2]).join(', ')}" placeholder="1, 1, 2, 2"></label>
+          <label class="chip" style="align-self:end"><input type="checkbox" id="nbLow" ${s.banLowGrade ? 'checked' : ''}> Cấm thi khi điểm TB quá trình dưới mức tối thiểu</label>
+        </div>
+        <div class="small muted" style="margin-top:4px">Hệ số: VD “1, 1, 2, 2” = 2 cột kiểm tra thường xuyên hệ số 1 và 2 cột định kỳ hệ số 2 (theo thứ tự cột trong bảng điểm).</div>
+        <h4 style="margin:16px 0 6px">Ngày tuyển sinh / nhập học của từng lớp</h4>
+        <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${classes.map(c => { const r = ruleOf(c); return `<label class="f">${esc(c)}<input type="date" data-in="${esc(c)}" value="${intake[c] || ''}"><span class="small t2">→ ${esc(r.name || '')}: ${ruleSummary(r)}</span></label>`; }).join('') || '<span class="muted">Chưa có học phần</span>'}</div>
+        ${course ? `<h4 style="margin:16px 0 6px">Học phần ${esc(course.classCode)} – ${esc(course.subject)}</h4><label class="f" style="max-width:280px">Số bài kiểm tra bắt buộc theo đề cương<input type="number" min="0" max="10" id="rqT" value="${course.requiredTests ?? ''}" placeholder="theo mặc định (${s.requiredTests || 0})"></label>` : ''}
+        <div id="nbErr" class="small" style="color:var(--crit);margin-top:8px"></div>`;
+        $('#nbAdd', box).onclick = () => { pick(); const n = NB_RULE_NEW(), last = rules[rules.length - 1]; if (last) { Object.assign(n, { ltMax: last.ltMax, thMax: last.thMax, inclusive: last.inclusive, countExcused: last.countExcused, warnPct: last.warnPct, minAvg: last.minAvg }); if (!last.before && (!last.from || last.from < n.from)) last.before = n.from; } rules.push(n); draw(); toast('Đã thêm – sửa ngày áp dụng, ngưỡng % và căn cứ rồi bấm Lưu', 5000); };
+        $$('[data-rm]', box).forEach(b => b.onclick = () => { pick(); const r = rules[+b.dataset.rm]; confirmBox(`Xoá bộ quy tắc <b>${esc(r.name || '')}</b>? Các lớp thuộc khoảng ngày này sẽ dùng bộ quy tắc mặc định.`, () => { rules.splice(+b.dataset.rm, 1); if (!rules.some(x => x.id === defId)) defId = rules[0].id; draw(); }); });
+        $$('[data-in], #nbDef', box).forEach(i => i.onchange = () => { pick(); draw(); });
+      };
+      draw();
+      $('[data-x2]', el).onclick = close;
+      $('[data-ok]', el).onclick = () => {
+        pick(); const E = $('#nbErr', box);
+        for (const r of rules) {
+          if (!r.name) return E.textContent = 'Bộ quy tắc phải có tên';
+          for (const f of ['ltMax', 'thMax']) if (r[f] == null || r[f] < 0 || r[f] > 100) return E.textContent = `“${r.name}”: tỉ lệ nghỉ phải từ 0 đến 100%`;
+          if (r.minAvg == null || r.minAvg < 0 || r.minAvg > 10) return E.textContent = `“${r.name}”: điểm tối thiểu phải từ 0 đến 10`;
+          if (r.from && r.before && r.from >= r.before) return E.textContent = `“${r.name}”: ngày “từ” phải trước ngày “đến trước”`;
+          r.warnPct = Math.min(100, Math.max(10, +r.warnPct || 70));
+        }
+        const w = $('#nbW', box).value.split(/[,;\s]+/).filter(Boolean).map(Number);
+        if (!w.length || w.some(x => !(x > 0) || x > 10)) return E.textContent = 'Hệ số cột điểm: nhập các số dương, cách nhau dấu phẩy (VD 1, 1, 2, 2)';
+        s.examRules = rules; s.classIntake = intake; s.examRuleDefault = defId;
+        s.requiredTests = Math.max(0, +$('#nbReq', box).value || 0); s.gradeWeights = w; s.banLowGrade = $('#nbLow', box).checked;
+        if (course && $('#rqT', box)) course.requiredTests = $('#rqT', box).value === '' ? null : +$('#rqT', box).value;
+        changed(); close(); render(); toast('Đã lưu thông số sổ tay – danh sách cấm thi đã tính lại');
+      };
+    } });
+}
+
 /* =================== phần 11: đụng lịch · nghỉ phép · dạy thay · dạy bù (TKB bổ sung) =================== */
 (() => { const st = document.createElement('style'); st.textContent = `
   .ses.off,.mchip.off{opacity:.62;background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--warn) 12%,transparent) 6px 12px)}
@@ -8319,7 +8393,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.1.0';
+const APP_VER = '3.2.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
