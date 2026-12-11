@@ -1,6 +1,14 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.4.2 – KIỂM TRA CÁCH TÍNH GIỜ DẠY
+   - Theo TT 05/2026/TT-BGDĐT: tiết tích hợp / thực hành 60 phút = 1 giờ chuẩn; tiết lý thuyết 45 phút
+     = 1 giờ chuẩn. Buổi sáng/chiều 4 tiết = 4 giờ chuẩn, cả ngày 8 tiết = 8 giờ chuẩn.
+   - Cài đặt › Giờ chuẩn có khung giải thích cách tính và cảnh báo nếu hệ số loại giờ khác 1.
+   - Mới: "Loại giờ mặc định cho học phần chưa chọn loại" (mặc định Tích hợp). Trước đây học phần
+     chưa chọn loại (nhập từ TKB/Excel) bị xếp vào cột Lý thuyết trên bảng kê.
+   - Sửa: học phần khai báo số tiết thủ công loại Tích hợp bị ghi sang cột Lý thuyết.
+
 ★ PHIÊN BẢN 3.4.1 – MINH CHỨNG CHO LỊCH NGHỈ LỄ, TẾT
    - Mỗi dịp nghỉ có mục "📎 + tải thông báo / QĐ": tải ảnh chụp hoặc PDF thông báo, quyết định nghỉ của trường.
      Vào: nút "🎌 Nghỉ lễ / Tết" › bảng "Lịch nghỉ đã có" (dưới tên từng dịp), hoặc bấm vào ngày nghỉ trên lịch tháng.

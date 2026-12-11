@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-raLPflLRu/M9tYmqyuWCbFJSYl0OqjOkV5DR3pMEDi0=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-G9ajBDUdmq+rhzOrZTaa2Mem8RoEKs761vcOaoOwgGM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-bLuF94wfiwCyc4OKxHT9S1tbE+nJGl84zhHhDL0od0c=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -4371,7 +4371,11 @@ window.BCCV_TPL="UEsDBBQAAAAIAAAAIQARkr29mAEAAGUHAAATAAAAW0NvbnRlbnRfVHlwZXNdLnh
   C.KINDS = { LT: 'Lý thuyết', TH: 'Thực hành', TICH: 'Tích hợp' };
   C.HOUR_RULES_DEFAULT = { factor: { LT: 1, TH: 1, TICH: 1 }, maxSize: { LT: 35, TH: 18, TICH: 18 }, size: [] /* [{kind:'LT', from:36, to:50, coef:1.1}] */, note: 'TT 05/2026/TT-BGDĐT: 1 giờ chuẩn – lớp LT tối đa 35, lớp TH/tích hợp tối đa 18 người học; giờ TH 60 phút = 1 giờ chuẩn. Hệ số sĩ số theo quy chế của trường.' };
   C.hourRules = st => { const r = (st && st.settings && st.settings.hourRules) || {}; const d = C.HOUR_RULES_DEFAULT; return { factor: { ...d.factor, ...(r.factor || {}) }, maxSize: { ...d.maxSize, ...(r.maxSize || {}) }, size: r.size || d.size, note: r.note || d.note }; };
-  C.sessionKind = (s, c) => s.kind || (c && c.kind) || (/^\s*(TH|X|PTH)/i.test(s.room || (c && c.room) || '') ? 'TH' : 'LT');
+  /** loại giờ mặc định cho học phần chưa chọn loại (Cài đặt › Giờ chuẩn) */
+  C.DEF_KIND = 'TICH';
+  C.sessionKind = (s, c) => s.kind || (c && c.kind) || (/^\s*(TH|X|PTH)/i.test(s.room || (c && c.room) || '') ? 'TH' : (C.DEF_KIND || 'LT'));
+  /** thời lượng 1 tiết theo TT 05/2026/TT-BGDĐT: LT 45 phút; TH, tích hợp 60 phút – đều = 1 giờ chuẩn */
+  C.KIND_MIN = { LT: 45, TH: 60, TICH: 60 };
   C.sizeCoef = (rules, kind, n) => { n = +n || 0; const r = rules.size.find(x => x.kind === kind && n >= (+x.from || 0) && n <= (+x.to || 1e9)); return r ? +r.coef || 1 : 1; };
   C.sessionHours = (s, c, rules) => { const k = C.sessionKind(s, c), p = C.periods(s); return { kind: k, periods: p, std: p * (rules.factor[k] || 1) * C.sizeCoef(rules, k, s.students || (c && c.students)) }; };
 
@@ -4391,10 +4395,10 @@ window.BCCV_TPL="UEsDBBQAAAAIAAAAIQARkr29mAEAAGUHAAATAAAAW0NvbnRlbnRfVHlwZXNdLnh
       done.forEach(s => { const h = C.sessionHours(s, c, rules); by[h.kind] += h.periods; std += h.std; });
       const sched = by.LT + by.TH + by.TICH, d = done.map(s => s.date).sort();
       const periods = dec ? dec.periods : sched; if (!periods && !fut.length) continue;
-      const stdP = dec ? dec.periods * (rules.factor[c.kind || 'LT'] || 1) : std;
+      const dk = C.sessionKind({}, c), stdP = dec ? dec.periods * (rules.factor[dk] || 1) * C.sizeCoef(rules, dk, c.students) : std;
       const from = dec ? dec.from : d[0], to = dec ? dec.to : d[d.length - 1]; if (from) dates.push(from); if (to) dates.push(to);
       const kindCoef = periods ? Math.round(stdP / periods * 1000) / 1000 : 1;
-      rows.push({ course: c, schedPeriods: sched, declaredPeriods: dec ? dec.periods : null, periods, lt: dec ? (c.kind === 'TH' ? 0 : periods) : by.LT, th: dec ? (c.kind === 'TH' ? periods : 0) : by.TH, tich: dec ? 0 : by.TICH, sizeCoef: kindCoef, coef: c.coef || 1, converted: Math.round(stdP * (c.coef || 1) * 100) / 100, from, to, sessions: done, future: fut });
+      rows.push({ course: c, schedPeriods: sched, declaredPeriods: dec ? dec.periods : null, periods, lt: dec ? (dk === 'LT' ? periods : 0) : by.LT, th: dec ? (dk === 'TH' ? periods : 0) : by.TH, tich: dec ? (dk === 'TICH' ? periods : 0) : by.TICH, sizeCoef: kindCoef, coef: c.coef || 1, converted: Math.round(stdP * (c.coef || 1) * 100) / 100, from, to, sessions: done, future: fut });
     }
     rows.sort((a, b) => (a.from || '9').localeCompare(b.from || '9') || a.course.classCode.localeCompare(b.course.classCode));
     const works = (state.works || []).filter(w => C.workCounts(w) && inQ(C.attrWork(w, t), C.attrWork(w, t).date));
@@ -5532,7 +5536,7 @@ function layout() {
   <aside class="side" id="side">
     <button class="close-nav" id="closeNav" aria-label="Đóng menu">${ico('x')}</button>
     <div class="brand"><img src="${logoSrc()}" alt="${esc(S.settings.schoolShort || 'Logo')}" style="max-height:64px;width:auto;max-width:200px"></div>
-    <div class="app-name">${esc((S.settings.cfg && S.settings.cfg.appName) || 'GiờDạy Pro')} <small>v${APP_VER} · Giảng dạy · Công tác phí · Minh chứng</small></div>
+    <div class="app-name">${esc((S.settings.cfg && S.settings.cfg.appName) || 'GiờDạy Pro')} <small>v2 · Giảng dạy · Công tác phí · Minh chứng</small></div>
     <nav class="nav">${VIEWS.map(([k, l, i]) => `<button data-v="${k}" class="${UI.view === k ? 'on' : ''}" title="${l}">${ico(i)}<span>${l}</span>${k === 'audit' && bad ? `<em class="badge">${bad}</em>` : ''}</button>`).join('')}</nav>
     <div class="side-foot"><b>${esc(S.settings.teacherTitle || '')} ${esc(S.settings.teacher)}</b>${esc(S.settings.dept)}<br>${esc(S.settings.school)}</div>
   </aside>
@@ -7619,6 +7623,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 const NOWISO = () => { const d = new Date(NOW()); return C.iso(d) + 'T' + C.pad(d.getHours()) + ':' + C.pad(d.getMinutes()); };
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st); const s = st.settings;
   s.hourRules = s.hourRules || JSON.parse(JSON.stringify(C.HOUR_RULES_DEFAULT)); if (s.moneyRound == null) s.moneyRound = 1; C.ROUND = +s.moneyRound || 1;
+  if (!s.defaultKind) s.defaultKind = 'TICH'; C.DEF_KIND = s.defaultKind;
   s.deadlineRules = s.deadlineRules || JSON.parse(JSON.stringify(C.DEADLINE_RULES_DEFAULT)); s.deadlineDone = s.deadlineDone || {}; s.yearPlan = s.yearPlan || {};
   st.dossiers = st.dossiers || []; st.deadlinesCustom = st.deadlinesCustom || []; return st; }; })();
 
@@ -7723,6 +7728,8 @@ function setExtra(ct) {
   const s = S.settings, R = C.hourRules(S);
   const card = document.createElement('div'); card.className = 'card'; card.style.marginTop = '14px';
   card.innerHTML = `<div class="hd"><h3>Giờ chuẩn, tiền, hạn nộp & bảo mật</h3></div><div class="bd stack" style="gap:12px">
+    <div class="banner" style="display:block;line-height:1.6;margin-bottom:0"><b>Cách tính giờ dạy (TT 05/2026/TT-BGDĐT)</b><br>• Tích hợp, thực hành: 1 tiết = 60 phút = <b>1 giờ chuẩn</b> → 1 buổi sáng/chiều 4 tiết = <b>4 giờ chuẩn</b> (4 giờ đồng hồ); cả ngày 8 tiết = 8 giờ chuẩn.<br>• Lý thuyết: 1 tiết = 45 phút = <b>1 giờ chuẩn</b> → buổi 4 tiết = 4 giờ chuẩn (3 giờ đồng hồ). Tiết lý thuyết ngắn hơn nhưng <b>không bị quy đổi giảm</b>.<br>• Giờ chuẩn = số tiết × hệ số loại giờ × hệ số sĩ số × hệ số học phần (mặc định đều bằng 1).${Object.entries(R.factor).some(([, v]) => +v !== 1) ? `<br><b style="color:var(--warn)">⚠ Đang có hệ số loại giờ khác 1 (${Object.entries(R.factor).filter(([, v]) => +v !== 1).map(([k, v]) => C.KINDS[k] + ' = ' + v).join(', ')}) – khác cách tính mặc định của Thông tư; chỉ giữ nếu quy chế trường quy định.</b>` : ''}</div>
+    <label class="f" style="max-width:420px">Loại giờ mặc định cho học phần chưa chọn loại<select id="defKind">${Object.entries(C.KINDS).map(([k, v]) => opt(k, v + ' (' + C.KIND_MIN[k] + ' phút/tiết)', s.defaultKind || 'TICH')).join('')}</select></label>
     <div><b>Quy đổi giờ chuẩn theo loại giờ</b> <span class="small t2">(1 tiết × hệ số loại giờ × hệ số sĩ số × hệ số học phần)</span>
      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:6px">${Object.entries(C.KINDS).map(([k, v]) => `<label class="f">Hệ số ${v}<input type="number" step="0.05" data-hf="${k}" value="${R.factor[k]}"></label><label class="f">Sĩ số chuẩn ${v}<input type="number" data-hm="${k}" value="${R.maxSize[k]}"></label>`).join('')}</div>
      <div style="margin-top:6px"><b class="small">Hệ số sĩ số (theo quy chế chi tiêu nội bộ)</b><table class="t noresp" style="margin-top:4px"><tr><th>Loại giờ</th><th>Sĩ số từ</th><th>đến</th><th>Hệ số</th><th></th></tr>${R.size.map((x, i) => `<tr><td><select data-sz="${i}|kind">${Object.entries(C.KINDS).map(([k, v]) => opt(k, v, x.kind)).join('')}</select></td><td><input type="number" data-sz="${i}|from" value="${x.from}" style="width:70px"></td><td><input type="number" data-sz="${i}|to" value="${x.to}" style="width:70px"></td><td><input type="number" step="0.05" data-sz="${i}|coef" value="${x.coef}" style="width:70px"></td><td><button class="btn sm ghost" data-szd="${i}">${ico('x')}</button></td></tr>`).join('') || '<tr><td colspan="5" class="muted small">Chưa có – mọi sĩ số hệ số 1. Ví dụ: Lý thuyết 36–50 HS hệ số 1,1.</td></tr>'}</table><button class="btn sm" id="szAdd">${ico('plus')}Thêm mức hệ số sĩ số</button></div>
@@ -7734,7 +7741,8 @@ function setExtra(ct) {
      <div class="small t2" style="margin-top:4px">• Mã PIN: khoá màn hình ứng dụng trên máy này, tự khoá sau ${LOCK.min()} phút không dùng.<br>• Mật khẩu bảo vệ dữ liệu: mã hoá AES-256-GCM dữ liệu gửi qua mạng LAN, dữ liệu lưu trên máy chủ, bản sao lưu, gói lưu trữ năm học và tệp lưu tự động trên ổ cứng. Nhập <b>cùng mật khẩu</b> trên mọi máy đồng bộ. Quên mật khẩu thì <b>không mở được</b> bản sao lưu đã mã hoá.${CRYPT.key ? ' <b style="color:var(--good)">Đang bật mã hoá.</b>' : ''}${secNoteV3()}</div></div></div>`;
   ct.appendChild(card);
   const hr = () => { s.hourRules = { factor: { ...R.factor }, maxSize: { ...R.maxSize }, size: R.size.map(x => ({ ...x })), note: R.note }; return s.hourRules; };
-  $$('[data-hf]', card).forEach(i => i.onchange = () => { hr().factor[i.dataset.hf] = +i.value || 1; changed(); });
+  $$('[data-hf]', card).forEach(i => i.onchange = () => { hr().factor[i.dataset.hf] = +i.value || 1; changed(); setTimeout(render); });
+  $('#defKind', card).onchange = e => { s.defaultKind = e.target.value; C.DEF_KIND = s.defaultKind; changed(); toast('Học phần chưa chọn loại giờ được tính là ' + C.KINDS[s.defaultKind]); };
   $$('[data-hm]', card).forEach(i => i.onchange = () => { hr().maxSize[i.dataset.hm] = +i.value || 0; changed(); });
   $$('[data-sz]', card).forEach(i => i.onchange = () => { const [k, f] = i.dataset.sz.split('|'), h = hr(); h.size[+k][f] = f === 'kind' ? i.value : +i.value; changed(); });
   $$('[data-szd]', card).forEach(b => b.onclick = () => { hr().size.splice(+b.dataset.szd, 1); changed(); setTimeout(render); });
@@ -8750,7 +8758,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.4.1';
+const APP_VER = '3.4.2';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
