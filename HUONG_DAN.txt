@@ -1,6 +1,32 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.5.0 – ĐỒNG BỘ NHIỀU THIẾT BỊ QUA GITHUB (FINE-GRAINED TOKEN)
+   Dùng khi các máy không chung mạng LAN: điện thoại, iPad, máy ở nhà, máy ở trường… chỉ cần Internet.
+   A. Chuẩn bị một lần trên github.com
+      1. New repository › tên ví dụ giodaypro-dulieu › chọn PRIVATE › Create repository.
+         KHÔNG dùng kho đang chạy ứng dụng (GitHub Pages) – kho đó công khai.
+      2. Ảnh đại diện › Settings › Developer settings › Personal access tokens › Fine-grained tokens
+         › Generate new token:
+         - Expiration: chọn thời hạn (ví dụ 1 năm; hết hạn thì tạo token mới và dán lại).
+         - Repository access: Only select repositories › chọn giodaypro-dulieu.
+         - Permissions › Repository permissions › Contents: Read and write. Không cấp quyền nào khác.
+         - Generate token › sao chép chuỗi github_pat_… (chỉ hiện một lần – cất vào nơi an toàn).
+   B. Trên mỗi thiết bị
+      Dữ liệu, sao lưu & đồng bộ › Đồng bộ qua GitHub › Thiết lập › nhập tentaikhoan/giodaypro-dulieu
+      và dán token › Kết nối & đồng bộ.
+      - Máy đầu tiên (đang có dữ liệu) đẩy dữ liệu lên. Máy mới: chọn "Dùng dữ liệu máy chủ".
+      - Tự đồng bộ vài giây sau mỗi lần sửa, mỗi 90 giây và khi mở lại ứng dụng; nút "Đồng bộ ngay".
+      - Hai máy sửa cùng lúc: tự gộp 3 chiều như đồng bộ LAN, xung đột ghi ở mục Xung đột đồng bộ.
+   C. An toàn
+      - Ứng dụng từ chối kho công khai nếu chưa bật mật khẩu bảo vệ dữ liệu.
+      - Nên bật Cài đặt › Bảo mật › Mật khẩu bảo vệ dữ liệu (cùng mật khẩu trên mọi máy) để dữ liệu được
+        mã hoá AES-256 trước khi gửi lên GitHub.
+      - Token chỉ lưu trên từng thiết bị, không nằm trong dữ liệu đồng bộ, bản sao lưu. Mất máy/lộ token:
+        vào GitHub › Fine-grained tokens › Revoke rồi tạo token mới.
+      - GitHub lưu lịch sử mọi lần đồng bộ (tab Commits của kho) – có thể lấy lại bản cũ khi cần.
+      - Đang bật GitHub thì đồng bộ LAN tạm tắt; "Ngắt kết nối" GitHub để quay lại dùng máy chủ LAN.
+
 ★ PHIÊN BẢN 3.4.2 – KIỂM TRA CÁCH TÍNH GIỜ DẠY
    - Theo TT 05/2026/TT-BGDĐT: tiết tích hợp / thực hành 60 phút = 1 giờ chuẩn; tiết lý thuyết 45 phút
      = 1 giờ chuẩn. Buổi sáng/chiều 4 tiết = 4 giờ chuẩn, cả ngày 8 tiết = 8 giờ chuẩn.

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-bLuF94wfiwCyc4OKxHT9S1tbE+nJGl84zhHhDL0od0c=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:*; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-/x/VfC2UeuZhsVmbbNbxQIdcZIvBMRPyEFlvL4387p8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -6636,6 +6636,114 @@ async function diskWrite(force) {
   } catch (e) { DISK.ok = false; console.warn(e); }
 }
 
+/* ---------------- ĐỒNG BỘ QUA GITHUB (Fine-grained personal access token) ----------------
+   Dữ liệu nằm trong một kho RIÊNG TƯ (private) trên GitHub: state.json + blobs/<mã>.txt (ảnh minh chứng).
+   Mô phỏng đúng giao diện /api/... của máy chủ LAN → dùng chung cơ chế gộp 3 chiều, xung đột, mã hoá. */
+const GH = {
+  cfg() { try { return JSON.parse(localStorage.getItem('gdp-github') || 'null'); } catch (e) { return null; } },
+  on() { return /^github:/.test(SYNC.url || ''); },
+  set(c) { if (c) localStorage.setItem('gdp-github', JSON.stringify(c)); else localStorage.removeItem('gdp-github'); },
+  parseRepo(t) { t = String(t || '').trim().replace(/\.git$/, '').replace(/\/+$/, ''); const m = /github\.com[/:]([^/\s]+)\/([^/\s?#]+)/i.exec(t) || /^([\w.-]+)\/([\w.-]+)$/.exec(t); return m ? { owner: m[1], repo: m[2] } : null; },
+  b64enc(str) { const u = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); },
+  b64dec(b) { const bin = atob(String(b || '').replace(/\s/g, '')); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); },
+  async req(path, opt = {}) {
+    const c = GH.cfg(); if (!c || !c.token) throw new Error('Chưa nhập token GitHub');
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), opt.timeout || 30000);
+    try {
+      return await fetch('https://api.github.com' + path, { method: opt.method || 'GET', body: opt.body, cache: 'no-store', signal: ctl.signal,
+        headers: { Authorization: 'Bearer ' + c.token, Accept: opt.accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+    } finally { clearTimeout(to); }
+  },
+  why(r, j) {
+    const m = (j && j.message) || '';
+    if (r.status === 401) return 'Token sai, đã hết hạn hoặc đã bị thu hồi – tạo token mới';
+    if (r.status === 403 && /rate limit/i.test(m)) return 'Vượt giới hạn số lần gọi GitHub trong giờ – tự thử lại sau';
+    if (r.status === 403) return 'Token không có quyền ghi kho này (cần Contents: Read and write)';
+    if (r.status === 404) return 'Không thấy kho – sai tên kho, hoặc token chưa được chọn kho này (Repository access)';
+    return 'GitHub trả lỗi ' + r.status + (m ? ': ' + m : '');
+  },
+  repoPath(p) { const c = GH.cfg(); return `/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}${p}`; },
+  async getFile(path) {
+    const c = GH.cfg(); const r = await GH.req(GH.repoPath('/contents/' + path + '?ref=' + encodeURIComponent(c.branch || 'main')));
+    if (r.status === 404) return null;
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(GH.why(r, j));
+    let text;
+    if (j.content && j.encoding === 'base64') text = GH.b64dec(j.content);
+    else { const b = await GH.req(GH.repoPath('/git/blobs/' + j.sha), { accept: 'application/vnd.github.raw+json', timeout: 120000 }); if (!b.ok) throw new Error(GH.why(b)); text = await b.text(); }
+    return { sha: j.sha, text };
+  },
+  async putFile(path, text, sha, msg) {
+    const c = GH.cfg();
+    return GH.req(GH.repoPath('/contents/' + path), { method: 'PUT', timeout: 180000, body: JSON.stringify({ message: msg || 'GiờDạy Pro: cập nhật ' + path, content: GH.b64enc(text), branch: c.branch || 'main', ...(sha ? { sha } : {}) }) });
+  },
+  /** trả về đối tượng giống Response cho syncNow() */
+  res(status, body) { return { ok: status >= 200 && status < 300, status, json: async () => body, text: async () => (typeof body === 'string' ? body : JSON.stringify(body)) }; },
+  async api(path, opt = {}) {
+    const m = (opt.method || 'GET').toUpperCase(), c = GH.cfg();
+    if (path === '/api/ping') {
+      const r = await GH.req(GH.repoPath(''), { timeout: opt.timeout || 8000 }); const j = await r.json().catch(() => ({}));
+      if (!r.ok) { SYNC.msg = GH.why(r, j); return GH.res(r.status, j); }
+      if (!j.permissions || !j.permissions.push) { SYNC.msg = 'Token chỉ có quyền đọc – cần Contents: Read and write'; return GH.res(403, {}); }
+      if (!j.private && !CRYPT.key) { SYNC.msg = `Kho ${c.owner}/${c.repo} đang CÔNG KHAI – ai cũng xem được dữ liệu. Đổi kho sang Private (hoặc bật mật khẩu bảo vệ dữ liệu) rồi kết nối lại`; return GH.res(451, {}); }
+      if (j.default_branch && j.default_branch !== c.branch) { c.branch = j.default_branch; GH.set(c); }
+      const dt = Date.parse(r.headers.get('Date') || '');
+      return GH.res(200, { host: 'GitHub · ' + c.owner + '/' + c.repo + (j.private ? '' : ' (công khai, đã mã hoá)'), authed: true, github: true, time: dt ? dt / 1000 : 0 });
+    }
+    if (path === '/api/state' && m === 'GET') { const f = await GH.getFile('state.json'); if (!f) return GH.res(200, { state: null, rev: null }); GH.lastPlain = f.text; return GH.res(200, { state: JSON.parse(f.text).state, rev: f.sha }); }
+    if (path === '/api/state' && m === 'PUT') {
+      const b = JSON.parse(opt.body); const txt = JSON.stringify({ app: 'GioDayPro', v: 3, at: new Date(NOW()).toISOString(), state: b.state });
+      const r = await GH.putFile('state.json', txt, b.baseRev || undefined, 'GiờDạy Pro: đồng bộ từ ' + GH.device());
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409 || (r.status === 422 && /sha/i.test(j.message || ''))) return GH.res(409, {});
+      if (!r.ok) throw new Error(GH.why(r, j));
+      return GH.res(200, { rev: j.content && j.content.sha });
+    }
+    if (path === '/api/blobs') {
+      const r = await GH.req(GH.repoPath('/git/trees/' + encodeURIComponent(c.branch || 'main') + '?recursive=1'));
+      if (r.status === 404 || r.status === 409) return GH.res(200, []); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(GH.why(r, j));
+      return GH.res(200, (j.tree || []).filter(x => x.type === 'blob' && /^blobs\/.+\.txt$/.test(x.path)).map(x => x.path.slice(6, -4)));
+    }
+    const bm = /^\/api\/blob\/(.+)$/.exec(path);
+    if (bm && m === 'PUT') { const r = await GH.putFile('blobs/' + bm[1] + '.txt', opt.body, null, 'GiờDạy Pro: ảnh minh chứng'); if (!r.ok && r.status !== 422) throw new Error(GH.why(r, await r.json().catch(() => ({})))); return GH.res(200, {}); }
+    if (bm) { const f = await GH.getFile('blobs/' + bm[1] + '.txt'); return f ? GH.res(200, f.text) : GH.res(404, ''); }
+    if (path === '/api/gc') return GH.res(200, {}); // lịch sử GitHub vẫn giữ ảnh cũ – không xoá
+    return GH.res(404, {});
+  },
+  device() { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad|Macintosh.*Mobile/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'máy tính Windows' : /Mac/.test(u) ? 'máy Mac' : 'thiết bị'; },
+  canon(st) { if (!st) return ''; const o = {}; for (const k of C.COLLS) o[k] = (st[k] || []).map(x => JSON.stringify(x)).sort(); o.s = JSON.stringify(st.settings || {}); o.d = JSON.stringify(st.deleted || {}); o.g = st.gen || 0; return JSON.stringify(o); }
+};
+function ghSetupModal() {
+  const c = GH.cfg() || {};
+  modal({ title: 'Đồng bộ qua GitHub', wide: true, body: `<div class="stack" style="gap:10px">
+    <div class="small" style="line-height:1.65"><b>Chuẩn bị một lần (trên máy tính):</b><br>
+    1. Vào github.com › <b>New repository</b> › đặt tên, ví dụ <code>giodaypro-dulieu</code> › chọn <b>Private</b> › Create. <i>Không dùng kho đang chạy ứng dụng (kho đó công khai).</i><br>
+    2. Ảnh đại diện › <b>Settings › Developer settings › Personal access tokens › Fine-grained tokens › Generate new token</b>.<br>
+    3. Expiration: tuỳ chọn (ví dụ 1 năm) · Repository access: <b>Only select repositories</b> › chọn đúng kho dữ liệu ở bước 1.<br>
+    4. Permissions › Repository permissions › <b>Contents: Read and write</b> (Metadata: Read-only tự có). Không cấp quyền nào khác.<br>
+    5. Generate token › sao chép chuỗi <code>github_pat_…</code> dán vào ô dưới. Làm lại bước này trên <b>mỗi thiết bị</b> (dán cùng token).</div>
+    <label class="f">Kho dữ liệu (chủ/tên-kho hoặc đường dẫn)<input id="ghRepo" placeholder="tentaikhoan/giodaypro-dulieu" value="${esc(c.owner ? c.owner + '/' + c.repo : '')}"></label>
+    <label class="f">Fine-grained personal access token<input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(c.token || '')}"></label>
+    <div class="small t2">• Token chỉ lưu trên thiết bị này, không đưa vào dữ liệu đồng bộ hay bản sao lưu. Máy dùng chung: bấm "Ngắt kết nối" khi xong.<br>• Nên bật <b>mật khẩu bảo vệ dữ liệu</b> (Cài đặt › Bảo mật, nhập cùng mật khẩu trên mọi máy): dữ liệu được mã hoá AES-256 trước khi gửi, GitHub cũng không đọc được.<br>• Mỗi lần có thay đổi, ứng dụng ghi một bản (commit) lên kho → GitHub lưu luôn lịch sử các phiên bản.</div>
+    <div id="ghMsg" class="small"></div></div>`,
+    foot: `${c.token ? '<button class="btn danger" data-off>Ngắt kết nối</button>' : ''}<span class="sp" style="flex:1"></span><button class="btn" data-x2>Đóng</button><button class="btn pri" data-ok>Kết nối & đồng bộ</button>`,
+    onMount: (el, close) => {
+      $('[data-x2]', el).onclick = close;
+      if ($('[data-off]', el)) $('[data-off]', el).onclick = () => confirmBox('Ngắt đồng bộ GitHub trên thiết bị này và xoá token khỏi máy? Dữ liệu trên máy và trên GitHub vẫn giữ nguyên.', async () => { GH.set(null); SYNC.url = ''; SYNC.info = null; SYNC.state = 'off'; SYNC.msg = 'Chưa kết nối'; SYNC.last = 0; await DB.put('kv', 'lastSync', 0); close(); await syncDetect(); syncIndicator(); render(); toast('Đã ngắt đồng bộ GitHub'); });
+      $('[data-ok]', el).onclick = async () => {
+        const rp = GH.parseRepo($('#ghRepo', el).value), tk = $('#ghTok', el).value.trim(), msg = $('#ghMsg', el);
+        if (!rp) { msg.innerHTML = '<b style="color:var(--crit)">Nhập kho dạng tentaikhoan/ten-kho</b>'; return; }
+        if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)) { msg.innerHTML = '<b style="color:var(--crit)">Token không đúng dạng (bắt đầu bằng github_pat_)</b>'; return; }
+        const old = GH.cfg(), changedRepo = !old || old.owner !== rp.owner || old.repo !== rp.repo;
+        GH.set({ ...rp, token: tk, branch: (old && !changedRepo && old.branch) || 'main' });
+        if (changedRepo) { SYNC.last = 0; SYNC.base = null; await DB.put('kv', 'lastSync', 0); }
+        msg.textContent = 'Đang kiểm tra kho…';
+        const ok = await syncDetect();
+        if (!ok) { msg.innerHTML = `<b style="color:var(--crit)">${esc(SYNC.msg)}</b>`; return; }
+        close(); toast('Đã kết nối ' + SYNC.info.host + ' – đang đồng bộ…'); await syncNow(true); render();
+      };
+    } });
+}
+
 /* ---------------- ĐỒNG BỘ QUA MÁY CHỦ MẠNG LAN ---------------- */
 const SYNC = { url: '', state: 'off', msg: 'Chưa kết nối máy chủ', last: 0, rev: null, info: null, busy: false };
 function syncIndicator() {
@@ -6646,10 +6754,18 @@ function syncIndicator() {
   d.title = SYNC.url ? `${SYNC.msg}${SYNC.last ? ' · lần cuối ' + new Date(SYNC.last).toLocaleTimeString('vi-VN') : ''}` : 'Dữ liệu lưu trong trình duyệt' + (DISK.ok ? ' + thư mục ' + DISK.name : '');
 }
 async function api(path, opt = {}) {
+  if (GH.on()) return GH.api(path, opt);
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), opt.timeout || 15000);
   try { const r = await fetch(SYNC.url + path, { ...opt, signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...(syncToken() ? { 'X-GDP-Token': syncToken() } : {}), ...(opt.headers || {}) } }); return r; } finally { clearTimeout(to); }
 }
 async function syncDetect() {
+  const g = GH.cfg();
+  if (g && g.token) {
+    SYNC.url = 'github:' + g.owner + '/' + g.repo; SYNC.msg = 'Đang kết nối GitHub…';
+    try { const t0 = Date.now(), r = await api('/api/ping', { timeout: 8000 }); if (r.ok) { SYNC.info = await r.json(); if (SYNC.info.time) SYNC.skew = Math.round(SYNC.info.time * 1000 - (t0 + Date.now()) / 2); SYNC.state = 'ok'; SYNC.msg = 'Đã kết nối ' + SYNC.info.host; syncIndicator(); return true; } }
+    catch (e) { SYNC.msg = 'Không kết nối được GitHub: ' + (e.name === 'AbortError' ? 'hết thời gian chờ (kiểm tra Internet)' : e.message); }
+    SYNC.info = null; SYNC.state = 'err'; syncIndicator(); return false;
+  }
   const saved = localStorage.getItem('gdp-server') || '';
   const cands = []; if (/^https?:/.test(location.protocol)) cands.push(location.origin); if (saved) cands.push(saved);
   for (const u of cands) { try { SYNC.url = u; const t0 = Date.now(); const r = await api('/api/ping', { timeout: 3000 }); if (r.ok) { SYNC.info = await r.json(); if (SYNC.info.time) SYNC.skew = Math.round(SYNC.info.time * 1000 - (t0 + Date.now()) / 2); SYNC.state = 'ok'; SYNC.msg = 'Đã kết nối ' + (SYNC.info.host || u); return true; } } catch (e) { } }
@@ -6670,6 +6786,7 @@ async function syncNow(manual) {
     for (let attempt = 0; attempt < 4; attempt++) {
       const r = await api('/api/state'); if (!r.ok) throw new Error('Máy chủ trả lỗi ' + r.status);
       const remote = await r.json(); if (remote.state) remote.state = await openObj(remote.state, 'Dữ liệu trên máy chủ đã được mã hoá bằng mật khẩu bảo vệ dữ liệu.');
+      const remoteCanon = GH.on() && remote.state ? GH.canon(remote.state) : null; // GitHub: không tạo commit khi không có gì thay đổi
       let conflicts = [];
       if (remote.state) {
         const lg = S.gen || 0, rg = remote.state.gen || 0;
@@ -6686,7 +6803,7 @@ async function syncNow(manual) {
         SYNC.firstChoice = null;
       }
       HASH = C.stamp(S, null, NOW()); SHADOW = shadowOf(S); await DB.put('kv', 'state', S); await DB.put('kv', 'hash', HASH);
-      const p = await api('/api/state', { method: 'PUT', body: JSON.stringify({ baseRev: remote.rev, state: sealObj(S) }) });
+      const p = remoteCanon && remoteCanon === GH.canon(S) ? GH.res(200, { rev: remote.rev }) : await api('/api/state', { method: 'PUT', body: JSON.stringify({ baseRev: remote.rev, state: sealObj(S) }) });
       if (p.status === 409) { await new Promise(r => setTimeout(r, 400 + Math.random() * 1200)); continue; }
       if (!p.ok) throw new Error('Ghi máy chủ lỗi ' + p.status);
       SYNC.rev = (await p.json()).rev;
@@ -6736,7 +6853,7 @@ async function restoreFile(f) {
 
 /* ---------------- MÀN HÌNH: DỮ LIỆU, SAO LƯU, ĐỒNG BỘ, NĂM HỌC ---------------- */
 async function vData(ct) {
-  setTitle('Dữ liệu, sao lưu & đồng bộ', 'Lưu cứng ổ đĩa · đồng bộ điện thoại ↔ máy tính qua mạng LAN · đóng gói năm học');
+  setTitle('Dữ liệu, sao lưu & đồng bộ', 'Lưu cứng ổ đĩa · đồng bộ nhiều thiết bị qua GitHub hoặc mạng LAN · đóng gói năm học');
   const snaps = Object.entries(await DB.all('snaps')).sort((a, b) => b[0].localeCompare(a[0]));
   const archs = await DB.all('archives');
   const lastBk = +localStorage.getItem('gdp-lastBackup') || 0;
@@ -6749,10 +6866,16 @@ async function vData(ct) {
   const qr = SYNC.info && SYNC.info.urls && SYNC.info.urls[0] && window.qrcode ? (() => { const q = qrcode(0, 'M'); q.addData(SYNC.info.urls[0]); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); })() : '';
   ct.innerHTML = `${Date.now() - lastBk > 7 * 864e5 && !SYNC.url && !DISK.ok ? `<div class="banner warn">${ico('alert').replace('<svg', '<svg width="18" height="18"')} Chưa sao lưu ${lastBk ? Math.floor((Date.now() - lastBk) / 864e5) + ' ngày' : 'lần nào'}. Dữ liệu chỉ nằm trong trình duyệt – hãy bật lưu ổ cứng / đồng bộ, hoặc tải bản sao lưu.<span class="sp"></span><button class="btn sm pri" id="bk0">Sao lưu ngay</button></div>` : ''}
   <div class="grid2" style="align-items:start"><div class="stack">
-   <div class="card"><div class="hd">${ico('wifi').replace('<svg', '<svg width="18" height="18"')}<h3>Đồng bộ qua mạng LAN</h3><span class="sp"></span><span class="tag ${SYNC.state === 'ok' ? 'good' : SYNC.state === 'err' ? 'crit' : 'mute'}">${SYNC.state === 'ok' ? 'Đã kết nối' : SYNC.state === 'err' ? 'Mất kết nối' : 'Chưa bật'}</span></div><div class="bd stack" style="gap:10px">
+   <div class="card"><div class="hd">${ico('db').replace('<svg', '<svg width="18" height="18"')}<h3>Đồng bộ qua GitHub (Internet)</h3><span class="sp"></span><span class="tag ${GH.on() ? (SYNC.state === 'ok' ? 'good' : SYNC.state === 'err' ? 'crit' : 'mute') : 'mute'}">${GH.on() ? (SYNC.state === 'ok' ? 'Đã kết nối' : SYNC.state === 'err' ? 'Lỗi' : 'Đang đồng bộ') : 'Chưa bật'}</span></div><div class="bd stack" style="gap:10px">
+     <div class="small t2">Đồng bộ điện thoại, máy tính bảng, máy tính ở bất cứ đâu có Internet – không cần chạy máy chủ. Dữ liệu lưu trong một kho <b>riêng tư (Private)</b> của bạn trên GitHub, truy cập bằng <b>Fine-grained personal access token</b> chỉ cấp quyền cho đúng kho đó.</div>
+     ${GH.on() ? `<div class="small">${esc(SYNC.msg)}${SYNC.last ? ' · lần cuối ' + new Date(SYNC.last).toLocaleString('vi-VN') : ''}</div>` : ''}
+     ${GH.on() && !CRYPT.key ? `<div class="small" style="color:var(--warn)">⚠ Chưa bật mật khẩu bảo vệ dữ liệu – dữ liệu trên GitHub ở dạng đọc được (chỉ bạn xem được vì kho riêng tư). Nên bật ở Cài đặt › Bảo mật.</div>` : ''}
+     <div class="btns"><button class="btn ${GH.on() ? '' : 'pri'}" id="ghSet">${GH.on() ? 'Cài đặt / ngắt kết nối' : 'Thiết lập đồng bộ GitHub'}</button>${GH.on() ? '<button class="btn pri" id="ghSync">Đồng bộ ngay</button>' : ''}</div>
+   </div></div>
+   <div class="card"><div class="hd">${ico('wifi').replace('<svg', '<svg width="18" height="18"')}<h3>Đồng bộ qua mạng LAN</h3><span class="sp"></span><span class="tag ${GH.on() ? 'mute' : SYNC.state === 'ok' ? 'good' : SYNC.state === 'err' ? 'crit' : 'mute'}">${GH.on() ? 'Tạm tắt (đang dùng GitHub)' : SYNC.state === 'ok' ? 'Đã kết nối' : SYNC.state === 'err' ? 'Mất kết nối' : 'Chưa bật'}</span></div><div class="bd stack" style="gap:10px">
      <div class="small t2">Chạy <b>GioDayPro_MayChu</b> trên máy tính (bấm đúp <i>ChayMayChu_Windows.bat</i>). Máy chủ ghi dữ liệu thẳng vào ổ cứng (thư mục <i>DuLieu</i>) và tự sao lưu hằng ngày. Điện thoại/máy tính bảng cùng wifi mở địa chỉ máy chủ là dùng chung dữ liệu.</div>
-     <div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><label class="f">Địa chỉ máy chủ<input type="text" id="srv" placeholder="http://192.168.1.10:8686" value="${esc(SYNC.url || '')}"></label><div class="btns"><button class="btn" id="srvTest">Kết nối</button><button class="btn pri" id="srvSync" ${SYNC.url ? '' : 'disabled'}>Đồng bộ ngay</button></div></div>
-     <div class="small">${esc(SYNC.msg)}${SYNC.last ? ' · lần cuối ' + new Date(SYNC.last).toLocaleString('vi-VN') : ''}</div>
+     <div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><label class="f">Địa chỉ máy chủ<input type="text" id="srv" placeholder="http://192.168.1.10:8686" value="${esc(GH.on() ? (localStorage.getItem('gdp-server') || '') : (SYNC.url || ''))}"></label><div class="btns"><button class="btn" id="srvTest">Kết nối</button><button class="btn pri" id="srvSync" ${SYNC.url ? '' : 'disabled'}>Đồng bộ ngay</button></div></div>
+     <div class="small">${GH.on() ? 'Đang đồng bộ qua GitHub – ngắt kết nối GitHub để dùng lại máy chủ LAN.' : esc(SYNC.msg) + (SYNC.last ? ' · lần cuối ' + new Date(SYNC.last).toLocaleString('vi-VN') : '')}</div>
      ${SYNC.info && SYNC.info.urls ? `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="width:132px;height:132px;background:#fff;border-radius:8px;padding:4px">${qr}</div><div class="small">Mở trên điện thoại: quét mã QR hoặc gõ<br>${SYNC.info.urls.map(u => `<b>${esc(u)}</b>`).join('<br>')}<br><span class="muted">Trên iPhone/Android: Chia sẻ → "Thêm vào MH chính" để dùng như ứng dụng.</span></div></div>` : ''}
    </div></div>
    ${conf.length ? `<div class="card"><div class="hd"><h3>Xung đột đồng bộ (${conf.length})</h3><span class="sp"></span><button class="btn sm" id="cfAll">Đánh dấu đã xem tất cả</button></div>${conf.slice(-12).reverse().map(c => `<div class="iss warning"><div class="ico">${ico('alert')}</div><div style="flex:1"><div class="tt">${esc(c.label)}</div><div class="dd">Cả 2 máy cùng sửa${c.fields && c.fields.length ? ' <b>' + esc(c.fields.join(', ')) + '</b>' : ''} · đã giữ bản của ${esc(c.kept)}${c.fields && c.fields.length ? ' cho các trường này (các trường khác đã gộp đủ cả 2 bên)' : ''} · ${new Date(c.at).toLocaleString('vi-VN')}</div></div><div class="btns">${c.other ? `<button class="btn sm" data-cfuse="${c.at}|${c.id}">Dùng bản kia</button>` : ''}<button class="btn sm" data-cfok="${c.at}|${c.id}">Giữ nguyên</button></div></div>`).join('')}</div>` : ''}
@@ -6788,6 +6911,7 @@ async function vData(ct) {
   on('#dPick', diskPick); on('#dRe', diskReconnect);
   on('#srvTest', async () => { let u = $('#srv').value.trim().replace(/\/+$/, ''); if (u && !/^https?:\/\//.test(u)) u = 'http://' + u; if (u && !/:\d+$/.test(u)) u += ':8686'; localStorage.setItem('gdp-server', u); const ok = await syncDetect(); toast(ok ? 'Đã kết nối máy chủ – đang đồng bộ…' : 'Không kết nối được ' + u + ' (kiểm tra máy chủ đang chạy, cùng mạng wifi, tường lửa)', 5000); if (ok) { if (syncAuthed()) await syncNow(true); else pairModal(); } render(); });
   on('#srvSync', () => syncNow(true));
+  on('#ghSet', ghSetupModal); on('#ghSync', () => syncNow(true));
   on('#chLog', () => historyModal());
   on('#cfAll', () => { (S.syncLog || []).forEach(x => x.resolved = true); changed(); render(); });
   $$('[data-cfok]', ct).forEach(b => b.onclick = () => { const [at, id] = b.dataset.cfok.split('|'); const c = S.syncLog.find(x => String(x.at) === at && x.id === id); if (c) c.resolved = true; changed(); render(); });
@@ -8758,7 +8882,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.4.2';
+const APP_VER = '3.5.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
