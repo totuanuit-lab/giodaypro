@@ -1,6 +1,25 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.6.0 – SỔ TAY GIÁO VIÊN: BẢNG ĐIỂM & ĐIỂM DANH KIỂU BẢNG TÍNH
+   Sửa lỗi:
+   - Nhập điểm bị giật, mất chữ, nhảy ô: trước đây mỗi lần gõ cả màn hình bị vẽ lại; nay chỉ cập nhật
+     đúng ô và dòng đang sửa. Đồng bộ nền (GitHub/LAN) không làm mất ô đang gõ – tự cập nhật khi rời bảng.
+   - Gõ "7,5" (dấu phẩy) trước đây bị trình duyệt hiểu là rỗng → nay nhận cả 7,5 và 7.5.
+   Bảng điểm:
+   - Điểm tự lưu ngay khi gõ ("Đã lưu ✓"). Điểm sai (ngoài 0–10, chữ…) viền đỏ, không lưu, giữ điểm cũ.
+   - Enter/↓ xuống học sinh kế tiếp cùng cột · ↑ lên · ←/→ sang cột · Esc huỷ ô đang sửa.
+   - Dán (Ctrl+V) nguyên khối điểm từ Excel vào ô bắt đầu.
+   - Tự tính ĐTB quá trình, Đạt/Chưa đạt, dòng cuối: TB từng cột và số HS đã nhập.
+   Điểm danh:
+   - Kẻ ô đầy đủ, sọc xen kẽ, vạch đậm mỗi 5 dòng và giữa các tuần; P tô vàng, K tô đỏ.
+   - Di chuột/chọn ô: tô sáng cả hàng và cột để gióng; cột Họ tên và hàng ngày luôn cố định khi cuộn.
+   - Công cụ: "Bấm đổi lần lượt" (trống → P → K) hoặc chọn "Chấm P", "Chấm K", "Xoá" rồi bấm từng ô
+     (tiện trên điện thoại). Bàn phím: gõ P / K / Space, mũi tên để di chuyển.
+   - Bấm tiêu đề ngày: đánh dấu cả lớp có mặt / P / K cho buổi đó. Dòng cuối: số vắng mỗi buổi;
+     cột % nghỉ tô đỏ khi vượt ngưỡng. Ô tìm học sinh.
+   - Đầu trang: sĩ số, số buổi/tiết đã dạy, tỉ lệ chuyên cần, số HS vượt ngưỡng nghỉ, điểm TB lớp.
+
 ★ PHIÊN BẢN 3.5.0 – ĐỒNG BỘ NHIỀU THIẾT BỊ QUA GITHUB (FINE-GRAINED TOKEN)
    Dùng khi các máy không chung mạng LAN: điện thoại, iPad, máy ở nhà, máy ở trường… chỉ cần Internet.
    A. Chuẩn bị một lần trên github.com

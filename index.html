@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-/x/VfC2UeuZhsVmbbNbxQIdcZIvBMRPyEFlvL4387p8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-ztwxOasCgLMg4OSNn7a//xXASFSAAm05QH/c+liJVoE=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -412,6 +412,49 @@ table.t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowr
   .p-ev img{max-width:100%;max-height:245mm;object-fit:contain;border:1px solid #999}
   .p-ev h4{margin:4px 0 8px;font-size:14px}
 }
+/* Sổ tay giáo viên v3.6 */
+.nbk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}
+.nbk-i{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}
+.nbk-i .l{font-size:12px;color:var(--text-2)}.nbk-i .v{font-size:22px;font-weight:700;line-height:1.2;margin-top:2px}.nbk-i .s{font-size:11px;color:var(--muted)}
+.nbbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.nbbar .lg{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-2)}
+.nbbar .lg i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-weight:700;font-size:11px;border:1px solid var(--line);margin-left:6px}
+.nbbar .lg i.ok{background:var(--surface)}.nbbar .lg i.P{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}.nbbar .lg i.K{background:var(--crit-bg);color:var(--crit);border-color:color-mix(in srgb,var(--crit) 40%,transparent)}
+.sheet-wrap{overflow:auto;max-height:calc(100vh - 300px);min-height:220px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+table.sheet{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.sheet th,.sheet td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 6px;height:38px;background:var(--surface);white-space:nowrap}
+.sheet tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 85%,var(--line-2))}
+.sheet tbody tr:nth-child(5n) td{border-bottom:2px solid color-mix(in srgb,var(--text-2) 30%,var(--line))}
+.sheet thead th{position:sticky;top:0;z-index:3;background:var(--surface-2);font-weight:600;font-size:12px;color:var(--text-2);text-align:center;border-bottom:2px solid color-mix(in srgb,var(--text-2) 35%,var(--line))}
+.sheet tfoot td{position:sticky;bottom:0;z-index:3;background:var(--surface-2);font-size:11.5px;color:var(--text-2);text-align:center;border-top:2px solid color-mix(in srgb,var(--text-2) 35%,var(--line))}
+.sheet .stk0{position:sticky;left:0;z-index:2;width:42px;min-width:42px;text-align:center;color:var(--muted)}
+.sheet .stk1{position:sticky;left:42px;z-index:2;min-width:200px;max-width:240px;border-right:2px solid color-mix(in srgb,var(--text-2) 35%,var(--line));text-align:left}
+.sheet thead .stk0,.sheet thead .stk1,.sheet tfoot .stk0,.sheet tfoot .stk1{z-index:4}
+.sheet .stk1 .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;line-height:1.15}.sheet .stk1 .ms{font-size:11px;color:var(--muted);line-height:1.1}
+.sheet td.ft{font-weight:600}
+.sheet th.wk,.sheet td.wk{border-left:2px solid color-mix(in srgb,var(--brand-2) 45%,var(--line))}
+.att2 th.dc{min-width:46px;width:46px;padding:4px 2px;cursor:pointer;line-height:1.15}.att2 th.dc .d{font-size:12px;color:var(--text)}.att2 th.dc .w{font-size:10px;color:var(--muted)}
+.att2 th.dc.today{background:var(--info-bg)}.att2 th.dc:hover{background:color-mix(in srgb,var(--brand-2) 15%,var(--surface-2))}
+.att2 td.ck{text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;font-weight:800;font-size:13px;padding:0;outline:none;transition:background .12s}
+.att2 td.ck:empty::after{content:"·";color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.att2 td.ck.P{background:var(--warn-bg)!important;color:var(--warn)}.att2 td.ck.K{background:var(--crit-bg)!important;color:var(--crit)}
+.att2 td.ck.pop{transform:scale(.92)}
+.sheet td.hc,.sheet th.hc{background:color-mix(in srgb,var(--info-bg) 75%,var(--surface))!important}
+.sheet tr.hr td{background:color-mix(in srgb,var(--info-bg) 75%,var(--surface))!important}
+.sheet tr.hr td.ck.P,.sheet td.hc.ck.P{background:color-mix(in srgb,var(--warn) 22%,var(--warn-bg))!important}
+.sheet tr.hr td.ck.K,.sheet td.hc.ck.K{background:color-mix(in srgb,var(--crit) 22%,var(--crit-bg))!important}
+.att2 td.ck.foc,.att2 td.ck:focus{box-shadow:inset 0 0 0 2px var(--brand-2)}
+.att2 td.sm,.att2 th.sm{text-align:center;min-width:44px;font-weight:600}.att2 td.sm.P{color:var(--warn)}.att2 td.sm.K{color:var(--crit)}.att2 td.pc.bad{color:#fff;background:var(--crit)!important}
+.gr2 th.gh{min-width:92px;line-height:1.2;padding:4px 6px}.gr2 th.gh small{display:block;font-weight:400;font-size:10.5px;color:var(--muted)}
+.gr2 td.gcell{padding:3px 4px;text-align:center}
+.gr2 input.gc{width:100%;min-width:64px;height:30px;text-align:center;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);padding:0 4px;font-variant-numeric:tabular-nums;box-shadow:none}
+.gr2 input.gc:hover{border-color:var(--line)}
+.gr2 input.gc:focus{outline:none;border-color:var(--brand-2);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 22%,transparent)}
+.gr2 input.gc.bad{border-color:var(--crit)!important;background:var(--crit-bg)!important;color:var(--crit)}
+.gr2 td.av{text-align:center;font-weight:800;font-size:14px;min-width:84px;font-variant-numeric:tabular-nums}.gr2 td.av.low{color:var(--crit)}
+.gr2 td.rk{text-align:center;min-width:84px}
+@media (max-width:700px){.sheet .stk0{width:32px;min-width:32px}.sheet .stk1{left:32px;min-width:132px;max-width:140px}.sheet-wrap{max-height:72vh}.nbk{grid-template-columns:repeat(3,1fr);gap:6px}.nbk-i{padding:6px 8px;border-radius:10px}.nbk-i .l{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nbk-i .s{display:none}.nbk-i .v{font-size:17px}.att2 th.dc{min-width:42px}.nbbar .lg{display:none}.nbbar #nbFind{max-width:none!important;flex:1}}
+@media print{.nbk,.nbbar{display:none}}
 </style>
 </head>
 <body>
@@ -6200,7 +6243,7 @@ function evidenceModal(e, fresh) {
 }
 
 /* ---------------- SỔ TAY GIÁO VIÊN ---------------- */
-function vNB(ct) {
+function vNB_old(ct) {
   setTitle('Sổ tay giáo viên', 'Danh sách – điểm danh – bảng điểm quá trình – danh sách cấm thi (theo mẫu Trường TC Buôn Ma Thuột)');
   const list = S.courses.filter(c => c.year === UI.year || S.sessions.some(s => s.courseId === c.id && C.schoolYear(s.date) === UI.year));
   if (!UI.nbCourse || !list.find(c => c.id === UI.nbCourse)) UI.nbCourse = list[0] && list[0].id;
@@ -6229,6 +6272,145 @@ function vNB(ct) {
   $$('[data-g]', ct).forEach(inp => inp.onchange = () => { const [k, i] = inp.dataset.g.split('|'); const g = c.grades[k] = c.grades[k] || ['', '', '', '']; g[+i] = inp.value === '' ? '' : Math.max(0, Math.min(10, +inp.value)); changed(); render(); });
   $('#pStgv').onclick = () => exportSTGV(c); $('#pCov').onclick = () => printNB(c, 'cover'); $('#pAtt').onclick = () => printNB(c, 'att'); $('#pGr').onclick = () => printNB(c, 'grade'); $('#pBan').onclick = () => printNB(c, 'ban');
 }
+
+/* ================= SỔ TAY GIÁO VIÊN v3.6 – bảng điểm & điểm danh dạng bảng tính =================
+   • Nhập điểm không giật: chỉ cập nhật đúng ô/dòng, không vẽ lại cả màn hình; đồng bộ nền không làm mất ô đang gõ.
+   • Nhận dấu phẩy thập phân (7,5), kiểm tra 0–10 ngay khi gõ, Enter/mũi tên di chuyển như Excel, dán cả khối từ Excel.
+   • Điểm danh: kẻ ô, tô màu P/K, sọc dòng, vạch tuần, gióng hàng–cột theo con trỏ, cố định cột tên & hàng ngày. */
+const NB = {
+  cur: () => cById(UI.nbCourse),
+  key: st => (typeof Roster !== 'undefined' && Roster.attKey ? Roster.attKey(st) : (st.mssv || st.name)),
+  fmt: v => (v === '' || v == null || isNaN(v) ? '' : String(Math.round(+v * 100) / 100).replace('.', ',')),
+  parse(t) { t = String(t == null ? '' : t).trim().replace(/\s/g, '').replace(',', '.'); if (t === '') return { ok: true, v: '' }; if (!/^\d{1,2}(\.\d{0,2})?$|^\.\d{1,2}$/.test(t)) return { ok: false }; const v = +t; return v >= 0 && v <= 10 ? { ok: true, v: Math.round(v * 100) / 100 } : { ok: false }; },
+  ss: c => S.sessions.filter(s => s.courseId === c.id && C.classMet(s)).sort((a, b) => a.date.localeCompare(b.date) || C.shiftOrd(a.shift) - C.shiftOrd(b.shift)),
+  W: ['KTTX 1', 'KTTX 2', 'KTĐK 1', 'KTĐK 2'],
+  rowStat(c, st, ss) { let P = 0, K = 0, ab = 0, tot = 0; const k = NB.key(st); for (const s of ss) { const p = C.periods(s); tot += p; const v = (c.attendance[s.id] || {})[k]; if (v === 'P') { P++; ab += p; } else if (v === 'K') { K++; ab += p; } } return { P, K, ratio: tot ? ab / tot : 0 }; }
+};
+function nbKpis(c) {
+  const ss = NB.ss(c), n = (c.roster || []).length, mx = +S.settings.absentMax || 20;
+  const st = (c.roster || []).map(x => NB.rowStat(c, x, ss)), over = st.filter(x => x.ratio * 100 > mx).length;
+  const cells = n * ss.length, abs = st.reduce((a, x) => a + x.P + x.K, 0);
+  const avs = (c.roster || []).map(x => C.gradeAvg((c.grades || {})[NB.key(x)])).filter(v => v != null);
+  const full = (c.roster || []).filter(x => ((c.grades || {})[NB.key(x)] || []).filter(v => v !== '' && v != null).length === 4).length;
+  const k = (l, v, s, col) => `<div class="nbk-i"><div class="l">${l}</div><div class="v" ${col ? `style="color:${col}"` : ''}>${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  return `<div class="nbk">${k('Sĩ số', n, 'học sinh')}${k('Buổi đã dạy', ss.length, ss.reduce((a, s) => a + C.periods(s), 0) + ' tiết')}${k('Chuyên cần', cells ? Math.round(100 - abs / cells * 100) + '%' : '–', abs + ' lượt vắng')}${k('Vượt ngưỡng nghỉ', over, '> ' + mx + '% số tiết', over ? 'var(--crit)' : '')}${k('Điểm TB lớp', avs.length ? NB.fmt(Math.round(avs.reduce((a, b) => a + b, 0) / avs.length * 10) / 10) : '–', avs.filter(v => v < 5).length + ' HS dưới 5', '')}${k('Nhập đủ 4 cột điểm', full + '/' + n, '', full === n && n ? 'var(--good)' : '')}</div>`;
+}
+/* ---------- ĐIỂM DANH ---------- */
+function nbAttHTML(c) {
+  const ss = NB.ss(c), mx = +S.settings.absentMax || 20, td = TODAY(); UI.attTool = UI.attTool || 'cycle';
+  let wk = null; const head = ss.map((s, j) => { const w = C.mondayOf(s.date), nw = wk !== null && w !== wk; wk = w; const d = new Date(s.date + 'T00:00'); const dn = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d.getDay()];
+    return `<th class="dc${nw ? ' wk' : ''}${s.date === td ? ' today' : ''}" data-c="${j}" title="${dn} ${C.dmy(s.date)} · ${C.SHIFTS[s.shift]} · tiết ${s.pFrom}–${s.pTo} · bấm để thao tác cả cột"><div class="d">${C.dm(s.date)}</div><div class="w">${dn}·${s.shift === 'SC' ? 'CN' : s.shift}</div></th>`; }).join('');
+  const wks = []; wk = null; ss.forEach((s, j) => { const w = C.mondayOf(s.date); wks.push(wk !== null && w !== wk); wk = w; });
+  const rows = c.roster.map((st, i) => { const k = NB.key(st), r = NB.rowStat(c, st, ss), bad = r.ratio * 100 > mx;
+    return `<tr data-r="${i}"><td class="stk0">${i + 1}</td><td class="stk1"><div class="nm">${esc(st.name || Roster.fullName(st))}</div>${st.mssv ? `<div class="ms">${esc(st.mssv)}</div>` : ''}</td>${ss.map((s, j) => { const v = (c.attendance[s.id] || {})[k] || ''; return `<td class="ck ${v}${wks[j] ? ' wk' : ''}" data-r="${i}" data-c="${j}" tabindex="-1">${v}</td>`; }).join('')}<td class="sm P">${r.P || ''}</td><td class="sm K">${r.K || ''}</td><td class="sm pc${bad ? ' bad' : ''}">${Math.round(r.ratio * 100)}%</td></tr>`; }).join('');
+  const foot = ss.map((s, j) => { const n = c.roster.filter(st => (c.attendance[s.id] || {})[NB.key(st)]).length; return `<td class="fc${wks[j] ? ' wk' : ''}" data-fc="${j}">${n || ''}</td>`; }).join('');
+  return `<div class="nbbar"><div class="seg" id="attTool">${[['cycle', 'Bấm đổi lần lượt'], ['P', 'Chấm P'], ['K', 'Chấm K'], ['clear', 'Xoá (có mặt)']].map(([k, l]) => `<button data-tool="${k}" class="${UI.attTool === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <span class="lg"><i class="ok"></i>Có mặt <i class="P">P</i>Nghỉ có phép <i class="K">K</i>Nghỉ không phép</span><span class="sp"></span>
+    <input type="search" id="nbFind" placeholder="Tìm học sinh…" value="${esc(UI.nbFind || '')}" style="max-width:220px"></div>
+  ${ss.length ? `<div class="sheet-wrap" id="attWrap"><table class="sheet att2"><thead><tr><th class="stk0">TT</th><th class="stk1">Họ và tên</th>${head}<th class="sm">P</th><th class="sm">K</th><th class="sm">% nghỉ</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td class="stk0"></td><td class="stk1 ft">Số vắng/buổi</td>${foot}<td colspan="3"></td></tr></tfoot></table></div>
+  <div class="small muted" style="margin-top:6px">Mẹo: chọn ô rồi gõ <b>P</b>, <b>K</b>, <b>Space/Delete</b> (có mặt); mũi tên để di chuyển. Bấm tiêu đề ngày để đánh dấu cả lớp. Cột “% nghỉ” tô đỏ khi vượt ${mx}% số tiết.</div>`
+    : '<div class="empty">Học phần chưa có buổi dạy nào – thêm buổi dạy trước khi điểm danh.</div>'}`;
+}
+function nbAttBind(ct) {
+  const wrap = $('#attWrap', ct);
+  $$('[data-tool]', ct).forEach(b => b.onclick = () => { UI.attTool = b.dataset.tool; $$('[data-tool]', ct).forEach(x => x.classList.toggle('on', x === b)); });
+  const find = $('#nbFind', ct); if (find) find.oninput = () => { UI.nbFind = find.value; const q = C.fold(find.value); $$('tbody tr', ct).forEach(tr => { tr.style.display = !q || C.fold(tr.querySelector('.stk1').textContent).includes(q) ? '' : 'none'; }); }; if (find && find.value) find.oninput();
+  if (!wrap) return;
+  const set = (td, mode) => {
+    const c = NB.cur(); if (!c) return; const ss = NB.ss(c), st = c.roster[+td.dataset.r], s = ss[+td.dataset.c]; if (!st || !s) return;
+    const k = NB.key(st), m = c.attendance[s.id] = c.attendance[s.id] || {}, old = m[k] || '';
+    const nv = mode === 'cycle' ? (old === '' ? 'P' : old === 'P' ? 'K' : '') : mode === 'clear' ? '' : mode;
+    if (nv === old) return; if (nv) m[k] = nv; else delete m[k]; if (!Object.keys(m).length) delete c.attendance[s.id];
+    td.textContent = nv; td.className = 'ck ' + nv + (td.classList.contains('wk') ? ' wk' : '') + ' foc'; td.classList.add('pop'); setTimeout(() => td.classList.remove('pop'), 180);
+    nbAttRow(c, td.closest('tr'), st, ss); nbAttCol(c, s, +td.dataset.c); changed(); nbKpiRefresh(ct);
+  };
+  wrap.addEventListener('click', e => { const td = e.target.closest('td.ck'); if (td) { td.focus(); set(td, UI.attTool || 'cycle'); return; }
+    const th = e.target.closest('th.dc'); if (th) { const c = NB.cur(), s = NB.ss(c)[+th.dataset.c]; if (!s) return;
+      modal({ title: `Buổi ${C.dmy(s.date)} · ${C.SHIFTS[s.shift]} · tiết ${s.pFrom}–${s.pTo}`, body: '<div>Đánh dấu nhanh cho <b>cả lớp</b> ở buổi này:</div>', foot: '<button class="btn" data-x2>Đóng</button><button class="btn" data-a="K">Cả lớp K</button><button class="btn" data-a="P">Cả lớp P</button><button class="btn pri" data-a="">Cả lớp có mặt</button>',
+        onMount: (el, close) => { $('[data-x2]', el).onclick = close; $$('[data-a]', el).forEach(b => b.onclick = () => { const v = b.dataset.a; if (v) { const m = c.attendance[s.id] = {}; c.roster.forEach(st => m[NB.key(st)] = v); } else delete c.attendance[s.id]; changed(); close(); render(); }); } }); } });
+  let hc = -1; const hl = td => { const c = td ? td.dataset.c : null; if (String(hc) !== String(c)) { $$('.hc', wrap).forEach(x => x.classList.remove('hc')); if (c != null) $$(`[data-c="${c}"],[data-fc="${c}"]`, wrap).forEach(x => x.classList.add('hc')); hc = c; } $$('tr.hr', wrap).forEach(x => x.classList.remove('hr')); if (td) td.closest('tr').classList.add('hr'); };
+  wrap.addEventListener('mouseover', e => { const td = e.target.closest('td.ck'); if (td) hl(td); });
+  wrap.addEventListener('mouseleave', () => { if (!wrap.contains(document.activeElement)) hl(null); });
+  wrap.addEventListener('focusin', e => { const td = e.target.closest('td.ck'); if (td) { $$('td.foc', wrap).forEach(x => x.classList.remove('foc')); td.classList.add('foc'); hl(td); } });
+  wrap.addEventListener('keydown', e => { const td = e.target.closest('td.ck'); if (!td) return; const r = +td.dataset.r, c = +td.dataset.c;
+    const mv = (dr, dc) => { let rr = r + dr; const rows = $$('tbody tr', wrap).filter(t => t.style.display !== 'none').map(t => +t.dataset.r); if (dr) { const i = rows.indexOf(r) + dr; rr = rows[Math.max(0, Math.min(rows.length - 1, i))]; } const n = $(`td.ck[data-r="${rr}"][data-c="${c + dc}"]`, wrap); if (n) { e.preventDefault(); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } };
+    const k = e.key.toLowerCase();
+    if (k === 'arrowdown' || k === 'enter') return mv(1, 0); if (k === 'arrowup') return mv(-1, 0); if (k === 'arrowleft') return mv(0, -1); if (k === 'arrowright') return mv(0, 1);
+    if (k === 'p' || k === 'k') { e.preventDefault(); set(td, k.toUpperCase()); return mv(1, 0); }
+    if (k === ' ' || k === 'delete' || k === 'backspace' || k === 'c' || k === '0') { e.preventDefault(); set(td, 'clear'); return mv(1, 0); } });
+}
+function nbAttRow(c, tr, st, ss) { const r = NB.rowStat(c, st, ss), mx = +S.settings.absentMax || 20; tr.querySelector('.sm.P').textContent = r.P || ''; tr.querySelector('.sm.K').textContent = r.K || ''; const pc = tr.querySelector('.sm.pc'); pc.textContent = Math.round(r.ratio * 100) + '%'; pc.classList.toggle('bad', r.ratio * 100 > mx); }
+function nbAttCol(c, s, j) { const f = document.querySelector(`[data-fc="${j}"]`); if (f) { const n = c.roster.filter(st => (c.attendance[s.id] || {})[NB.key(st)]).length; f.textContent = n || ''; } }
+function nbKpiRefresh(ct) { const c = NB.cur(), k = $('.nbk', ct); if (c && k) k.outerHTML = nbKpis(c); }
+/* ---------- BẢNG ĐIỂM ---------- */
+function nbGradeHTML(c) {
+  const w = C.gradeWeights || [1, 1, 2, 2];
+  const rows = c.roster.map((st, i) => { const g = c.grades[NB.key(st)] || ['', '', '', '']; const av = C.gradeAvg(g);
+    return `<tr data-r="${i}"><td class="stk0">${i + 1}</td><td class="stk1"><div class="nm">${esc(st.name || Roster.fullName(st))}</div>${st.mssv ? `<div class="ms">${esc(st.mssv)}</div>` : ''}</td>${[0, 1, 2, 3].map(k => `<td class="gcell" data-c="${k}"><input class="gc" inputmode="decimal" autocomplete="off" spellcheck="false" data-r="${i}" data-c="${k}" value="${NB.fmt(g[k])}" aria-label="${esc(st.name || '')} ${NB.W[k]}"></td>`).join('')}<td class="av${av != null && av < 5 ? ' low' : ''}">${av == null ? '' : NB.fmt(av)}</td><td class="rk">${av == null ? '' : av >= 5 ? '<span class="tag good">Đạt</span>' : '<span class="tag crit">Chưa đạt</span>'}</td></tr>`; }).join('');
+  return `<div class="nbbar"><span class="small t2">Gõ điểm 0–10 (dùng dấu phẩy hoặc chấm: <b>7,5</b>) · <b>Enter/↓</b> xuống dòng · <b>←/→</b> sang cột · dán (Ctrl+V) nguyên khối điểm từ Excel</span><span class="sp"></span><span id="gSave" class="small muted"></span>
+    <input type="search" id="nbFind" placeholder="Tìm học sinh…" value="${esc(UI.nbFind || '')}" style="max-width:220px"></div>
+  <div class="sheet-wrap" id="grWrap"><table class="sheet gr2"><thead><tr><th class="stk0">TT</th><th class="stk1">Họ và tên</th>${NB.W.map((n, k) => `<th class="gh" data-c="${k}">${n}<small>Hệ số ${w[k]}</small></th>`).join('')}<th class="gh">ĐTB quá trình</th><th class="gh">Kết quả</th></tr></thead><tbody>${rows}</tbody>
+  <tfoot><tr><td class="stk0"></td><td class="stk1 ft">TB cột · đã nhập</td>${[0, 1, 2, 3].map(k => `<td class="fc" data-fc="${k}"></td>`).join('')}<td class="fc" data-fc="av"></td><td></td></tr></tfoot></table></div>
+  <div class="small muted" style="margin-top:6px">ĐTB quá trình = (KTTX1×${w[0]} + KTTX2×${w[1]} + KTĐK1×${w[2]} + KTĐK2×${w[3]}) / tổng hệ số các cột đã nhập. Điểm tự lưu ngay khi gõ; ô viền đỏ là điểm không hợp lệ (chưa lưu).</div>`;
+}
+function nbGradeFoot(ct) {
+  const c = NB.cur(); if (!c) return;
+  for (let k = 0; k < 4; k++) { const v = c.roster.map(st => (c.grades[NB.key(st)] || [])[k]).filter(x => x !== '' && x != null && !isNaN(x)); const f = $(`[data-fc="${k}"]`, ct); if (f) f.textContent = v.length ? NB.fmt(Math.round(v.reduce((a, b) => a + +b, 0) / v.length * 10) / 10) + ' · ' + v.length + '/' + c.roster.length : '–'; }
+  const av = c.roster.map(st => C.gradeAvg(c.grades[NB.key(st)])).filter(v => v != null), f = $('[data-fc="av"]', ct); if (f) f.textContent = av.length ? NB.fmt(Math.round(av.reduce((a, b) => a + b, 0) / av.length * 10) / 10) : '–';
+}
+function nbGradeBind(ct) {
+  const wrap = $('#grWrap', ct);
+  const find = $('#nbFind', ct); if (find) find.oninput = () => { UI.nbFind = find.value; const q = C.fold(find.value); $$('tbody tr', ct).forEach(tr => { tr.style.display = !q || C.fold(tr.querySelector('.stk1').textContent).includes(q) ? '' : 'none'; }); }; if (find && find.value) find.oninput();
+  if (!wrap) return; nbGradeFoot(ct);
+  let saveT = null; const saved = () => { const e = $('#gSave', ct); if (e) { e.textContent = 'Đã lưu ✓'; clearTimeout(saveT); saveT = setTimeout(() => e.textContent = '', 1500); } };
+  const commit = inp => {
+    const p0 = NB.parse(inp.value); inp.classList.toggle('bad', !p0.ok); inp.title = p0.ok ? '' : 'Điểm phải là số từ 0 đến 10, ví dụ 7,5 – ô này CHƯA được lưu';
+    // gõ dở thành số sai (VD 1 → 11): trả điểm đã lưu về giá trị lúc bắt đầu sửa ô
+    const p = p0.ok ? p0 : (inp.dataset.orig != null ? { ok: true, v: inp.dataset.orig === '' ? '' : +inp.dataset.orig, revert: true } : p0); if (!p.ok) return false;
+    const c = NB.cur(); if (!c) return false; const st = c.roster[+inp.dataset.r]; if (!st) return false;
+    const k = NB.key(st), g = c.grades[k] = (c.grades[k] || ['', '', '', '']).slice(0, 4); while (g.length < 4) g.push('');
+    if (g[+inp.dataset.c] === p.v) return true; g[+inp.dataset.c] = p.v; c.grades[k] = g;
+    const tr = inp.closest('tr'), av = C.gradeAvg(g), a = tr.querySelector('.av'); a.textContent = av == null ? '' : NB.fmt(av); a.classList.toggle('low', av != null && av < 5);
+    tr.querySelector('.rk').innerHTML = av == null ? '' : av >= 5 ? '<span class="tag good">Đạt</span>' : '<span class="tag crit">Chưa đạt</span>';
+    changed(); if (!p.revert) saved(); return !p.revert;
+  };
+  let ft = null; wrap.addEventListener('input', e => { if (e.target.matches('input.gc')) { commit(e.target); clearTimeout(ft); ft = setTimeout(() => { nbGradeFoot(ct); nbKpiRefresh(ct); }, 400); } });
+  wrap.addEventListener('focusin', e => { const i = e.target; if (!i.matches('input.gc')) return; const c0 = NB.cur(), st0 = c0 && c0.roster[+i.dataset.r]; const ov = st0 ? (c0.grades[NB.key(st0)] || [])[+i.dataset.c] : ''; i.dataset.orig = ov === '' || ov == null ? '' : String(ov); setTimeout(() => { if (document.activeElement === i) i.select(); }, 0); $$('.hc', wrap).forEach(x => x.classList.remove('hc')); $$('tr.hr', wrap).forEach(x => x.classList.remove('hr')); $$(`[data-c="${i.dataset.c}"]`, wrap).forEach(x => x.tagName !== 'INPUT' && x.classList.add('hc')); i.closest('tr').classList.add('hr'); });
+  wrap.addEventListener('focusout', e => { const i = e.target; if (i.matches('input.gc')) { const p = NB.parse(i.value); if (p.ok) i.value = NB.fmt(p.v); else toast(`Điểm “${i.value}” không hợp lệ (0–10) – ô viền đỏ chưa được lưu, giữ điểm cũ`, 3500); delete i.dataset.orig; } });
+  const go2 = (i, dr, dc) => { const rows = $$('tbody tr', wrap).filter(t => t.style.display !== 'none').map(t => +t.dataset.r); let r = +i.dataset.r, c = +i.dataset.c + dc; if (dr) { const x = rows.indexOf(r) + dr; if (x < 0 || x >= rows.length) return false; r = rows[x]; } if (c < 0 || c > 3) return false; const n = $(`input.gc[data-r="${r}"][data-c="${c}"]`, wrap); if (!n) return false; n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return true; };
+  wrap.addEventListener('keydown', e => { const i = e.target; if (!i.matches('input.gc')) return;
+    if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); go2(i, e.key === 'Enter' && e.shiftKey ? -1 : 1, 0); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); go2(i, -1, 0); }
+    else if (e.key === 'ArrowRight' && i.selectionStart === i.value.length && i.selectionEnd === i.value.length) { if (go2(i, 0, 1)) e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' && i.selectionStart === 0 && i.selectionEnd === 0) { if (go2(i, 0, -1)) e.preventDefault(); }
+    else if (e.key === 'Escape') { const c = NB.cur(), st = c && c.roster[+i.dataset.r]; if (st) { i.value = NB.fmt((c.grades[NB.key(st)] || [])[+i.dataset.c]); i.classList.remove('bad'); } } });
+  wrap.addEventListener('paste', e => { const i = e.target; if (!i.matches('input.gc')) return; const t = (e.clipboardData || window.clipboardData).getData('text'); if (!/[\t\n]/.test(t.trim())) return;
+    e.preventDefault(); const m = t.replace(/\r/g, '').replace(/\n+$/, '').split('\n').map(l => l.split('\t'));
+    const rows = $$('tbody tr', wrap).filter(t => t.style.display !== 'none').map(t => +t.dataset.r); let r0 = rows.indexOf(+i.dataset.r), n = 0, bad = 0;
+    m.forEach((line, dr) => line.forEach((v, dc) => { const r = rows[r0 + dr], c = +i.dataset.c + dc; if (r == null || c > 3) return; const inp = $(`input.gc[data-r="${r}"][data-c="${c}"]`, wrap); if (!inp) return; delete inp.dataset.orig; inp.value = v.trim(); if (commit(inp)) { n++; inp.value = NB.fmt(NB.parse(inp.value).v); } else bad++; }));
+    nbGradeFoot(ct); nbKpiRefresh(ct); toast(`Đã dán ${n} ô điểm${bad ? ` · ${bad} ô không hợp lệ (viền đỏ)` : ''}`, 3500); });
+}
+function vNB(ct) {
+  vNB_old(ct);
+  const c = NB.cur(); if (!c) return;
+  const tb = $('.toolbar', ct); if (!tb) return;
+  tb.insertAdjacentHTML('afterend', nbKpis(c));
+  if (UI.nbTab !== 'att' && UI.nbTab !== 'grade') return;
+  const k = $('.nbk', ct); while (k.nextSibling) k.nextSibling.remove();
+  if (!(c.roster || []).length) { k.insertAdjacentHTML('afterend', '<div class="card empty">Chưa có học sinh – vào thẻ <b>Danh sách HS</b> để nhập (gõ tay, dán từ Excel hoặc nhập tệp).</div>'); return; }
+  c.attendance = c.attendance || {}; c.grades = c.grades || {};
+  k.insertAdjacentHTML('afterend', UI.nbTab === 'att' ? nbAttHTML(c) : nbGradeHTML(c));
+  (UI.nbTab === 'att' ? nbAttBind : nbGradeBind)(ct);
+}
+/* Không vẽ lại màn hình khi đang gõ điểm (đồng bộ nền, lưu tự động…) – vẽ lại khi rời bảng */
+const _renderNB0 = render;
+render = function () {
+  const a = document.activeElement;
+  if (a && a.matches && a.matches('.sheet input.gc') && UI.view === 'nb') { UI._pendRender = true; return; }
+  UI._pendRender = false; return _renderNB0.apply(this, arguments);
+};
+document.addEventListener('focusout', e => { if (!UI._pendRender || !(e.target.matches && e.target.matches('.sheet input.gc'))) return;
+  setTimeout(() => { const a = document.activeElement; if (UI._pendRender && !(a && a.matches && a.matches('.sheet input.gc'))) render(); }, 60); });
 
 /* ---------------- ĐỐI SOÁT ---------------- */
 const LV = { critical: ['Nghiêm trọng', 'alert'], warning: ['Cần xem', 'alert'], info: ['Thông tin', 'info'] };
@@ -8882,7 +9064,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.5.0';
+const APP_VER = '3.6.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
