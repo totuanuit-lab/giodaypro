@@ -1,6 +1,36 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.7.1 – FONT CHỮ VIẾT TAY TRÊN PHIẾU CHẤM THI
+   - Có sẵn font chữ viết tay "ChuVietTay_ChuanNhat" (lấy từ ThiLAN), mặc định dùng cho nội dung ghi trên Phiếu
+     chấm GV1/GV2 và Phiếu thống nhất: số phách, điểm số, điểm chữ, ghi chú.
+   - Đổi ở "✍ Chữ ký của tôi" › Font chữ ghi trên phiếu: chọn font (chữ in Times New Roman / chữ viết tay /
+     font tự tải lên), cỡ chữ viết tay 90–140%, có dòng xem trước.
+   - "Thêm font chữ viết tay của bạn": tải tệp .ttf/.otf (có dấu tiếng Việt); font được lưu và đồng bộ cùng dữ liệu.
+   - Họ tên dưới chữ ký: mỗi chữ ký chọn font riêng (ô "Họ tên: …" cạnh chữ ký).
+   - Bản in và file Word đều dùng font này; font được NHÚNG vào file Word nên máy khác chưa cài font vẫn hiện đúng.
+
+★ PHIÊN BẢN 3.7.0 – CHẤM THI 2 GIÁO VIÊN · RỌC PHÁCH · THỐNG NHẤT ĐIỂM · GHÉP PHÁCH
+   Sổ tay giáo viên › chọn học phần › thẻ "Chấm thi 2 GV" › Tạo kỳ thi (tên, ngày thi, phòng, GV chấm 1, GV chấm 2,
+   cách làm tròn, ngưỡng chênh lệch phải chấm lại). Làm lần lượt 5 bước:
+   ① Thí sinh & số phách: đặt trạng thái Dự thi / Vắng / Cấm thi / Hoãn (HS trong danh sách cấm thi được đặt
+      sẵn). "Đánh số phách ngẫu nhiên" (5 chữ số, không trùng) hoặc gõ tay số phách đã ghi trên bài.
+      "In danh sách số phách (mật)" – bảng SBD ↔ số phách để người đánh phách giữ.
+   ② Chấm GV1 / ③ Chấm GV2: nhập điểm theo SỐ PHÁCH (không hiện tên), điểm bằng chữ tự điền, ghi chú từng bài.
+      Enter/↓ xuống dòng, dán cả cột điểm từ Excel. Xong bấm "Hoàn tất chấm" để khoá điểm.
+   ④ Thống nhất điểm: điểm = trung bình cộng 2 GV, làm tròn một lần (mặc định 0,1); chênh lệch ≥ ngưỡng
+      (mặc định 1,0) phải nhập Điểm chấm lại. Ô điểm thống nhất để trống = lấy gợi ý; gõ để sửa tay.
+   ⑤ Ghép phách & kết quả: bấm "Ghép phách" để hiện tên, SBD; in bảng kết quả, xuất Excel.
+   Phiếu & chữ ký:
+   - "Phiếu chấm GVn" và "Phiếu thống nhất": xem trước, In hoặc Tải Word (.docx), theo mẫu PHIẾU CHẤM THI /
+     PHIẾU THỐNG NHẤT ĐIỂM THI GIỮA 2 CÁN BỘ CHẤM THI (STT · SBD/Số phách · Điểm số · chữ · Ghi chú).
+     Nội dung điền bằng mực đỏ (tắt được ở Thông tin kỳ thi). Theo số phách; sau ghép phách chọn được theo SBD.
+   - "✍ Chữ ký của tôi": tải ảnh chữ ký (tự tách nền, cắt sát) hoặc ký trực tiếp; lưu được nhiều chữ ký
+     (GV1, GV2). Trên phiếu: chọn chữ ký, màu Đỏ/Xanh, chỉnh Cỡ và nút ← ↑ ↓ → dời vị trí; ngày ký tự điền.
+   - Quy tắc: chỉ ký phiếu chấm khi GV đó đã Hoàn tất; phiếu thống nhất khi mọi bài đã có điểm thống nhất.
+     Mở khoá điểm, sửa điểm/ghi chú thống nhất, đổi số phách → chữ ký liên quan tự gỡ, phải ký lại.
+   - Tiêu đề các phiếu sửa ở Cấu hình hệ thống › Mẫu biểu › nhóm "Chấm thi".
+
 ★ PHIÊN BẢN 3.6.0 – SỔ TAY GIÁO VIÊN: BẢNG ĐIỂM & ĐIỂM DANH KIỂU BẢNG TÍNH
    Sửa lỗi:
    - Nhập điểm bị giật, mất chữ, nhảy ô: trước đây mỗi lần gõ cả màn hình bị vẽ lại; nay chỉ cập nhật
