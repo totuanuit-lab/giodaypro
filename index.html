@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-YcIrZ5VtA0juTCmGiat1WggkAl/VT8Vm80jVboMUzpQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-wYT6+DJvHjkgpp3nFloHypLBd3ZmqZFxYS+iVepzUZI=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -476,6 +476,14 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13px;min-width:1
 table.p.exp th,table.p.exp td{height:6.2mm;padding:0 4px}table.p.exp td.c{text-align:center}
 .siglist{display:flex;flex-wrap:wrap;gap:10px}.sigit{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}.sigit img{height:44px;max-width:160px}.sigit b{color:#111}
 @media (max-width:700px){.expv-in{zoom:.42}.exsteps button{padding:6px 10px;font-size:12px}}
+
+.exsheet table.p.exp{width:100%;border-collapse:collapse;font-size:.86em;table-layout:fixed}
+.exsheet table.p.exp th{font-size:.92em;padding:1px 2px;line-height:1.15}.exsheet table.p.exp.tn th{font-size:.8em}
+.exsheet table.p.exp td{height:6.1mm;padding:0 2px;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.exsheet .extwo{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.exsheet .exinfo{display:flex;justify-content:space-between;margin:0 0 4px;padding:0 2mm}
+.exsheet .exsg{display:grid;grid-template-columns:1fr 1fr;margin-top:4mm}
+.excham tr.exab td{color:var(--muted);background:var(--surface-2)!important}.excham tr.exab td b{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -6497,8 +6505,8 @@ function nbExamHTML(c) {
 }
 function exTsHTML(c, e, ss) {
   const rows = EX.rows(c, e, 'sbd'), locked = ss.n1 || ss.n2;
-  return `<div class="nbbar"><button class="btn pri sm" id="exPh">✂ Đánh số phách ngẫu nhiên</button><button class="btn sm" id="exPhPr">${ico('print')}In danh sách số phách (mật)</button>
-    <span class="small t2">${locked ? '🔒 Đã có điểm chấm – sửa số phách sẽ phải xác nhận.' : 'Số phách 5 chữ số, không trùng. Có thể gõ tay số phách đã ghi trên bài.'}</span></div>
+  return `<div class="nbbar"><span class="small t2">Số phách:</span><div class="seg sm"><button id="exPh" class="${e.phMode !== 'ma' ? 'on' : ''}" title="Tạo số phách ngẫu nhiên 5 chữ số, không trùng">✂ Tạo số phách tự động</button><button id="exPhMa" class="${e.phMode === 'ma' ? 'on' : ''}" title="Dùng mã học sinh (MSSV/SBD) làm số phách">🆔 Dùng mã học sinh</button></div><button class="btn sm" id="exPhPr">${ico('print')}In danh sách số phách (mật)</button>
+    <span class="small t2">${locked ? '🔒 Đã có điểm chấm – đổi số phách sẽ phải xác nhận.' : 'Chọn tạo tự động (5 chữ số ngẫu nhiên) hoặc dùng mã học sinh; vẫn gõ tay sửa từng số phách được.'}</span></div>
   <div class="sheet-wrap"><table class="sheet gr2 exts"><thead><tr><th class="stk0">TT</th><th class="stk1">Họ và tên</th><th>SBD</th><th>Ngày sinh</th><th>Trạng thái</th><th>Số phách</th></tr></thead><tbody>
   ${rows.map((r, i) => `<tr data-r="${i}"><td class="stk0">${i + 1}</td><td class="stk1"><div class="nm">${esc(r.name)}</div></td><td class="c">${esc(r.sbd)}</td><td class="c">${esc(r.dob)}</td>
    <td><select data-xst="${esc(r.k)}" style="min-width:110px">${Object.entries(EX.ST).map(([k, l]) => `<option value="${k}" ${r.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
@@ -6506,22 +6514,26 @@ function exTsHTML(c, e, ss) {
   <div class="small muted" style="margin-top:6px">Học sinh trong danh sách cấm thi của sổ tay được đặt sẵn “Cấm thi”. Thí sinh vắng/cấm/hoãn vẫn có dòng trên phiếu với ghi chú, không có điểm.</div>`;
 }
 function exChamHTML(c, e, n) {
-  const rows = EX.rows(c, e, 'phach').filter(r => r.status === 'thi'), done = e['d' + n], sc = e['s' + n], nt = e['n' + n];
+  const all = EX.rows(c, e, 'phach'), rows = [...all.filter(r => r.status === 'thi'), ...all.filter(r => r.status !== 'thi' && r.phach)], done = e['d' + n], sc = e['s' + n], nt = e['n' + n];
+  const nv = rows.filter(r => r.status !== 'thi').length;
   const miss = rows.filter(r => !r.phach).length;
-  return `<div class="nbbar"><span class="small t2">Chấm theo <b>số phách</b> (không hiện tên). Gõ điểm 0–10, <b>Enter/↓</b> xuống dòng, dán khối điểm từ Excel.</span><span class="sp"></span><span id="gSave" class="small muted"></span>
+  return `<div class="nbbar"><span class="small t2">Chấm theo <b>số phách</b> (không hiện tên). Gõ điểm 0–10, <b>Enter/↓</b> xuống dòng, dán khối điểm từ Excel. Không có bài: tích <b>Vắng thi</b> (hoặc gõ <b>V</b> vào ô điểm).</span><span class="sp"></span><span id="gSave" class="small muted"></span>
     ${done ? `<span class="tag good">✓ GV${n} đã hoàn tất ${C.dmy(done)}</span><button class="btn sm" id="exUnlock">Mở khoá sửa điểm</button>` : `<button class="btn pri sm" id="exDone">✓ Hoàn tất chấm GV${n}</button>`}
+    ${n === 2 && !done ? `<button class="btn sm" id="exCopy" title="Chép toàn bộ điểm (và ghi chú) GV1 sang GV2 rồi sửa những bài khác điểm">⧉ Sao chép điểm GV1 → GV2</button>` : ''}
     <button class="btn sm" id="exPrC">${ico('print')}Phiếu chấm GV${n}: xem, ký, in / Word</button></div>
   ${miss ? `<div class="banner warn" style="margin-bottom:10px">Còn ${miss} thí sinh chưa có số phách – đánh số phách ở bước ① trước khi chấm.</div>` : ''}
-  <div class="sheet-wrap" id="exWrap"><table class="sheet gr2 excham"><thead><tr><th class="stk0">STT</th><th>Số phách</th><th class="gh">Điểm số</th><th>Điểm bằng chữ</th><th>Ghi chú</th></tr></thead><tbody>
-  ${rows.map((r, i) => `<tr data-r="${i}"><td class="stk0">${i + 1}</td><td class="c"><b>${esc(r.phach || '—')}</b></td>
-   <td class="gcell"><input class="gc" data-xk="${esc(r.k)}" data-r="${i}" data-c="0" inputmode="decimal" autocomplete="off" value="${NB.fmt(sc[r.k])}" ${done || !r.phach ? 'readonly' : ''}></td>
-   <td class="wd">${EX.words(sc[r.k])}</td><td class="gcell"><input class="gn" data-xn="${esc(r.k)}" value="${esc(nt[r.k] || '')}" ${done ? 'readonly' : ''} placeholder="" style="min-width:160px"></td></tr>`).join('')}</tbody>
-  <tfoot><tr><td class="stk0"></td><td class="ft">Đã chấm</td><td class="fc" id="exCnt"></td><td colspan="2"></td></tr></tfoot></table></div>`;
+  <div class="sheet-wrap" id="exWrap"><table class="sheet gr2 excham"><thead><tr><th class="stk0">STT</th><th>Số phách</th><th class="gh">Điểm số</th><th>Điểm bằng chữ</th><th>Ghi chú</th><th class="gh">Vắng thi<small>không có bài</small></th></tr></thead><tbody>
+  ${rows.map((r, i) => { const ab = r.status !== 'thi'; return `<tr data-r="${i}" class="${ab ? 'exab' : ''}"><td class="stk0">${ab ? '' : i + 1}</td><td class="c"><b>${esc(r.phach || '—')}</b></td>
+   <td class="gcell">${ab ? `<span class="tag mute">${EX.ST[r.status]}</span>` : `<input class="gc" data-xk="${esc(r.k)}" data-r="${i}" data-c="0" inputmode="decimal" autocomplete="off" value="${NB.fmt(sc[r.k])}" ${done || !r.phach ? 'readonly' : ''}>`}</td>
+   <td class="wd">${ab ? '' : EX.words(sc[r.k])}</td><td class="gcell">${ab ? '' : `<input class="gn" data-xn="${esc(r.k)}" value="${esc(nt[r.k] || '')}" ${done ? 'readonly' : ''} placeholder="" style="min-width:160px">`}</td>
+   <td class="c"><input type="checkbox" data-xab="${esc(r.k)}" ${ab ? 'checked' : ''} ${done ? 'disabled' : ''} style="width:18px;height:18px" title="${done ? 'Mở khoá điểm để sửa' : 'Đánh dấu thí sinh vắng thi – không có bài'}"></td></tr>`; }).join('')}</tbody>
+  <tfoot><tr><td class="stk0"></td><td class="ft">Đã chấm</td><td class="fc" id="exCnt"></td><td colspan="2"></td><td class="fc">${nv ? nv + ' vắng' : ''}</td></tr></tfoot></table></div>`;
 }
 function exTnHTML(c, e) {
   const rows = EX.rows(c, e, 'phach').filter(r => r.status === 'thi'), ready = e.d1 && e.d2;
   return `<div class="nbbar"><span class="small t2">Điểm thống nhất = <b>trung bình cộng</b> 2 GV, làm tròn ${+e.step ? NB.fmt(e.step) : '2 số lẻ'} một lần ở điểm cuối · chênh lệch <b>≥ ${NB.fmt(e.limit)}</b> phải nhập <b>điểm chấm lại</b>. Ô để trống = tự lấy gợi ý.</span><span class="sp"></span><span id="gSave" class="small muted"></span>
     <button class="btn sm" id="exPrT">${ico('print')}Phiếu thống nhất: xem, ký, in / Word</button></div>
+  ${(() => { const ab = EX.rows(c, e, 'phach').filter(r => r.status !== 'thi'); return ab.length ? `<div class="small t2" style="margin-bottom:8px">Không có bài (không đưa vào phiếu): ${ab.map(r => `${r.phach || r.sbd} – ${EX.ST[r.status]}`).join(' · ')}</div>` : ''; })()}
   ${ready ? '' : `<div class="banner warn" style="margin-bottom:10px">Cần cả hai GV bấm “Hoàn tất chấm” (GV1: ${e.d1 ? '✓' : 'chưa'} · GV2: ${e.d2 ? '✓' : 'chưa'}) thì điểm mới hiện để thống nhất.</div>`}
   <div class="sheet-wrap" id="exWrap"><table class="sheet gr2 extn"><thead><tr><th class="stk0">TT</th><th>Số phách</th><th class="gh">GVCT 1</th><th class="gh">GVCT 2</th><th class="gh">Chênh lệch</th><th class="gh">Điểm chấm lại</th><th class="gh">Gợi ý</th><th class="gh">Điểm thống nhất</th><th>Bằng chữ</th><th>Ghi chú</th></tr></thead><tbody>
   ${rows.map((r, i) => { const x = EX.calc(e, r.k); return `<tr data-r="${i}" data-xk="${esc(r.k)}"><td class="stk0">${i + 1}</td><td class="c"><b>${esc(r.phach)}</b></td><td class="c ink">${NB.fmt(x.a)}</td><td class="c ink">${NB.fmt(x.b)}</td>
@@ -6553,7 +6565,10 @@ function nbExamBind(ct) {
   if (st === 'ts') {
     $$('[data-xst]', ct).forEach(s => s.onchange = () => { e.st[s.dataset.xst] = s.value; if (s.value !== 'thi') { ['s1', 's2', 'rg', 'f'].forEach(k => delete e[k][s.dataset.xst]); } EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'đổi trạng thái thí sinh'); changed(); render(); });
     const doPh = () => { const rows = EX.rows(c, e, 'sbd').filter(r => r.status === 'thi'); const pre = String(EX.list(c).indexOf(e) + 1).padStart(2, '0'); const pool = []; for (let i = 1; i < Math.max(999, rows.length * 3); i++) pool.push(i); const rnd = new Uint32Array(rows.length); crypto.getRandomValues(rnd);
-      rows.forEach((r, i) => { const j = rnd[i] % pool.length; e.phach[r.k] = pre + String(pool.splice(j, 1)[0]).padStart(3, '0'); }); EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'đánh lại số phách'); changed(); render(); toast(`Đã đánh ${rows.length} số phách ngẫu nhiên`); };
+      rows.forEach((r, i) => { const j = rnd[i] % pool.length; e.phach[r.k] = pre + String(pool.splice(j, 1)[0]).padStart(3, '0'); }); e.phMode = 'auto'; EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'đánh lại số phách'); changed(); render(); toast(`Đã đánh ${rows.length} số phách ngẫu nhiên`); };
+    const doMa = () => { const rows = EX.rows(c, e, 'sbd').filter(r => r.status === 'thi'), seen = {}, dup = []; rows.forEach(r => { if (seen[r.sbd]) dup.push(r.sbd); seen[r.sbd] = 1; }); if (dup.length) return toast(`Mã học sinh bị trùng: ${dup.slice(0, 5).join(', ')} – sửa ở Danh sách HS hoặc dùng số phách tự động`, 5000);
+      rows.forEach(r => { e.phach[r.k] = String(r.sbd); }); e.phMode = 'ma'; EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'đổi số phách'); changed(); render(); toast(`Đã dùng mã học sinh làm số phách cho ${rows.length} thí sinh`); };
+    on('#exPhMa', () => { const ss = EX.stepState(c, e); if (ss.n1 || ss.n2) confirmBox('Đã có điểm chấm theo số phách cũ. Đổi sang mã học sinh sẽ làm phiếu chấm đã in <b>không còn khớp</b>. Vẫn đổi?', doMa); else doMa(); });
     on('#exPh', () => { const ss = EX.stepState(c, e); if (ss.n1 || ss.n2) confirmBox('Đã có điểm chấm theo số phách cũ. Đánh lại số phách sẽ làm phiếu chấm đã in <b>không còn khớp</b>. Vẫn đánh lại?', doPh); else if (Object.keys(e.phach).length) confirmBox('Đánh lại toàn bộ số phách?', doPh); else doPh(); });
     on('#exPhPr', () => exPrint(c, e, 'phach'));
     $$('[data-xph]', ct).forEach(i => i.onchange = () => { const v = i.value.trim(); if (v && EX.rows(c, e).some(r => r.k !== i.dataset.xph && r.phach === v)) { i.classList.add('bad'); return toast(`Số phách ${v} bị trùng`); } i.classList.remove('bad'); if (v) e.phach[i.dataset.xph] = v; else delete e.phach[i.dataset.xph]; EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'sửa số phách'); changed(); });
@@ -6561,11 +6576,18 @@ function nbExamBind(ct) {
   if (st === 'c1' || st === 'c2') {
     const n = +st[1], sc = e['s' + n], wrap = $('#exWrap', ct);
     const cnt = () => { const g = EX.graded(c, e); const x = $('#exCnt', ct); if (x) x.textContent = g.filter(r => sc[r.k] !== '' && sc[r.k] != null).length + '/' + g.length; }; cnt();
+    const setAb = (k, on) => { e.st[k] = on ? 'vang' : 'thi'; if (on) { ['s1', 's2', 'n1', 'n2', 'rg', 'f'].forEach(x => delete e[x][k]); } EX.dropSig(e, ['c1', 'c2', 'tn1', 'tn2'], 'đổi thí sinh vắng thi'); changed(); render(); toast(on ? 'Đã đánh dấu vắng thi – bài này không có trên phiếu chấm, phiếu thống nhất' : 'Đã bỏ đánh dấu vắng thi'); };
+    $$('[data-xab]', ct).forEach(cb => cb.onchange = () => { const k = cb.dataset.xab; if (cb.checked && ((e.s1[k] !== '' && e.s1[k] != null) || (e.s2[k] !== '' && e.s2[k] != null))) { cb.checked = false; confirmBox('Thí sinh này đã có điểm chấm. Đánh dấu vắng thi sẽ <b>xoá điểm</b> của cả 2 GV. Tiếp tục?', () => setAb(k, true)); } else setAb(k, cb.checked); });
+    if (wrap) wrap.addEventListener('keydown', ev => { const i = ev.target; if (i.matches('input.gc') && !i.readOnly && /^[vV]$/.test(ev.key) && !ev.ctrlKey) { ev.preventDefault(); setAb(i.dataset.xk, true); } }, true);
     exGridNav(wrap, inp => { const p = NB.parse(inp.value); inp.classList.toggle('bad', !p.ok); if (!p.ok) return false; const k = inp.dataset.xk; if (p.v === '') delete sc[k]; else sc[k] = p.v; inp.closest('tr').querySelector('.wd').textContent = EX.words(p.v); changed(); exSaved(ct); cnt(); return true; });
     $$('[data-xn]', ct).forEach(i => i.onchange = () => { if (i.value.trim()) e['n' + n][i.dataset.xn] = i.value.trim(); else delete e['n' + n][i.dataset.xn]; changed(); exSaved(ct); });
     on('#exDone', () => { const g = EX.graded(c, e), miss = g.filter(r => sc[r.k] === '' || sc[r.k] == null); const bad = $$('input.gc.bad', ct).length; if (bad) return toast('Còn ô điểm không hợp lệ (viền đỏ)'); const go = () => { e['d' + n] = TODAY(); changed(); render(); toast(`GV${n} đã hoàn tất chấm – điểm được khoá`); }; if (miss.length) confirmBox(`Còn <b>${miss.length}</b> bài chưa có điểm (số phách ${miss.slice(0, 8).map(r => r.phach).join(', ')}${miss.length > 8 ? '…' : ''}). Vẫn hoàn tất?`, go); else go(); });
     on('#exUnlock', () => confirmBox(`Mở khoá điểm GV${n}? Chữ ký trên Phiếu chấm GV${n} và Phiếu thống nhất (nếu có) sẽ bị gỡ, cần ký lại sau khi sửa.`, () => { delete e['d' + n]; EX.dropSig(e, ['c' + n, 'tn1', 'tn2'], 'mở khoá điểm'); changed(); render(); }));
     on('#exPrC', () => exPreview(c, e, 'c' + n));
+    on('#exCopy', () => { const g = EX.graded(c, e), src = g.filter(r => e.s1[r.k] !== '' && e.s1[r.k] != null); if (!src.length) return toast('GV1 chưa có điểm để sao chép');
+      const has = g.filter(r => e.s2[r.k] !== '' && e.s2[r.k] != null).length;
+      const go = () => { src.forEach(r => { e.s2[r.k] = e.s1[r.k]; if (e.n1[r.k]) e.n2[r.k] = e.n1[r.k]; }); EX.dropSig(e, ['c2', 'tn1', 'tn2'], 'chép điểm GV1'); changed(); render(); toast(`Đã sao chép ${src.length} điểm GV1 sang GV2 – kiểm tra và sửa các bài GV2 chấm khác`, 4500); };
+      confirmBox(`Sao chép <b>${src.length}</b> điểm${e.d1 ? '' : ' (GV1 chưa hoàn tất)'} của GV1 sang GV2${has ? `, <b>ghi đè ${has} điểm GV2 đang có</b>` : ''}?`, go); });
   }
   if (st === 'tn') {
     const wrap = $('#exWrap', ct);
@@ -6601,8 +6623,8 @@ function exGridNav(wrap, commit) {
 function exSheet(c, e, kind) {
   const by = e.revealed && UI.exBy === 'sbd' ? 'sbd' : 'phach', all = EX.rows(c, e, by);
   const code = r => by === 'sbd' ? r.sbd : r.phach;
-  if (kind === 'c1' || kind === 'c2') { const n = +kind[1], d = e['d' + n]; return { title: formCfg('exCham').title, rows: all.map(r => ({ code: code(r), score: r.status === 'thi' && d ? e['s' + n][r.k] : '', note: r.status === 'thi' ? (e['n' + n][r.k] || '') : EX.noteOf(r) })), slots: [n], by }; }
-  if (kind === 'tn') return { title: formCfg('exTN').title, rows: all.map(r => { const x = EX.calc(e, r.k), t = r.status === 'thi'; return { code: code(r), a: t ? x.a : '', b: t ? x.b : '', fin: t ? x.fin : '', note: t ? x.note : EX.noteOf(r) }; }), slots: [2, 1], by };
+  if (kind === 'c1' || kind === 'c2') { const n = +kind[1], d = e['d' + n]; return { title: formCfg('exCham').title, rows: all.filter(r => r.status === 'thi').map(r => ({ code: code(r), score: d ? e['s' + n][r.k] : '', note: e['n' + n][r.k] || '' })), slots: [n], by }; }
+  if (kind === 'tn') return { title: formCfg('exTN').title, rows: all.filter(r => r.status === 'thi').map(r => { const x = EX.calc(e, r.k); return { code: code(r), a: x.a, b: x.b, fin: x.fin, note: x.note }; }), slots: [2, 1], by };
   return null;
 }
 function exSigImg(e, key, slotDate) {
@@ -6610,19 +6632,26 @@ function exSigImg(e, key, slotDate) {
   return `<div style="height:22mm;position:relative"><img src="${g.img}" style="height:${(16 * g.scale).toFixed(1)}mm;width:auto;position:absolute;left:50%;top:1mm;transform:translate(calc(-50% + ${g.dx}mm), ${g.dy}mm)"></div>`;
 }
 function exSheetHTML(c, e, kind) {
-  const s = exSheet(c, e, kind), ctx = EX.ctx(c, e), cf = INK.content(), ik = (em = 1) => (e.redInk ? 'color:#d40000;' : '') + INK.css(cf, em), ink = ik(), fid = kind === 'tn' ? 'exTN' : 'exCham';
-  const pad = Math.max(25, Math.ceil(s.rows.length / 25) * 25), R = i => s.rows[i] || null;
-  const lastSig = s.slots.map(n => e.sig[(kind === 'tn' ? 'tn' : 'c') + n]).filter(Boolean).map(g => g.at).sort().pop();
-  const dl = lastSig ? T(cfg().head.dateFmt, tctx({ date: lastSig })) : T(cfg().head.dateFmt.replace(/\{dd\}/, '……').replace(/\{mm\}/, '……').replace(/\{yyyy\}/, '20……'), tctx());
-  let tb;
-  if (kind === 'tn') tb = `<table class="p exp"><thead><tr><th rowspan="2" style="width:7%">TT</th><th rowspan="2" style="width:17%">Số báo danh/<br>Số phách</th><th colspan="2">Điểm</th><th colspan="2">Điểm thống nhất</th><th rowspan="2" style="width:14%">Ghi chú</th></tr><tr><th style="width:10%">GVCT 1</th><th style="width:10%">GVCT 2</th><th style="width:9%">Số</th><th>Chữ</th></tr></thead><tbody>${Array.from({ length: pad }, (_, i) => { const r = R(i); return `<tr><td class="c">${i + 1}</td><td class="c" style="${ink}">${r ? esc(r.code) : ''}</td><td class="c" style="${ink}">${r ? NB.fmt(r.a) : ''}</td><td class="c" style="${ink}">${r ? NB.fmt(r.b) : ''}</td><td class="c" style="${ink}"><b>${r ? NB.fmt(r.fin) : ''}</b></td><td style="${ik(.92)}">${r ? EX.words(r.fin) : ''}</td><td style="${ik(.85)}">${r ? esc(r.note) : ''}</td></tr>`; }).join('')}</tbody></table>`;
-  else tb = `<table class="p exp"><thead><tr><th rowspan="2" style="width:9%">STT</th><th rowspan="2" style="width:22%">Số báo danh/<br>Số phách</th><th colspan="2">Điểm</th><th rowspan="2" style="width:20%">Ghi chú</th></tr><tr><th style="width:12%">Số</th><th>Chữ</th></tr></thead><tbody>${Array.from({ length: pad }, (_, i) => { const r = R(i); return `<tr><td class="c">${i + 1}</td><td class="c" style="${ink}">${r ? esc(r.code) : ''}</td><td class="c" style="${ink}"><b>${r ? NB.fmt(r.score) : ''}</b></td><td style="${ik(.92)}">${r ? EX.words(r.score) : ''}</td><td style="${ik(.85)}">${r ? esc(r.note) : ''}</td></tr>`; }).join('')}</tbody></table>`;
-  const sigBox = n => { const key = (kind === 'tn' ? 'tn' : 'c') + n, g = e.sig[key], nm = e['g' + n] || '', nf = g ? INK.nameFont(g.lib) : null; return `<div style="text-align:center"><b>Giáo viên chấm thi ${n}</b><br><i>(Ký và ghi rõ họ tên)</i>${exSigImg(e, key)}<b style="color:${g ? (g.color === 'blue' ? '#1544e0' : '#d40000') : 'inherit'};${nf && nf.key !== 'times' ? INK.css(nf, 1.05) : ''}">${esc(nm)}</b></div>`; };
-  const signs = kind === 'tn' ? `<div style="display:grid;grid-template-columns:1fr 1fr;margin-top:6px"><div style="padding-top:1.4em">${sigBox(2)}</div><div style="text-align:center"><i>${md(dl)}</i><br>${sigBox(1)}</div></div>`
-    : `<div style="display:grid;grid-template-columns:1fr 1fr;margin-top:6px"><div></div><div style="text-align:center"><i>${md(dl)}</i><br>${sigBox(s.slots[0])}</div></div>`;
-  const fk = [cf.key, ...s.slots.map(n => e.sig[(kind === 'tn' ? 'tn' : 'c') + n]).filter(Boolean).map(g => INK.nameFont(g.lib).key)];
-  return `<div class="pg port">${INK.faces(fk)}${docHead(fid, ctx)}<div class="p-title">${md(T(s.title, ctx))}</div><div style="text-align:center;margin:2px 0 8px">Môn: <b>${esc(c.subject)}</b> &nbsp;&nbsp; Ngày thi: ${e.date ? C.dmy(e.date) : '…/…/……'} &nbsp;&nbsp; Lớp: ${esc(c.classCode)}</div>${tb}${signs}</div>`;
+  const s = exSheet(c, e, kind), ctx = EX.ctx(c, e), cf = INK.content(), ik = (em = 1) => (e.redInk ? 'color:#d40000;' : '') + INK.css(cf, em), fid = kind === 'tn' ? 'exTN' : 'exCham', tn = kind === 'tn';
+  const lastSig = s.slots.map(n => e.sig[(tn ? 'tn' : 'c') + n]).filter(Boolean).map(g => g.at).sort().pop();
+  const dl = lastSig ? T(cfg().head.dateFmt, tctx({ date: lastSig })) : T(cfg().head.dateFmt.replace(/\{dd\}/, '……').replace(/\{mm\}/, '……').replace(/\{yyyy\}/, '202…'), tctx());
+  const head = tn ? `<tr><th rowspan="2" style="width:7%">TT</th><th rowspan="2" style="width:15%">Số báo danh</th><th colspan="2">Điểm</th><th colspan="2">Điểm thống nhất</th><th rowspan="2" style="width:9%">Ghi chú</th></tr><tr><th style="width:9%">GVCT 1</th><th style="width:9%">GVCT 2</th><th style="width:8%">Số</th><th>Chữ</th></tr>`
+    : `<tr><th rowspan="2" style="width:10%">STT</th><th rowspan="2" style="width:20%">Số báo danh</th><th colspan="2">Điểm</th><th rowspan="2" style="width:13%">Ghi chú</th></tr><tr><th style="width:12%">Số</th><th>Chữ</th></tr>`;
+  const row = (i, r) => tn ? `<tr><td class="c">${i + 1}</td><td class="c" style="${ik(.95)}">${r ? esc(r.code) : ''}</td><td class="c" style="${ik()}">${r ? NB.fmt(r.a) : ''}</td><td class="c" style="${ik()}">${r ? NB.fmt(r.b) : ''}</td><td class="c" style="${ik()}"><b>${r ? NB.fmt(r.fin) : ''}</b></td><td style="${ik(r && EX.words(r.fin).length > 17 ? .66 : .8)}">${r ? EX.words(r.fin) : ''}</td><td style="${ik(.72)}">${r ? esc(r.note) : ''}</td></tr>`
+    : `<tr><td class="c">${i + 1}</td><td class="c" style="${ik(.95)}">${r ? esc(r.code) : ''}</td><td class="c" style="${ik()}"><b>${r ? NB.fmt(r.score) : ''}</b></td><td style="${ik(r && EX.words(r.score).length > 18 ? .7 : .85)}">${r ? EX.words(r.score) : ''}</td><td style="${ik(.75)}">${r ? esc(r.note) : ''}</td></tr>`;
+  const cols = `<colgroup>${(tn ? [7, 15, 9, 9, 8, 43, 9] : [10, 20, 12, 45, 13]).map(w => `<col style="width:${w}%">`).join('')}</colgroup>`;
+  const half = (p, from) => `<table class="p exp ${tn ? 'tn' : ''}">${cols}<thead>${head}</thead><tbody>${Array.from({ length: 25 }, (_, k) => row(p * 50 + from + k, s.rows[p * 50 + from + k] || null)).join('')}</tbody></table>`;
+  const sigBox = n => { const key = (tn ? 'tn' : 'c') + n, g = e.sig[key], nm = e['g' + n] || '', nf = g ? INK.nameFont(g.lib) : null; return `<div style="text-align:center"><b>Giáo viên chấm thi ${n}</b><br><i>(Ký và ghi rõ họ tên)</i>${exSigImg(e, key)}<b style="color:${g ? (g.color === 'blue' ? '#1544e0' : '#d40000') : 'inherit'};${nf && nf.key !== 'times' ? INK.css(nf, 1.05) : ''}">${esc(nm)}</b></div>`; };
+  const signs = tn ? `<div class="exsg"><div style="padding-top:1.45em">${sigBox(2)}</div><div style="text-align:center"><i>${md(dl)}</i><br>${sigBox(1)}</div></div>`
+    : `<div class="exsg"><div></div><div style="text-align:center"><i>${md(dl)}</i><br>${sigBox(s.slots[0])}</div></div>`;
+  const fk = [cf.key, ...s.slots.map(n => e.sig[(tn ? 'tn' : 'c') + n]).filter(Boolean).map(g => INK.nameFont(g.lib).key)];
+  const pages = Math.max(1, Math.ceil(s.rows.length / 50)); let h = '';
+  for (let p = 0; p < pages; p++) h += `<div class="pg port exsheet">${p ? '' : INK.faces(fk)}${docHead(fid, ctx)}<div class="p-title" style="margin:8px 0 6px">${md(T(s.title, ctx))}</div>
+    <div class="exinfo"><span>Môn: <span style="${ik(.95)}">${esc(c.subject)}</span></span><span>Ngày thi: <span style="${ik(.95)}">${e.date ? C.dmy(e.date) : '…/…/………'}</span></span><span>Lớp: <span style="${ik(.95)}">${esc(c.classCode)}</span></span></div>
+    <div class="extwo">${half(p, 0)}${half(p, 25)}</div>${signs}</div>`;
+  return h;
 }
+
 function exPrint(c, e, kind) {
   const ctx = EX.ctx(c, e);
   if (kind === 'c1' || kind === 'c2' || kind === 'tn') return doPrint(exSheetHTML(c, e, kind), false);
@@ -6642,16 +6671,17 @@ async function exExcel(c, e) {
 /* ---------- xem trước phiếu + ký ---------- */
 function exPreview(c, e, kind) {
   const slots = kind === 'tn' ? [1, 2] : [+kind[1]], keyOf = n => (kind === 'tn' ? 'tn' : 'c') + n;
-  const can = n => { if (kind === 'tn') { const ss = EX.stepState(c, e); return e.d1 && e.d2 && ss.allFin ? '' : 'Chỉ ký khi cả 2 GV đã hoàn tất chấm và mọi bài đã có điểm thống nhất'; } return e['d' + n] ? '' : `GV${n} chưa bấm “Hoàn tất chấm” – chưa ký được`; };
+  const can = n => { if (kind === 'tn') { const ss = EX.stepState(c, e), w = []; if (!e.d1) w.push('GV1 chưa bấm “Hoàn tất chấm”'); if (!e.d2) w.push('GV2 chưa bấm “Hoàn tất chấm”'); if (!ss.allFin) w.push(`còn ${ss.g - ss.fin} bài chưa có điểm thống nhất (số phách ${EX.graded(c, e).filter(r => EX.calc(e, r.k).fin == null).map(r => r.phach).slice(0, 6).join(', ')})`); return w.join('; '); } return e['d' + n] ? '' : `GV${n} chưa bấm “Hoàn tất chấm”`; };
+  const defLib = n => { const nm = C.fold(e['g' + n] || ''); const m = lib.find(x => C.fold(x.name) === nm) || lib.find(x => nm && C.fold(x.name).includes(nm.split(' ').pop())); return m ? m.id : (lib[0] && lib[0].id); };
   const lib = S.settings.sigLib || [];
   modal({ title: kind === 'tn' ? 'Phiếu thống nhất điểm thi' : `Phiếu chấm thi – GV${kind[1]}`, wide: true,
     body: `<div class="exsign">${slots.map(n => { const g = e.sig[keyOf(n)], why = can(n); return `<div class="exsb" data-slot="${n}"><b>GV chấm ${n}${e['g' + n] ? ' – ' + esc(e['g' + n]) : ''}</b>
       ${g ? `<span class="tag good">Đã ký ${C.dmy(g.at)}</span>` : ''}
-      <select data-sl>${lib.map(x => `<option value="${x.id}" ${g && g.lib === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('') || '<option value="">(chưa có chữ ký)</option>'}</select>
+      <select data-sl>${lib.map(x => `<option value="${x.id}" ${(g ? g.lib : defLib(n)) === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('') || '<option value="">(chưa có chữ ký)</option>'}</select>
       <div class="seg sm"><button data-col="red" class="${!g || g.color !== 'blue' ? 'on' : ''}">Đỏ</button><button data-col="blue" class="${g && g.color === 'blue' ? 'on' : ''}">Xanh</button></div>
       ${g ? `<label class="small">Cỡ <input type="range" min="40" max="250" value="${Math.round(g.scale * 100)}" data-sc style="width:110px;vertical-align:middle"></label><button class="btn sm" data-mv="-1,0">←</button><button class="btn sm" data-mv="0,-1">↑</button><button class="btn sm" data-mv="0,1">↓</button><button class="btn sm" data-mv="1,0">→</button><button class="btn sm ghost" data-un>Gỡ chữ ký</button>`
-        : `<button class="btn sm pri" data-sign ${why || !lib.length ? 'disabled' : ''}>✍ Chèn chữ ký</button>${!lib.length ? '<button class="btn sm" data-new>+ Tạo chữ ký</button>' : ''}`}
-      ${why && !g ? `<span class="small" style="color:var(--warn)">${why}</span>` : ''}</div>`; }).join('')}
+        : `<button class="btn sm pri" data-sign ${!lib.length ? 'disabled' : ''}>✍ Chèn chữ ký</button><button class="btn sm" data-new>+ Tạo chữ ký</button>`}
+      ${why && !g ? `<span class="small" style="color:var(--warn)">⚠ ${why}</span>` : ''}</div>`; }).join('')}
       ${e.revealed ? `<div class="seg sm"><button data-by="phach" class="${UI.exBy !== 'sbd' ? 'on' : ''}">Theo số phách</button><button data-by="sbd" class="${UI.exBy === 'sbd' ? 'on' : ''}">Theo SBD</button></div>` : ''}</div>
       <div class="expv"><div class="expv-in" id="exPv"></div></div>`,
     foot: `<span class="small muted" style="flex:1">Nội dung điền ${e.redInk ? 'bằng mực đỏ' : 'mực đen'} · chữ ký lưu bản chụp tại thời điểm ký</span><button class="btn" data-x2>Đóng</button><button class="btn" data-word>${ico('word')}Tải Word (.docx)</button><button class="btn pri" data-print>${ico('print')}In</button>`,
@@ -6665,7 +6695,7 @@ function exPreview(c, e, kind) {
         const pick = () => lib.find(x => x.id === $('[data-sl]', box).value);
         const col = () => ($('[data-col].on', box) || {}).dataset ? $('[data-col].on', box).dataset.col : 'red';
         $$('[data-col]', box).forEach(b => b.onclick = () => { $$('[data-col]', box).forEach(x => x.classList.toggle('on', x === b)); const g = e.sig[key]; if (g) { const L = lib.find(x => x.id === g.lib); g.color = b.dataset.col; if (L) g.img = L[g.color]; changed(); paint(); } });
-        const sb = $('[data-sign]', box); if (sb) sb.onclick = () => { const L = pick(); if (!L) return; const prev = (S.settings.sigPlace || {})[key.replace(/\d$/, '')] || { scale: 1, dx: 0, dy: 0 }; e.sig[key] = { lib: L.id, name: L.name, img: L[col()], color: col(), at: TODAY(), ...prev }; changed(); re(); toast('Đã chèn chữ ký'); };
+        const sb = $('[data-sign]', box); if (sb) sb.onclick = () => { const L = pick(); if (!L) return toast('Chọn chữ ký hoặc bấm “+ Tạo chữ ký”'); const doSign = () => { const prev = (S.settings.sigPlace || {})[key.replace(/\d$/, '')] || { scale: 1, dx: 0, dy: 0 }; e.sig[key] = { lib: L.id, name: L.name, img: L[col()], color: col(), at: TODAY(), ...prev }; if (!e['g' + n]) e['g' + n] = L.name; changed(); re(); toast(`Đã chèn chữ ký GV chấm ${n}`); }; const why = can(n); if (why) confirmBox(`Lưu ý: ${esc(why)}.<br>Vẫn chèn chữ ký vào phiếu? (Nếu sửa điểm sau đó, chữ ký sẽ tự gỡ để ký lại.)`, doSign); else doSign(); };
         const nb = $('[data-new]', box); if (nb) nb.onclick = () => { close(); sigLibModal(() => exPreview(c, e, kind)); };
         const un = $('[data-un]', box); if (un) un.onclick = () => { delete e.sig[key]; changed(); re(); };
         const sc = $('[data-sc]', box); if (sc) sc.oninput = () => { e.sig[key].scale = +sc.value / 100; paint(); }; if (sc) sc.onchange = () => { exRememberPlace(key, e.sig[key]); changed(); };
@@ -6773,30 +6803,33 @@ async function exDocx(c, e, kind) {
     const run = (t, o = {}) => { const F = o.font || FONT; return `<w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:cs="${F}"/>${o.b ? '<w:b/>' : ''}${o.i ? '<w:i/>' : ''}${o.u ? '<w:u w:val="single"/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}<w:sz w:val="${o.sz || 26}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`; };
     const mdRuns = (line, o = {}) => { const parts = []; String(line).replace(/(__\*\*(.+?)\*\*__|\*\*__(.+?)__\*\*|\*\*(.+?)\*\*|__(.+?)__|\*(.+?)\*|([^*_]+|[*_]))/g, (m, a, bu, ub, b, u, i, t) => { if (bu || ub) parts.push(run(bu || ub, { ...o, b: 1, u: 1 })); else if (b) parts.push(run(b, { ...o, b: 1 })); else if (u) parts.push(run(u, { ...o, u: 1 })); else if (i) parts.push(run(i, { ...o, i: 1 })); else parts.push(run(t, o)); return ''; }); return parts.join(''); };
     const para = (inner, o = {}) => `<w:p><w:pPr>${o.keep ? '<w:keepNext/>' : ''}<w:spacing w:before="${o.before || 0}" w:after="${o.after || 0}" w:line="${o.line || 264}" w:lineRule="auto"/><w:jc w:val="${o.jc || 'left'}"/></w:pPr>${inner}</w:p>`;
-    const cell = (inner, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${o.w || 1000}" w:type="dxa"/>${o.span ? `<w:gridSpan w:val="${o.span}"/>` : ''}${o.vm ? `<w:vMerge${o.vm === 'r' ? ' w:val="restart"' : ''}/>` : ''}<w:vAlign w:val="center"/></w:tcPr>${inner || para('')}</w:tc>`;
+    const cell = (inner, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${o.w || 1000}" w:type="dxa"/>${o.span ? `<w:gridSpan w:val="${o.span}"/>` : ''}${o.vm ? `<w:vMerge${o.vm === 'r' ? ' w:val="restart"' : ''}/>` : ''}${o.nw ? '<w:noWrap/>' : ''}<w:vAlign w:val="${o.va || 'center'}"/></w:tcPr>${inner || para('')}</w:tc>`;
     const B = 'w:val="single" w:sz="6" w:space="0" w:color="000000"', NOB = 'w:val="nil"';
     const tbl = (rows, widths, border, hdr = 0) => `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} ${border ? B : NOB}/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map((r, i) => `<w:tr><w:trPr>${i < hdr ? '<w:tblHeader/>' : ''}<w:trHeight w:val="${border ? 360 : 0}"/><w:cantSplit/></w:trPr>${r}</w:tr>`).join('')}</w:tbl>`;
     const C2 = (t, o = {}) => para(typeof t === 'string' ? run(t, o) : t.join(''), { jc: o.jc || 'center', line: 228 });
     // tiêu đề 2 cột
     const clean = l => l.replace(/(\*\*|__){2,}/g, '').replace(/^(\*\*|__)+$/, '').trim(), L = String(f.headLeft || h.left).split('\n').map(l => clean(T(l, ctx))).filter(Boolean), Rr = String(h.right).split('\n').map(l => clean(T(l, ctx))).filter(Boolean);
-    let body = tbl([cell(L.map(l => para(mdRuns(l, { sz: 24 }), { jc: 'center' })).join(''), { w: 4300 }) + cell(Rr.map(l => para(mdRuns(l, { sz: 24 }), { jc: 'center' })).join(''), { w: 5400 })], [4300, 5400], false);
-    body += para(run(T(s.title, ctx), { b: 1, sz: 28 }), { jc: 'center', before: 200, after: 60 });
-    body += para(run('Môn: ', { sz: 26 }) + run(c.subject, { b: 1 }) + run(`     Ngày thi: ${e.date ? C.dmy(e.date) : '…/…/……'}     Lớp: ${c.classCode}`), { jc: 'center', after: 120 });
-    const pad = Math.max(25, Math.ceil(s.rows.length / 25) * 25), rs = [];
     const cf = INK.content(), hw = cf.key !== 'times', sc = hw ? +INK.cfg().scale || 1.15 : 1, usedF = new Map(); if (hw) usedF.set(cf.family, cf);
-    const ink = { color: RED, sz: Math.round((hw ? 22 : 24) * sc), font: cf.family, ...(hw ? { nob: 1 } : {}) }, inkSz = n => Math.round((hw ? n - 2 : n) * sc);
-    if (kind === 'tn') {
-      const W = [620, 1500, 950, 950, 850, 2700, 1650];
-      rs.push(cell(C2('TT', { b: 1, sz: 24 }), { w: W[0], vm: 'r' }) + cell(C2('Số báo danh/ Số phách', { b: 1, sz: 24 }), { w: W[1], vm: 'r' }) + cell(C2('Điểm', { b: 1, sz: 24 }), { w: W[2] + W[3], span: 2 }) + cell(C2('Điểm thống nhất', { b: 1, sz: 24 }), { w: W[4] + W[5], span: 2 }) + cell(C2('Ghi chú', { b: 1, sz: 24 }), { w: W[6], vm: 'r' }));
-      rs.push(cell('', { w: W[0], vm: 'c' }) + cell('', { w: W[1], vm: 'c' }) + cell(C2('GVCT 1', { b: 1, sz: 24 }), { w: W[2] }) + cell(C2('GVCT 2', { b: 1, sz: 24 }), { w: W[3] }) + cell(C2('Số', { b: 1, sz: 24 }), { w: W[4] }) + cell(C2('Chữ', { b: 1, sz: 24 }), { w: W[5] }) + cell('', { w: W[6], vm: 'c' }));
-      for (let i = 0; i < pad; i++) { const r = s.rows[i]; rs.push([C2(String(i + 1), { sz: 24 }), C2(r ? r.code : '', ink), C2(r ? NB.fmt(r.a) : '', ink), C2(r ? NB.fmt(r.b) : '', ink), C2(r ? NB.fmt(r.fin) : '', { ...ink, b: hw ? 0 : 1 }), para(run(r ? EX.words(r.fin) : '', { ...ink, sz: inkSz(22) }), { line: 228 }), para(run(r ? r.note : '', { ...ink, sz: inkSz(20) }), { line: 228 })].map((x, j) => cell(x, { w: W[j] })).join('')); }
-      body += tbl(rs, W, true, 2);
-    } else {
-      const W = [850, 2100, 1150, 3150, 1950];
-      rs.push(cell(C2('STT', { b: 1, sz: 24 }), { w: W[0], vm: 'r' }) + cell(C2('Số báo danh/ Số phách', { b: 1, sz: 24 }), { w: W[1], vm: 'r' }) + cell(C2('Điểm', { b: 1, sz: 24 }), { w: W[2] + W[3], span: 2 }) + cell(C2('Ghi chú', { b: 1, sz: 24 }), { w: W[4], vm: 'r' }));
-      rs.push(cell('', { w: W[0], vm: 'c' }) + cell('', { w: W[1], vm: 'c' }) + cell(C2('Số', { b: 1, sz: 24 }), { w: W[2] }) + cell(C2('Chữ', { b: 1, sz: 24 }), { w: W[3] }) + cell('', { w: W[4], vm: 'c' }));
-      for (let i = 0; i < pad; i++) { const r = s.rows[i]; rs.push([C2(String(i + 1), { sz: 24 }), C2(r ? r.code : '', ink), C2(r ? NB.fmt(r.score) : '', { ...ink, b: hw ? 0 : 1 }), para(run(r ? EX.words(r.score) : '', { ...ink, sz: inkSz(22) }), { line: 228 }), para(run(r ? r.note : '', { ...ink, sz: inkSz(20) }), { line: 228 })].map((x, j) => cell(x, { w: W[j] })).join('')); }
-      body += tbl(rs, W, true, 2);
+    const ink = { color: RED, sz: Math.round((hw ? 20 : 22) * sc), font: cf.family }, inkSz = n => Math.round((hw ? n - 2 : n) * sc);
+    const tn = kind === 'tn', HS = 20, CL = { jc: 'center', line: 216 };
+    const hc = t => para(run(t, { b: 1, sz: HS }), CL);
+    const W = tn ? [430, 860, 500, 500, 500, 1410, 520] : [520, 1080, 620, 1900, 600];
+    const headRows = tn ? [cell(hc('TT'), { w: W[0], vm: 'r' }) + cell(hc('Số báo danh'), { w: W[1], vm: 'r' }) + cell(hc('Điểm'), { w: W[2] + W[3], span: 2 }) + cell(hc('Điểm thống nhất'), { w: W[4] + W[5], span: 2 }) + cell(hc('Ghi chú'), { w: W[6], vm: 'r' }),
+      cell('', { w: W[0], vm: 'c' }) + cell('', { w: W[1], vm: 'c' }) + cell(hc('GVCT 1'), { w: W[2] }) + cell(hc('GVCT 2'), { w: W[3] }) + cell(hc('Số'), { w: W[4] }) + cell(hc('Chữ'), { w: W[5] }) + cell('', { w: W[6], vm: 'c' })]
+      : [cell(hc('STT'), { w: W[0], vm: 'r' }) + cell(hc('Số báo danh'), { w: W[1], vm: 'r' }) + cell(hc('Điểm'), { w: W[2] + W[3], span: 2 }) + cell(hc('Ghi chú'), { w: W[4], vm: 'r' }),
+        cell('', { w: W[0], vm: 'c' }) + cell('', { w: W[1], vm: 'c' }) + cell(hc('Số'), { w: W[2] }) + cell(hc('Chữ'), { w: W[3] }) + cell('', { w: W[4], vm: 'c' })];
+    const dataRow = (i, r) => (tn ? [para(run(String(i + 1), { sz: 22 }), CL), para(run(r ? r.code : '', ink), CL), para(run(r ? NB.fmt(r.a) : '', ink), CL), para(run(r ? NB.fmt(r.b) : '', ink), CL), para(run(r ? NB.fmt(r.fin) : '', { ...ink, b: hw ? 0 : 1 }), CL), para(run(r ? EX.words(r.fin) : '', { ...ink, sz: inkSz(EX.words(r && r.fin).length > 17 ? 13 : 16) }), { line: 216 }), para(run(r ? r.note : '', { ...ink, sz: inkSz(14) }), { line: 216 })]
+      : [para(run(String(i + 1), { sz: 22 }), CL), para(run(r ? r.code : '', ink), CL), para(run(r ? NB.fmt(r.score) : '', { ...ink, b: hw ? 0 : 1 }), CL), para(run(r ? EX.words(r.score) : '', { ...ink, sz: inkSz(EX.words(r && r.score).length > 18 ? 15 : 19) }), { line: 216 }), para(run(r ? r.note : '', { ...ink, sz: inkSz(16) }), { line: 216 })]).map((x, j) => cell(x, { w: W[j], nw: 1 })).join('');
+    const halfTbl = (p, from) => { let n = 0; return tbl([...headRows, ...Array.from({ length: 25 }, (_, k) => dataRow(p * 50 + from + k, s.rows[p * 50 + from + k] || null))], W, true, 2).replace(/<w:trHeight w:val="360"\/>/g, () => n++ < 2 ? '<w:trHeight w:val="300"/>' : '<w:trHeight w:val="340" w:hRule="exact"/>'); };
+    const head2 = tbl([cell(L.map(l => para(mdRuns(l, { sz: 23 }), { jc: 'center' })).join(''), { w: 4800, va: 'top' }) + cell(Rr.map(l => para(mdRuns(l, { sz: 23 }), { jc: 'center' })).join(''), { w: 5150, va: 'top' })], [4800, 5150], false);
+    const info = para(run('Môn: ', { sz: 24 }) + run(c.subject, { ...ink, sz: Math.round(22 * sc) }) + run('          Ngày thi: ', { sz: 24 }) + run(e.date ? C.dmy(e.date) : '…/…/………', { ...ink, sz: Math.round(22 * sc) }) + run('          Lớp: ', { sz: 24 }) + run(c.classCode, { ...ink, sz: Math.round(22 * sc) }), { after: 80 });
+    const pages = Math.max(1, Math.ceil(s.rows.length / 50));
+    let body = '';
+    for (let p = 0; p < pages; p++) {
+      if (p) body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      body += head2 + para(run(T(s.title, ctx), { b: 1, sz: 28 }), { jc: 'center', before: 160, after: 80 }) + info;
+      const sumW = W.reduce((a, b) => a + b, 0);
+      body += tbl([cell(halfTbl(p, 0) + para(''), { w: sumW + 40, va: 'top' }) + cell(para(''), { w: 9950 - 2 * (sumW + 40), va: 'top' }) + cell(halfTbl(p, 25) + para(''), { w: sumW + 40, va: 'top' })], [sumW + 40, 9950 - 2 * (sumW + 40), sumW + 40], false).replace('<w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar>', '<w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>');
     }
     // chữ ký
     const media = []; let rid = 10;
@@ -6805,9 +6838,9 @@ async function exDocx(c, e, kind) {
     const lastSig = s.slots.map(n => e.sig[(kind === 'tn' ? 'tn' : 'c') + n]).filter(Boolean).map(g => g.at).sort().pop();
     const dl = lastSig ? T(h.dateFmt, tctx({ date: lastSig })) : T(h.dateFmt.replace(/\{dd\}/, '……').replace(/\{mm\}/, '……').replace(/\{yyyy\}/, '20……'), tctx());
     const box = async (n, withDate) => { const key = (kind === 'tn' ? 'tn' : 'c') + n, g = e.sig[key]; return (withDate ? para(mdRuns(dl, { i: 1 }), { jc: 'center' }) : para('')) + para(run(`Giáo viên chấm thi ${n}`, { b: 1 }), { jc: 'center' }) + para(run('(Ký và ghi rõ họ tên)', { i: 1, sz: 24 }), { jc: 'center' }) + (g ? para(await imgRun(g), { jc: 'center', before: 60 }) : para('') + para('') + para('')) + para((() => { const nf = g ? INK.nameFont(g.lib) : null; if (nf && nf.key !== 'times') usedF.set(nf.family, nf); return run(e['g' + n] || '', nf && nf.key !== 'times' ? { color: g.color === 'blue' ? '1544E0' : 'D40000', font: nf.family, sz: Math.round(28 * (+INK.cfg().scale || 1.15)) } : { b: 1, color: g ? (g.color === 'blue' ? '1544E0' : 'D40000') : null }); })(), { jc: 'center' }); };
-    body += para('', { before: 120 });
+    body += para('', { before: 60 });
     body += kind === 'tn' ? tbl([cell(await box(2, false), { w: 4850 }) + cell(await box(1, true), { w: 4850 })], [4850, 4850], false) : tbl([cell(para(''), { w: 4850 }) + cell(await box(s.slots[0], true), { w: 4850 })], [4850, 4850], false);
-    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="1418" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="680" w:bottom="680" w:left="1134" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const z = new JSZip(); const zf = z.file.bind(z); z.file = (n, d, o = {}) => zf(n, d, { createFolders: false, ...o });
     z.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>`);
     const fl = [...usedF.values()].filter(f => f.b64).map((f, i) => ({ f, i: i + 1, ...INK.odttf(f.b64) }));
@@ -9506,7 +9539,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.7.1';
+const APP_VER = '3.7.3';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày

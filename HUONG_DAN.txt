@@ -1,6 +1,26 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.7.3 – THÍ SINH VẮNG THI (KHÔNG CÓ BÀI)
+   - Ở bước ② / ③ chấm: cột "Vắng thi" – tích ô (hoặc gõ phím V vào ô điểm) khi thí sinh không có bài.
+     Dòng chuyển xuống cuối, mờ đi, bỏ tích để hoàn tác. Đã có điểm thì hỏi trước khi xoá điểm của cả 2 GV.
+   - Thí sinh vắng KHÔNG đưa vào Phiếu chấm GV1/GV2 và Phiếu thống nhất, không tính vào số bài phải chấm,
+     không chặn "Hoàn tất chấm" hay ký phiếu. Bước ④ ghi danh sách số phách vắng; bảng kết quả ghi "Vắng thi".
+   - Vẫn có thể đặt Vắng / Cấm thi / Hoãn thi ở bước ① như trước.
+
+★ PHIÊN BẢN 3.7.2 – PHIẾU CHẤM ĐÚNG MẪU TRƯỜNG · KÝ PHIẾU THỐNG NHẤT · SAO CHÉP ĐIỂM GV1 → GV2
+   - Phiếu chấm thi GV1/GV2 và Phiếu thống nhất in theo đúng mẫu giấy của trường: 2 bảng đặt cạnh nhau
+     (1–25 bên trái, 26–50 bên phải) trên 1 trang A4, dòng "Môn … Ngày thi … Lớp …", cột Số báo danh;
+     phiếu chấm: ngày + "Giáo viên chấm thi n" bên phải; phiếu thống nhất: GV2 bên trái, ngày + GV1 bên phải.
+     Áp dụng cho cả bản in và file Word. Trên 50 thí sinh tự sang trang 2.
+   - Chèn chữ ký: nút "Chèn chữ ký" luôn bấm được. Nếu GV chưa Hoàn tất hoặc còn bài chưa có điểm thống nhất,
+     ứng dụng nêu rõ bài nào và hỏi "Vẫn chèn chữ ký?" thay vì chặn. Ô chọn chữ ký tự chọn đúng chữ ký trùng
+     tên GV chấm 1/2; có nút "+ Tạo chữ ký" ngay trên phiếu.
+   - Bước ③ Chấm GV2: nút "⧉ Sao chép điểm GV1 → GV2" chép toàn bộ điểm và ghi chú GV1, sau đó chỉ sửa những
+     bài GV2 chấm khác.
+   - Bước ① Số phách: chọn "✂ Tạo số phách tự động" (5 chữ số ngẫu nhiên) hoặc "🆔 Dùng mã học sinh"
+     (MSSV/SBD làm số phách; báo nếu mã bị trùng). Vẫn gõ tay sửa từng số phách được.
+
 ★ PHIÊN BẢN 3.7.1 – FONT CHỮ VIẾT TAY TRÊN PHIẾU CHẤM THI
    - Có sẵn font chữ viết tay "ChuVietTay_ChuanNhat" (lấy từ ThiLAN), mặc định dùng cho nội dung ghi trên Phiếu
      chấm GV1/GV2 và Phiếu thống nhất: số phách, điểm số, điểm chữ, ghi chú.
