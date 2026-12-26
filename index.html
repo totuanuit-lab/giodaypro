@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-iTK1WX3ccIRLPAlCo+T7PVTFhUtDoNGOCdlBqQ7ZLHM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-B1jDJnZMilSBwT1SjhxtCKxQfqE7GRMb1hxwlcBG/uc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -8218,7 +8218,7 @@ function vBCCV(ct) {
   setTitle('Báo cáo công việc tháng', `Tháng ${mmyy(m)} · tự tổng hợp từ lịch dạy, công việc quy đổi · xuất Word đúng mẫu của trường`);
   const months = [...new Set([...S.sessions.map(s => C.monthKey(s.date)), ...S.monthReports.map(x => x.month), TODAY().slice(0, 7)])].sort().reverse();
   const row = (x, i, kind) => `<div class="bc-row${x.auto ? '' : ' man'}" data-k="${kind}" data-i="${i}">
-    <div class="bc-n">${i + 1}${x.auto ? '<i title="Dòng tự sinh – bấm Sinh lại để cập nhật">⟳</i>' : ''}</div>
+    <div class="bc-n">${i + 1}${x.auto ? (x.edited ? '<i title="Dòng tự sinh – bạn đã sửa: phần đã sửa giữ nguyên, phần khác tự cập nhật">✎</i>' : '<i title="Dòng tự sinh – tự cập nhật theo dữ liệu">⟳</i>') : ''}</div>
     <textarea class="bc-t" data-f="text" rows="${Math.min(5, String(x.text).split('\n').length + 1)}" ${lock ? 'disabled' : ''}>${esc(x.text)}</textarea>
     <textarea data-f="${kind === 'items' ? 'result' : 'due'}" rows="2" ${lock ? 'disabled' : ''} placeholder="${kind === 'items' ? 'Mức độ hoàn thành' : 'Ngày hoàn thành'}">${esc(kind === 'items' ? x.result : x.due)}</textarea>
     <textarea data-f="partner" rows="2" ${lock ? 'disabled' : ''} placeholder="Đơn vị phối hợp">${esc(x.partner || '')}</textarea>
@@ -8235,7 +8235,7 @@ function vBCCV(ct) {
   </style>
   <div class="toolbar"><select id="bcM">${months.map(x => opt(x, 'Tháng ' + mmyy(x) + (S.monthReports.some(r => r.month === x && r.status === 'locked') ? ' ✔' : ''), m)).join('')}</select>
    <input type="month" id="bcM2" value="${m}" title="Chọn tháng khác">
-   ${lock ? `<span class="tag good">Đã chốt – ${C.dmy(r.date)}</span>` : `<button class="btn" id="bcRe" title="Cập nhật lại các dòng tự sinh từ lịch dạy & công việc; giữ các dòng bạn tự thêm">${ico('check')}Sinh lại tự động</button>`}
+   ${lock ? `<span class="tag good">Đã chốt – ${C.dmy(r.date)}</span>` : `<span class="tag good" title="Các dòng ⟳ tính lại ngay khi lịch dạy, nghỉ/dạy bù, công việc quy đổi, tập huấn thay đổi">⟳ Tự cập nhật · ${new Date(r.liveAt || Date.now()).toLocaleTimeString('vi-VN')}</span><button class="btn sm" id="bcRe" title="Bỏ các chỉnh sửa trên dòng tự sinh, hiện lại dòng đã ẩn">Đặt lại dòng tự động</button>`}
    <span class="sp"></span>
    ${lock ? '' : `<button class="btn" id="bcEv">${ico('cal')}+ Tập huấn</button>`}<button class="btn" id="bcPr">${ico('print')}In / PDF</button><button class="btn pri" id="bcW">${ico('word')}Tải Word (.docx)</button>
    <button class="btn" id="bcLk">${lock ? 'Mở khoá để sửa' : 'Chốt báo cáo'}</button></div>
@@ -8258,7 +8258,7 @@ function vBCCV(ct) {
   const persist = () => { changed(); };
   $('#bcM').onchange = e => { UI.bcM = e.target.value; render(); };
   $('#bcM2').onchange = e => { if (e.target.value) { UI.bcM = e.target.value; render(); } };
-  if ($('#bcRe')) $('#bcRe').onclick = () => confirmBox('Sinh lại các dòng tự động (⟳) từ lịch dạy và công việc quy đổi? Các dòng bạn tự thêm được giữ nguyên.', () => { bccvRegen(r); render(); toast('Đã cập nhật'); });
+  if ($('#bcRe')) $('#bcRe').onclick = () => confirmBox('Đặt lại các dòng tự động (⟳)? Bỏ các chỉnh sửa, dòng đã ẩn và thứ tự bạn đã sắp trên các dòng tự sinh. Các dòng bạn tự thêm được giữ nguyên.', () => { r.ov = {}; r.hide = {}; r.ord = {}; persist(); render(); toast('Đã đặt lại các dòng tự động'); });
   $('#bcLk').onclick = () => { if (!lock && iss.length) return confirmBox('Báo cáo còn ' + iss.length + ' lưu ý. Vẫn chốt?', () => { r.status = 'locked'; persist(); render(); }); r.status = lock ? 'draft' : 'locked'; persist(); render(); };
   $('#bcPr').onclick = () => doPrint(bccvHTML(r), false);
   if ($('#bcEv')) $('#bcEv').onclick = () => eventModal(null, { date: m === TODAY().slice(0, 7) ? TODAY() : lastOfMonth(m) });
@@ -8273,12 +8273,13 @@ function vBCCV(ct) {
   $('#bcP').onchange = e => { r.proposals = e.target.value; persist(); };
   $$('.bc-row', ct).forEach(el => {
     const list = r[el.dataset.k], i = +el.dataset.i, x = list[i];
-    $$('[data-f]', el).forEach(inp => inp.onchange = () => { const f = inp.dataset.f; x[f] = f === 'tiet' ? (inp.value === '' ? null : +inp.value) : inp.value; x.edited = true; persist(); if (f === 'tiet' || /\d+\/\d+\/\d{4}/.test(inp.value)) render(); });
-    $('[data-del]', el).onclick = () => { list.splice(i, 1); persist(); render(); };
-    $('[data-up]', el).onclick = () => { if (i) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; persist(); render(); } };
-    $('[data-dn]', el).onclick = () => { if (i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; persist(); render(); } };
+    const kind = el.dataset.k;
+    $$('[data-f]', el).forEach(inp => inp.onchange = () => { const f = inp.dataset.f; bcEdit(r, kind, x, f, f === 'tiet' ? (inp.value === '' ? null : +inp.value) : inp.value); persist(); if (f === 'tiet' || /\d+\/\d+\/\d{4}/.test(inp.value)) render(); });
+    $('[data-del]', el).onclick = () => { if (x.auto) confirmBox('Ẩn dòng tự sinh này khỏi báo cáo tháng? (Bấm <b>Đặt lại dòng tự động</b> để hiện lại.)', () => { bcDel(r, kind, x); persist(); render(); }); else { bcDel(r, kind, x); persist(); render(); } };
+    $('[data-up]', el).onclick = () => { if (i) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; bcMove(r, kind); persist(); render(); } };
+    $('[data-dn]', el).onclick = () => { if (i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; bcMove(r, kind); persist(); render(); } };
   });
-  $$('[data-add]', ct).forEach(b => b.onclick = () => { const k = b.dataset.add; r[k].push(k === 'items' ? { text: '', result: 'Hoàn thành', partner: formCfg('bccv').deptShort, tiet: null } : { text: '', due: '', partner: formCfg('bccv').deptShort, tiet: null }); persist(); render(); setTimeout(() => { const l = $$(`.bc-row[data-k="${k}"] .bc-t`); l[l.length - 1].focus(); }, 30); });
+  $$('[data-add]', ct).forEach(b => b.onclick = () => { const k = b.dataset.add; (r.man[k] = r.man[k] || []).push(k === 'items' ? { id: C.uid(), text: '', result: 'Hoàn thành', partner: formCfg('bccv').deptShort, tiet: null } : { id: C.uid(), text: '', due: '', partner: formCfg('bccv').deptShort, tiet: null }); if ((r.ord || {})[k]) r.ord[k].push('m:' + r.man[k][r.man[k].length - 1].id); persist(); render(); setTimeout(() => { const l = $$(`.bc-row[data-k="${k}"] .bc-t`); l[l.length - 1].focus(); }, 30); });
 }
 const abToB64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
 const b64ToAb = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
@@ -9539,7 +9540,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.8.0';
+const APP_VER = '3.8.1';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
@@ -10539,6 +10540,74 @@ function vEvent(ct) {
   const sig = l => JSON.stringify(l.filter(x => x.auto && !x.event && !x.std).map(x => [x.text, x.tiet || 0]));
   r._stale = sig(r.items) !== sig(fresh.items) || sig(r.plan) !== sig(fresh.plan);
   if (ch) changed(); return r; }; })();
+
+/* ================= BÁO CÁO CÔNG VIỆC THÁNG – CẬP NHẬT THỜI GIAN THỰC =================
+   Bản nháp không còn lưu "ảnh chụp" các dòng tự sinh. Mỗi lần mở/vẽ lại, các dòng ⟳ được tính lại ngay từ lịch dạy,
+   nghỉ/dạy thay/dạy bù, công việc quy đổi, tập huấn… rồi áp các chỉnh sửa của bạn lên trên:
+   r.man = dòng tự thêm · r.ov[key] = chỉnh sửa trên dòng tự sinh · r.hide[key] = dòng tự sinh đã xoá · r.ord = thứ tự đã sắp.
+   Báo cáo đã CHỐT giữ nguyên bản đã chốt; mở khoá lại sẽ tự cập nhật tiếp. */
+const BC_F = ['text', 'result', 'due', 'partner', 'tiet'];
+function bcKey(x, kind) {
+  if (x.event) return 'ev:' + x.event;
+  return kind + ':' + (x.std ? 'std:' : '') + (x.work ? 'w:' : '') + (x.cls || '') + ':' + (x.workName || '') + ':' + C.fold(String(x.text || '')).replace(/[0-9]+/g, '#').replace(/[^a-z#]+/g, ' ').trim().slice(0, 80);
+}
+function bcMigrate(r, fresh) {
+  if (r.v === 2) return false;
+  r.man = { items: [], plan: [] }; r.ov = {}; r.hide = {}; r.ord = {};
+  ['items', 'plan'].forEach(k => {
+    const seen = {};
+    (r[k] || []).forEach(x => {
+      if (!x.auto) { r.man[k].push({ ...x, id: x.id || C.uid() }); return; }
+      let key = bcKey(x, k); seen[key] = (seen[key] || 0) + 1; if (seen[key] > 1) key += '#' + seen[key];
+      if (x.edited) { const o = {}; BC_F.forEach(f => { if (x[f] !== undefined) o[f] = x[f]; }); r.ov[key] = o; }
+    });
+    // dòng tự sinh trước đây người dùng đã xoá: không còn trong r[k] nhưng có trong dữ liệu mới → coi như đã xoá nếu báo cáo đã từng được sửa
+    if (fresh && r.items && r.items.some(x => x.edited || !x.auto)) { const have = new Set((r[k] || []).filter(x => x.auto).map(x => bcKey(x, k))); fresh[k].forEach(x => { const kk = bcKey(x, k); if (!have.has(kk) && !x.event && x.std) r.hide[kk] = 1; }); }
+  });
+  r.v = 2; return true;
+}
+function bcMaterialize(r, fresh) {
+  ['items', 'plan'].forEach(kind => {
+    const seen = {};
+    const auto = fresh[kind].map(x => { let k = bcKey(x, kind); seen[k] = (seen[k] || 0) + 1; if (seen[k] > 1) k += '#' + seen[k]; const o = r.ov[k]; return { ...x, key: k, ...(o || {}), ...(o ? { edited: true } : {}) }; }).filter(x => !r.hide[x.key]);
+    const man = (r.man[kind] || []).map(x => ({ ...x, key: 'm:' + x.id }));
+    let list = [...auto, ...man];
+    const ord = (r.ord || {})[kind];
+    if (ord && ord.length) { const pos = new Map(ord.map((k, i) => [k, i])); let last = -1; list = list.map((x, i) => { const p = pos.has(x.key) ? (last = pos.get(x.key)) : last + 0.5; return [x, p, i]; }).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); }
+    r[kind] = list;
+  });
+  r.next = fresh.next;
+}
+let BC_SIG = {};
+bccvGet = function (m, create) {
+  let r = S.monthReports.find(x => x.month === m);
+  if (!r) {
+    if (!create) return null;
+    const g = bccvGenerate(m);
+    r = { id: 'bc-' + m, month: m, next: g.next, items: [], plan: [], man: { items: [], plan: [] }, ov: {}, hide: {}, ord: {}, v: 2, selfEval: EVAL_SELF[1], deptEval: '', proposals: '', date: g.reportDate, status: 'draft', created: Date.now() };
+    S.monthReports.push(r); bcMaterialize(r, g); BC_SIG[m] = JSON.stringify([r.items, r.plan]); changed(); return r;
+  }
+  if (r.status === 'locked') return r;
+  const fresh = bccvGenerate(m), mig = bcMigrate(r, fresh);
+  r.man = r.man || { items: [], plan: [] }; r.ov = r.ov || {}; r.hide = r.hide || {}; r.ord = r.ord || {};
+  const before = BC_SIG[m] != null ? BC_SIG[m] : JSON.stringify([r.items, r.plan]);
+  bcMaterialize(r, fresh); r._stale = false; r.liveAt = Date.now();
+  const after = JSON.stringify([r.items, r.plan]); BC_SIG[m] = after;
+  if (mig || after !== before) changed();
+  return r;
+};
+/* lệnh sửa trong màn hình báo cáo → ghi vào lớp chỉnh sửa, không sửa trực tiếp dòng tự sinh */
+function bcEdit(r, kind, x, f, v) {
+  x[f] = v; x.edited = true;
+  if (x.auto) { (r.ov[x.key] = r.ov[x.key] || {})[f] = v; }
+  else { const mr = (r.man[kind] || []).find(y => 'm:' + y.id === x.key); if (mr) mr[f] = v; }
+}
+function bcDel(r, kind, x) { if (x.auto) r.hide[x.key] = 1; else r.man[kind] = (r.man[kind] || []).filter(y => 'm:' + y.id !== x.key); }
+function bcMove(r, kind) { r.ord[kind] = r[kind].map(y => y.key); }
+/* đang gõ trong báo cáo: không vẽ lại giữa chừng (đồng bộ nền…) – cập nhật ngay khi rời ô */
+const _renderBC0 = render;
+render = function () { const a = document.activeElement; if (UI.view === 'bccv' && a && a.closest && a.closest('.bc-row, #bcP') && /TEXTAREA|INPUT/.test(a.tagName)) { UI._pendBC = true; return; } UI._pendBC = false; return _renderBC0.apply(this, arguments); };
+document.addEventListener('focusout', e => { if (!UI._pendBC) return; setTimeout(() => { const a = document.activeElement; if (UI._pendBC && !(a && a.closest && a.closest('.bc-row, #bcP'))) render(); }, 80); });
 
 /* ---------------- ĐỐI SOÁT v2: luôn cập nhật · bỏ qua cảnh báo cũ ---------------- */
 let AUDIT_REV = 0, AUDIT_AT = 0, AUDIT_PREV = null;

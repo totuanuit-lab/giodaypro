@@ -1,6 +1,14 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.8.1 – BÁO CÁO CÔNG VIỆC THÁNG CẬP NHẬT THỜI GIAN THỰC
+- Báo cáo tháng (chưa chốt) luôn tự đồng bộ ngay khi bạn thêm/sửa/xóa buổi dạy, công việc, tập huấn – sự kiện, học phần… trong tháng đó. Không cần bấm "Sinh lại".
+- Dòng tự sinh có biểu tượng ⟳; dòng tự sinh bạn đã sửa có ✎: phần bạn sửa (mức độ, đơn vị phối hợp, nội dung…) được giữ nguyên, các phần còn lại (số tiết, tiết x–y, ngày…) vẫn tự cập nhật.
+- Dòng bạn tự thêm, dòng đã xóa, thứ tự đã sắp xếp đều được ghi nhớ qua các lần cập nhật.
+- Nút "Đặt lại dòng tự động": bỏ mọi chỉnh sửa trên dòng tự sinh (giữ dòng bạn tự thêm).
+- "Chốt báo cáo": báo cáo bị đóng băng, không tự thay đổi nữa; mở chốt thì tự cập nhật trở lại.
+- Báo cáo tạo ở phiên bản cũ được chuyển đổi tự động, giữ nguyên các phần đã sửa tay.
+
 ★ PHIÊN BẢN 3.8.0 – GIẢNG VIÊN THỈNH GIẢNG
    Menu mới "Giảng viên thỉnh giảng". Mỗi lần một giảng viên nhận dạy 1 môn/1 lớp là 1 "hồ sơ lớp" gồm 4 bước:
    ① Hợp đồng: số HĐ tự tăng (mẫu {n}/HĐTG-CĐBMT), ngày ký; điền đủ thông tin Bên A, Bên B, Điều 1 (môn, lớp,
