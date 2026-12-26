@@ -1,6 +1,24 @@
 ﻿GIỜDẠY PRO v3 – HƯỚNG DẪN NHANH
 =================================
 
+★ PHIÊN BẢN 3.8.0 – GIẢNG VIÊN THỈNH GIẢNG
+   Menu mới "Giảng viên thỉnh giảng". Mỗi lần một giảng viên nhận dạy 1 môn/1 lớp là 1 "hồ sơ lớp" gồm 4 bước:
+   ① Hợp đồng: số HĐ tự tăng (mẫu {n}/HĐTG-CĐBMT), ngày ký; điền đủ thông tin Bên A, Bên B, Điều 1 (môn, lớp,
+      tổng số tiết), Điều 4 (đơn giá). Xuất Word / In theo mẫu "Hợp đồng giáo viên giảng dạy (đối với GV thỉnh giảng)".
+   ② Thời khóa biểu: "Dán từ TKB" (copy bảng TKB của phòng đào tạo – tự lọc đúng môn, nhận ngày, buổi, tiết (1-4)),
+      "Sinh lịch tự động" hoặc thêm từng buổi; đánh dấu buổi nghỉ/hoãn; xuất TKB theo mẫu (nhóm theo tuần).
+   ③ Nghiệm thu: bảng nghiệm thu khối lượng giảng dạy học phần đủ 6 mục (khối lượng, giáo án, sổ tay GV, sổ lên lớp,
+      đề thi, quy định khác) – 3 cột Yêu cầu / GV ghi nhận / Kết quả kiểm tra (mặc định Đủ/Đúng, chỉ sửa mục thiếu);
+      kết luận lần 1 Đạt / Chưa đạt (chọn công việc 1–6 cần bổ sung), nghiệm thu lần 2.
+   ④ Đề nghị thanh toán: tiền = số tiết thực dạy theo TKB × đơn giá × hệ số lớp đông; trừ thuế TNCN; số tiền bằng chữ;
+      căn cứ thanh toán; đánh dấu "Đã thanh toán".
+   Đơn giá (thẻ "Đơn giá & mẫu"): môn chung/cơ sở ngành 80.000đ/tiết; chuyên ngành 90.000đ/tiết; "thỏa thuận riêng"
+   nhập trong từng hồ sơ. Thuế TNCN 10% chỉ khấu trừ khi mỗi lần chi từ 5.000.000đ (NĐ 253/2026/NĐ-CP; trước đây
+   2.000.000đ) – nếu tài vụ vẫn khấu trừ mọi khoản thì đặt ngưỡng = 0. GV có cam kết 08/CK-TNCN: tích trong hồ sơ.
+   Thẻ "Giảng viên": hồ sơ cá nhân (CCCD, MST, tài khoản…) dùng lại cho nhiều lớp. Thẻ "Đơn giá & mẫu": Bên A,
+   người ký TKB, nội dung các điều khoản hợp đồng (sửa được, có biến {ten} {mon} {lop} {sotiet} {dieu4}…).
+   Mỗi bước có "Đính kèm bản đã ký/scan" (ảnh/PDF). "Tổng hợp thanh toán" xuất Excel tất cả hồ sơ.
+
 ★ PHIÊN BẢN 3.7.3 – THÍ SINH VẮNG THI (KHÔNG CÓ BÀI)
    - Ở bước ② / ③ chấm: cột "Vắng thi" – tích ô (hoặc gõ phím V vào ô điểm) khi thí sinh không có bài.
      Dòng chuyển xuống cuối, mờ đi, bỏ tích để hoàn tác. Đã có điểm thì hỏi trước khi xoá điểm của cả 2 GV.

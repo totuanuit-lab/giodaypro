@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-wYT6+DJvHjkgpp3nFloHypLBd3ZmqZFxYS+iVepzUZI=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jRzpQC/ahlp9wawc98p73xYSzmVOxO3jwtF3UKaTufs=' 'sha256-wpFYRGdsjT01ljEl1/79ySlIob0ilGCutiTBf31j7ZE=' 'sha256-fknaaFiOJQ27i7oZDSyqirN4fMAoS9odiy+AXE33Qsk=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-GK45n4EYK8nekW6cd7GV3yDMWNby1VpisIWimfG/F4A=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-hbosw/+FiiD6Sf5uRXvshj6kC1Wp83JeWKlA5i9vYaQ=' 'sha256-6H5VB5QyLldKH9oMFUmjxw2uWpPZETQXpCkBaDjquMs=' 'sha256-0FGEtFA8bCf6Fc1k+zleN8zYGf4AOaCGM1B4A9/kzBg=' 'sha256-OhGQMskAWczdw+/1jN6JG1Gs+5T2Nxt5TpYtzq+Gxjs=' 'sha256-wVgjqRJGWXWYMnEp5X//ArmI5Sie+57+z0/Dc8e7Hek=' 'sha256-9zJ/suxiY7ISS27UFVN+LUHC9imlek7VoeoIO3czM0o=' 'sha256-iTK1WX3ccIRLPAlCo+T7PVTFhUtDoNGOCdlBqQ7ZLHM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: http://localhost:* http://127.0.0.1:* http://*:* https://api.github.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>/* GiờDạy Pro v3 – lớp bảo vệ đầu trang (chạy trước mọi mã khác)
  * 1) Chống nhúng trang vào khung (clickjacking) – GitHub Pages không cho đặt header X-Frame-Options.
@@ -9539,7 +9539,7 @@ function excludedHTML(H) {
 }
 
 /* =================== phần 12: minh chứng lịch tháng (1 ảnh cho cả tháng), gộp ảnh trùng, nâng cấp an toàn =================== */
-const APP_VER = '3.7.3';
+const APP_VER = '3.8.0';
 const monthRange = m => [m + '-01', C.iso(new Date(+m.slice(0, 4), +m.slice(5, 7), 0))];
 (() => { const m0 = C.migrate; C.migrate = st => { m0(st);
   // bỏ khoá "chỉ chứng minh đúng danh sách buổi" do bản trước tự đặt cho ảnh TKB → ảnh TKB áp cho mọi buổi của lớp trong khoảng ngày
@@ -10007,6 +10007,471 @@ EVT.TAPHUAN = ['Giấy mời / QĐ / DS ký tập huấn', 'info'];
 (() => { const st = document.createElement('style'); st.textContent = `.evchip{border:1.5px dashed var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);border-radius:8px;padding:4px 7px;margin:3px 0;font-size:12px;cursor:pointer;line-height:1.3}
  .evchip b{display:block} .evchip.nc{border-color:var(--t3,#999);background:transparent} .evchip .tg{font-size:10.5px;font-weight:700;color:var(--brand)} .evchip.plan{opacity:.7}
  .mchip.ev{border:1px dashed var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)!important;color:var(--brand)}`; document.head.appendChild(st); })();
+
+/* ================= GIẢNG VIÊN THỈNH GIẢNG – hồ sơ lớp: ① Hợp đồng ② Thời khóa biểu ③ Nghiệm thu ④ Đề nghị thanh toán =================
+   Dữ liệu đồng bộ: S.gvTeachers (hồ sơ cá nhân GV) · S.gvClasses (mỗi lần nhận dạy 1 môn/1 lớp). Thiết lập: S.settings.gvtg */
+['gvTeachers', 'gvClasses'].forEach(k => { if (!C.COLLS.includes(k)) C.COLLS.push(k); });
+(() => { const m0 = C.migrate; C.migrate = st => { m0(st); st.gvTeachers = st.gvTeachers || []; st.gvClasses = st.gvClasses || []; return st; }; })();
+VIEWS.splice(VIEWS.findIndex(v => v[0] === 'nb') + 1, 0, ['gvtg', 'Giảng viên thỉnh giảng', 'briefcase']);
+
+const GV = {
+  DEF: {
+    rateChung: 80000, rateChuyen: 90000, taxRate: 10, taxMin: 5000000, coso: 'Buôn Ma Thuột', khoa: 'Công nghệ thông tin',
+    truongA: 'Trường Cao đẳng Buôn Ma Thuột', daiDien: 'Bà Trần Thị Thiết', chucVuA: 'Hiệu trưởng', hocViA: 'ThS. Trần Thị Thiết', dtA: '', dcA: 'Số 131, Phan Huy Chú, Phường Thành Nhất, tỉnh Đắk Lắk',
+    soFmt: '{n}/HĐTG-CĐBMT', kinhGui: '- Hội đồng quản trị Trường Cao đẳng Buôn Ma Thuột',
+    tkbSign: [['KT. HIỆU TRƯỞNG', 'PHÓ HIỆU TRƯỞNG', ''], ['PHÒNG QLĐT', 'TRƯỞNG PHÒNG', ''], ['BỘ MÔN CNTT', 'TRƯỞNG BỘ MÔN', '']],
+    contract: `Căn cứ Luật Dân sự của Nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+Căn cứ Luật Lao động của Nước Cộng hòa xã hội chủ nghĩa Việt Nam;
+Căn cứ vào nhu cầu giảng dạy, năng lực Giáo viên và Quy chế tổ chức hoạt động của {truongA};
+Hôm nay, {ngay_chu}, hai bên:
+**Bên A: {truongA}**
+#Đại diện: {daiDien}\tChức vụ: {chucVuA}
+#Điện thoại: {dtA}
+#Địa chỉ: {dcA}
+**Bên B: {danhxung}: {ten}**\tQuốc tịch: {quoctich}
+#Sinh ngày: {ngaysinh}
+#Trình độ chuyên môn: {trinhdo}
+#Số CCCD: {cccd}
+#Mã số thuế cá nhân: {mst}
+#Số điện thoại: {dt}
+#Địa chỉ liên hệ: {diachi}
+#Nơi công tác: {noicongtac}
+Thỏa thuận kí kết hợp đồng giảng dạy gồm những điều khoản dưới đây:
+**Điều 1: Nội dung hợp đồng:**
+Bên B đồng ý làm giáo viên giảng dạy cho bên A các môn học thuộc ngành {nganh} cụ thể:
+Môn học: {mon}. Lớp: {lop}. Tổng số tiết: {sotiet}
+**Điều 2: Trách nhiệm của Bên A**
+1. Thanh toán thù lao giảng dạy cho bên B.
+2. Đảm bảo các phương tiện, thiết bị phù hợp phục vụ giảng dạy cho bên B khi lên lớp.
+3. Cung cấp cho bên B đề cương chi tiết môn học, thời khóa biểu, sổ tay giáo viên đảm bảo việc giảng dạy.
+**Điều 3: Trách nhiệm của Bên B**
+1. Thực hiện các hoạt động giảng dạy theo đúng đề cương chi tiết của ngành, soạn và thực hiện kế hoạch giảng dạy, phương tiện và tài liệu học tập trên lớp.
+2. Thể hiện việc đảm bảo yêu cầu chất lượng dạy và học của học phần thông qua kết quả dự giờ và khảo sát việc học của học sinh.
+3. Tạo điều kiện cho Nhà trường theo dõi việc thực hiện hợp đồng (dự giờ, kiểm tra việc thực hiện lịch trình, nội dung giảng dạy), có trách nhiệm giúp Nhà trường theo dõi tình hình học tập của học viên, kịp thời cải tiến phương pháp giảng dạy phù hợp với đối tượng nhằm nâng cao chất lượng đào tạo.
+4. Hoàn thiện hồ sơ giáo viên: giáo án, sổ tay giáo viên và một số văn bản hoặc báo cáo cụ thể do Bộ môn quy định.
+5. Tổ chức kiểm tra đánh giá thường xuyên (đánh giá quá trình) và định kì theo quy định.
+6. Ra đề thi, nộp đề thi về phòng Đào tạo và chấm thi kết thúc học phần.
+7. Tham gia các cuộc họp chuyên môn định kỳ vào đầu và cuối mỗi học kỳ theo sự chỉ đạo của Bộ môn.
+8. Thực hiện nhiệm vụ của nhà giáo theo quy định của pháp luật hiện hành.
+**Điều 4: Thù lao giảng dạy hai bên thỏa thuận như sau:**
+{dieu4}
+- Đơn giá trên chưa bao gồm thuế TNCN
+*Căn cứ theo hiệu quả thực hiện trách nhiệm dạy học của giáo viên đã nêu ở Điều 3, thù lao giảng dạy của giáo viên có thể thay đổi so với đơn giá chuẩn.*
+**Điều 5: Các điều kiện thanh quyết toán hợp đồng**
+Kết thúc mỗi môn học, bên A sẽ thanh toán thù lao giảng dạy cho bên B sau khi Bên B đã hoàn thành khối lượng kiến thức giảng dạy theo chương trình đào tạo.
+Hình thức thanh toán: Qua thẻ ATM hoặc tiền mặt.
+**Điều 6:** Hai bên mong muốn hợp đồng có hiệu quả. Nếu có vấn đề gì cần sửa hay thay đổi, hai bên sẽ thương lượng để giải quyết.
+Trường hợp giáo viên thỉnh giảng không đáp ứng được yêu cầu nêu ở Điều 3 nhà trường có quyền đơn phương chấm dứt hợp đồng thỉnh giảng.
+Trường hợp một trong hai bên đơn phương chấm dứt hợp đồng, bên nào yêu cầu chấm dứt phải thông báo cho bên còn lại trước ít nhất 15 ngày.
+Hợp đồng được lập thành 02 bản có giá trị ngang nhau, bên A giữ 01 bản bên B giữ 01 bản có hiệu lực từ ngày kí.`
+  },
+  cfg() { const s = S.settings.gvtg = S.settings.gvtg || {}; for (const k in GV.DEF) if (s[k] == null) s[k] = JSON.parse(JSON.stringify(GV.DEF[k])); return s; },
+  T: () => S.gvTeachers || (S.gvTeachers = []), L: () => S.gvClasses || (S.gvClasses = []),
+  teacher: id => GV.T().find(t => t.id === id) || null,
+  TYPES: { chung: 'Môn chung / cơ sở ngành', chuyen: 'Môn chuyên ngành', khac: 'Đơn giá thỏa thuận riêng' },
+  rate(c) { const g = GV.cfg(); return c.rateType === 'khac' ? (+c.rate || 0) : c.rateType === 'chuyen' ? +g.rateChuyen : +g.rateChung; },
+  /** dòng TKB đã dạy (không tính buổi nghỉ/hoãn) */
+  taught: c => (c.tkb || []).filter(r => r.st !== 'nghi').reduce((a, r) => a + Math.max(0, (+r.to || 0) - (+r.from || 0) + 1), 0),
+  periods(c) { const t = GV.taught(c); return (c.tkb || []).length ? t : (+c.periods || 0); },
+  money(c) { const g = GV.cfg(), n = GV.periods(c), amt = Math.round(n * GV.rate(c) * (+c.coef || 1)); const tax = c.noTax || amt < (+g.taxMin || 0) ? 0 : Math.round(amt * (+g.taxRate || 0) / 100); return { n, rate: GV.rate(c), amt, tax, net: amt - tax }; },
+  range(c) { const d = (c.tkb || []).map(r => r.date).filter(Boolean).sort(); return { from: d[0] || c.from || '', to: d[d.length - 1] || c.to || '' }; },
+  steps(c) { const nt = c.nt || {}; return { hd: !!(c.hdNo && c.hdDate), tkb: (c.tkb || []).length > 0, nt: nt.kl === 'dat', tt: !!c.paid }; },
+  dmyText: d => { if (!d) return 'ngày …… tháng …… năm 20……'; const [y, m, dd] = d.split('-'); return `ngày ${dd} tháng ${m} năm ${y}`; },
+  vnd: n => C.vnd(n) + 'đ',
+  nextNo() { const y = (TODAY()).slice(0, 4); const ns = GV.L().filter(c => (c.hdDate || '').startsWith(y)).map(c => parseInt(c.hdNo, 10)).filter(n => n > 0); return (ns.length ? Math.max(...ns) : 0) + 1; }
+};
+/* ---------- mô hình văn bản dùng chung: dựng 1 lần → in HTML và xuất Word ---------- */
+const DX = {
+  r: (t, o = {}) => ({ t: String(t == null ? '' : t), ...o }),
+  /** **đậm** *nghiêng* __gạch chân__ */
+  md(line, o = {}) { const out = []; String(line).replace(/(__\*\*(.+?)\*\*__|\*\*(.+?)\*\*|__(.+?)__|\*(.+?)\*|\t|([^*_\t]+|[*_]))/g, (m, a, bu, b, u, i, t) => { if (bu) out.push(DX.r(bu, { ...o, b: 1, u: 1 })); else if (b) out.push(DX.r(b, { ...o, b: 1 })); else if (u) out.push(DX.r(u, { ...o, u: 1 })); else if (i) out.push(DX.r(i, { ...o, i: 1 })); else if (m === '\t') out.push({ tab: 1 }); else out.push(DX.r(t, o)); return ''; }); return out; },
+  p: (runs, o = {}) => ({ k: 'p', runs: typeof runs === 'string' ? DX.md(runs) : Array.isArray(runs) ? runs : [runs], ...o }),
+  tbl: (cols, rows, o = {}) => ({ k: 'tbl', cols, rows, border: o.border !== false, ...o }),
+  /** ô: c = khối hoặc chuỗi; o: span, vm ('r'|'c'), va, w tự tính */
+  c: (c, o = {}) => ({ c: typeof c === 'string' ? [DX.p(c, { jc: o.jc })] : Array.isArray(c) ? c : [c], ...o }),
+  br: () => ({ k: 'br' }),
+  CB: v => v ? '☑' : '☐',
+  // ---- HTML ----
+  html(blocks, o = {}) {
+    const run = r => { if (r.tab) return '<span style="display:inline-block;width:' + (o.tabMm || 60) + 'mm"></span>'; let s = esc(r.t); if (r.b) s = `<b>${s}</b>`; if (r.i) s = `<i>${s}</i>`; if (r.u) s = `<u>${s}</u>`; const st = [r.sz ? `font-size:${r.sz}pt` : '', r.color ? `color:#${r.color}` : ''].filter(Boolean).join(';'); return st ? `<span style="${st}">${s}</span>` : s; };
+    const blk = b => {
+      if (b.k === 'br') return '</div><div class="pg port gvdoc">';
+      if (b.k === 'p') return `<p style="margin:${(b.before || 0) / 20}pt 0 ${(b.after || 0) / 20}pt;text-align:${({ center: 'center', right: 'right', both: 'justify' })[b.jc] || 'left'};${b.ind ? `text-indent:${b.ind / 56.7}mm;` : ''}${b.left ? `padding-left:${b.left / 56.7}mm;` : ''}line-height:${b.lh || 1.3}">${b.runs.map(run).join('') || '&nbsp;'}</p>`;
+      if (b.k === 'tbl') { const tw = b.cols.reduce((a, x) => a + x, 0); let ci = 0;
+        return `<table style="width:${tw / 56.7}mm;border-collapse:collapse;table-layout:fixed;margin:${b.center ? '0 auto' : '0'};${b.mt ? `margin-top:${b.mt}mm` : ''}"><colgroup>${b.cols.map(w => `<col style="width:${w / 56.7}mm">`).join('')}</colgroup>${b.rows.map(rw => `<tr${rw.h ? ` style="height:${rw.h / 56.7}mm"` : ''}>${rw.cells.filter(x => x.vm !== 'c').map(x => { const rs = x.vm === 'r' ? (x.rs || 2) : 1; return `<td${x.span ? ` colspan="${x.span}"` : ''}${rs > 1 ? ` rowspan="${rs}"` : ''} style="${b.border ? 'border:1px solid #000;' : ''}padding:${b.pad == null ? '1px 4px' : b.pad};vertical-align:${x.va || 'middle'};${x.sh ? 'background:#f2f2f2;' : ''}">${x.c.map(y => blk(y)).join('')}</td>`; }).join('')}</tr>`).join('')}</table>`; }
+      return '';
+    };
+    return `<div class="pg port gvdoc" style="font-family:'Times New Roman',serif;font-size:${o.size || 13}pt">${blocks.map(blk).join('')}</div>`;
+  },
+  // ---- DOCX ----
+  async docx(blocks, fname, o = {}) {
+    const X = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), F = 'Times New Roman', SZ = (o.size || 13) * 2;
+    const run = r => { if (r.tab) return '<w:r><w:tab/></w:r>'; if (/[☑☐]/.test(r.t) && r.t.length > 1) return r.t.split(/([☑☐])/).filter(Boolean).map(t => run({ ...r, t })).join(''); const sym = /^[☑☐]$/.test(r.t); const f = sym ? 'Segoe UI Symbol' : F; return `<w:r><w:rPr><w:rFonts w:ascii="${f}" w:hAnsi="${f}" w:cs="${f}" w:eastAsia="${f}"/>${r.b ? '<w:b/>' : ''}${r.i ? '<w:i/>' : ''}${r.u ? '<w:u w:val="single"/>' : ''}${r.color ? `<w:color w:val="${r.color}"/>` : ''}<w:sz w:val="${r.sz ? r.sz * 2 : SZ}"/><w:szCs w:val="${r.sz ? r.sz * 2 : SZ}"/></w:rPr><w:t xml:space="preserve">${X(r.t)}</w:t></w:r>`; };
+    const para = b => `<w:p><w:pPr>${b.keep ? '<w:keepNext/>' : ''}${b.tabs ? `<w:tabs>${b.tabs.map(t => `<w:tab w:val="left" w:pos="${t}"/>`).join('')}</w:tabs>` : `<w:tabs><w:tab w:val="left" w:pos="${o.tabPos || 5600}"/></w:tabs>`}<w:spacing w:before="${b.before || 0}" w:after="${b.after || 0}" w:line="${Math.round((b.lh || 1.15) * 240)}" w:lineRule="auto"/>${b.ind || b.left ? `<w:ind w:left="${b.left || 0}" w:firstLine="${b.ind || 0}"/>` : ''}<w:jc w:val="${b.jc || 'left'}"/></w:pPr>${b.runs.map(run).join('')}</w:p>`;
+    const BD = 'w:val="single" w:sz="6" w:space="0" w:color="000000"', NB2 = 'w:val="nil"';
+    const blk = b => {
+      if (b.k === 'p') return para(b);
+      if (b.k === 'br') return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      if (b.k === 'tbl') { const tw = b.cols.reduce((a, x) => a + x, 0);
+        return `<w:tbl><w:tblPr><w:tblW w:w="${tw}" w:type="dxa"/>${b.center ? '<w:jc w:val="center"/>' : ''}<w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} ${b.border ? BD : NB2}/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="${b.border ? 70 : 0}" w:type="dxa"/><w:right w:w="${b.border ? 70 : 0}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${b.cols.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${b.rows.map(rw => { let ci = 0;
+          return `<w:tr><w:trPr><w:cantSplit/>${rw.hdr ? '<w:tblHeader/>' : ''}${rw.h ? `<w:trHeight w:val="${rw.h}"/>` : ''}</w:trPr>${rw.cells.map(x => { const sp = x.span || 1, w = b.cols.slice(ci, ci + sp).reduce((a, y) => a + y, 0); ci += sp;
+            const inner = x.c.map(blk).join(''); return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sp > 1 ? `<w:gridSpan w:val="${sp}"/>` : ''}${x.vm ? `<w:vMerge${x.vm === 'r' ? ' w:val="restart"' : ''}/>` : ''}${x.sh ? '<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2"/>' : ''}<w:vAlign w:val="${x.va === 'top' ? 'top' : x.va === 'bottom' ? 'bottom' : 'center'}"/></w:tcPr>${x.vm === 'c' ? '<w:p/>' : (inner && /<\/w:p>$/.test(inner) ? inner : inner + '<w:p/>')}</w:tc>`; }).join('')}</w:tr>`; }).join('')}</w:tbl>`; }
+      return '';
+    };
+    const body = blocks.map((b, i) => (b.k === 'tbl' && i && blocks[i - 1].k === 'tbl' ? '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="100" w:lineRule="exact"/></w:pPr></w:p>' : '') + blk(b)).join('');
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${o.top || 1000}" w:right="${o.right || 850}" w:bottom="${o.bottom || 850}" w:left="${o.left || 1418}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const z = new JSZip(), f2 = (n, d) => z.file(n, d, { createFolders: false });
+    f2('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    f2('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    f2('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>');
+    f2('word/document.xml', doc);
+    const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    await shareOrDownload(fname, blob, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }
+};
+/* ---------- tiêu đề cơ quan 2 cột ---------- */
+function gvHead(extraLeft = [], dateLine = '', W = [4750, 5150]) {
+  const h = cfg().head, ctx = tctx(), clean = l => l.replace(/\*\*\*\*|____/g, '').replace(/^(\*\*|__)+$/, '').trim();
+  const L = String(h.left).split('\n').map(l => clean(T(l, ctx))).filter(Boolean), R = String(h.right).split('\n').map(l => clean(T(l, ctx))).filter(Boolean);
+  return DX.tbl(W, [{ cells: [DX.c([...L.map(l => DX.p(DX.md(l, { sz: 11.5 }), { jc: 'center', lh: 1.05 })), ...extraLeft.map(l => DX.p(DX.md(l, { sz: 11.5 }), { jc: 'center', lh: 1.05 }))], { va: 'top' }),
+    DX.c([...R.map(l => DX.p(DX.md(l, { sz: 11.5 }), { jc: 'center', lh: 1.05 })), ...(dateLine ? [DX.p(DX.md('*' + dateLine + '*', { sz: 12.5 }), { jc: 'center', before: 60 })] : [])], { va: 'top' })] }], { border: false });
+}
+const gvPlace = () => { const c = tctx(); return c.diadanh || c.tinh || S.settings.province || 'Đắk Lắk'; };
+function gvCtx(c) {
+  const t = GV.teacher(c.teacherId) || {}, g = GV.cfg(), m = GV.money(c), rg = GV.range(c);
+  const r1 = +g.rateChung, r2 = +g.rateChuyen;
+  const d4 = [`- Đơn giá giảng dạy các môn học chung, môn cơ sở ngành: ${C.vnd(r1)}đ/ tiết *(${C.numToWords(r1)})*.`, `- Đơn giá giảng dạy các môn chuyên ngành: ${C.vnd(r2)}đ/ tiết *(${C.numToWords(r2)})*.`];
+  if (c.rateType === 'khac') d4.push(`- Đơn giá thỏa thuận riêng đối với môn ${c.subject || '……'}: ${C.vnd(GV.rate(c))}đ/ tiết *(${C.numToWords(GV.rate(c))})*.`);
+  return { ...g, ten: t.name || '……………………', danhxung: t.gender === 'Bà' ? 'Bà' : t.gender === 'Ông' ? 'Ông' : 'Ông/Bà', quoctich: t.nation || 'Việt Nam', ngaysinh: t.dob ? C.dmy(t.dob) : '……', trinhdo: t.qual || '……', cccd: t.cccd || '……', mst: t.mst || '……', dt: t.phone || '……', diachi: t.address || '……', noicongtac: t.workplace || '……',
+    nganh: c.major || '……', mon: c.subject || '……', lop: c.classCode || '……', sotiet: c.periods || '……', dieu4: d4.join('\n'), ngay_chu: GV.dmyText(c.hdDate), so: c.hdNo || '……', tu: rg.from ? C.dmy(rg.from) : '……', den: rg.to ? C.dmy(rg.to) : '……', tien: C.vnd(m.amt) };
+}
+/* ---------- 1. HỢP ĐỒNG ---------- */
+function gvDocContract(c) {
+  const x = gvCtx(c), g = GV.cfg(), out = [];
+  out.push(gvHead([`Số: ${T(g.soFmt, { n: c.hdNo || '……' })}`], `${gvPlace()}, ${GV.dmyText(c.hdDate)}`));
+  out.push(DX.p('**HỢP ĐỒNG GIÁO VIÊN GIẢNG DẠY**', { jc: 'center', before: 160 }), DX.p('***(Đối với giáo viên thỉnh giảng)***'.replace('***', '**').replace('***', '**'), { jc: 'center', after: 160 }));
+  out[out.length - 1].runs = [DX.r('(Đối với giáo viên thỉnh giảng)', { b: 1, i: 1 })];
+  String(g.contract).split('\n').forEach(l => { const ind = l.startsWith('#'); l = ind ? l.slice(1) : l; const t = T(l, x); t.split('\n').forEach(tt => { const head = /^\*\*/.test(tt); out.push(DX.p(DX.md(tt), { jc: head ? 'left' : 'both', ind: head || ind ? 0 : 567, left: ind ? 567 : 0, after: 20, lh: 1.12 })); }); });
+  const t = GV.teacher(c.teacherId) || {};
+  out.push(DX.tbl([4800, 4800], [{ cells: [DX.c([DX.p('**NGƯỜI LAO ĐỘNG**', { jc: 'center', before: 240 }), DX.p(''), DX.p(''), DX.p(''), DX.p(''), DX.p(`**${t.name || ''}**`, { jc: 'center' })], { va: 'top' }),
+    DX.c([DX.p('**NGƯỜI SỬ DỤNG LAO ĐỘNG**', { jc: 'center', before: 240 }), DX.p(''), DX.p(''), DX.p(''), DX.p(''), DX.p(`**${g.hocViA || g.daiDien || ''}**`, { jc: 'center' })], { va: 'top' })] }], { border: false }));
+  return out;
+}
+/* ---------- 2. THỜI KHÓA BIỂU ---------- */
+const GV_TH = ['CN', '2', '3', '4', '5', '6', '7'];
+function gvDocTKB(c) {
+  const t = GV.teacher(c.teacherId) || {}, g = GV.cfg(), rows = [...(c.tkb || [])].sort((a, b) => a.date.localeCompare(b.date) || C.shiftOrd(a.shift) - C.shiftOrd(b.shift)), out = [];
+  const months = [...new Set(rows.map(r => +r.date.slice(5, 7)))].join(', ');
+  out.push(gvHead([]));
+  out.push(DX.p(`**THỜI KHÓA BIỂU${months ? ' THÁNG ' + months + '/' + (rows[0] ? rows[0].date.slice(0, 4) : '') : ''}**`, { jc: 'center', before: 200 }));
+  out.push(DX.p(`**Học kỳ ${c.term || '…'} - Năm học: ${c.year || '……'}**`, { jc: 'center' }), DX.p(`**LỚP ${c.classCode || '……'}${c.coso ? ' Tại ' + c.coso.toUpperCase() : ''}**`, { jc: 'center', after: 120 }));
+  out.push(DX.tbl([3800, 2000, 2600, 1300], [{ cells: [DX.c('__**Học phần**__'), DX.c('__**Số tiết (Tín chỉ)**__', { jc: 'center' }), DX.c('__**Giáo viên**__', { jc: 'center' }), DX.c('__**Phòng**__', { jc: 'center' })] },
+    { cells: [DX.c(c.subject || ''), DX.c(`${c.periods || ''} tiết${c.credits ? ` (${c.credits}TC)` : ''}`, { jc: 'center' }), DX.c(`${t.title ? t.title + ' ' : ''}${t.name || ''}`, { jc: 'center' }), DX.c(c.room || '', { jc: 'center' })] }], { border: false, pad: '0 2px' }));
+  // nhóm theo tuần (thứ 2 đầu tuần)
+  const wk = {}; rows.forEach(r => { const m = C.mondayOf(r.date); (wk[m] = wk[m] || []).push(r); });
+  const W = [700, 1300, 600, 800, 3300, 2100, 900], body = [{ hdr: 1, cells: ['Tuần', 'Ngày', 'Thứ', 'Buổi', 'Môn học', 'Giáo viên', 'Ghi chú'].map(h => DX.c(`**${h}**`, { jc: 'center', sh: 1 })) }];
+  Object.keys(wk).sort().forEach((m, wi) => wk[m].forEach((r, i) => { const last = r === rows[rows.length - 1]; body.push({ h: 400, cells: [i === 0 ? DX.c(`**${wi + 1}**`, { jc: 'center', vm: wk[m].length > 1 ? 'r' : undefined, rs: wk[m].length }) : DX.c('', { vm: 'c' }), DX.c(C.dmy(r.date), { jc: 'center' }), DX.c(GV_TH[new Date(r.date + 'T00:00').getDay()], { jc: 'center' }), DX.c(C.SHIFTS[r.shift] || '', { jc: 'center' }), DX.c(`${c.subject}(${r.from}-${r.to})${r.st === 'nghi' ? ' – nghỉ' : ''}`), DX.c(`${t.title ? t.title + ' ' : ''}${t.name || ''}`, { jc: 'center' }), DX.c((r.room || c.room || '') + (last || /kết thúc/i.test(r.note || '') ? '\nKết thúc' : '') + (r.note && !/^kết thúc$/i.test(r.note) ? '\n' + r.note : ''), { jc: 'center' })] }); }));
+  body.forEach(b => b.cells.forEach(x => { x.c.forEach(p => p.runs && p.runs.forEach(r => r.sz = r.sz || 11.5)); }));
+  // dòng "Kết thúc" xuống dòng
+  body.forEach(b => b.cells.forEach(x => { if (x.c[0] && x.c[0].runs && x.c[0].runs[0] && x.c[0].runs[0].t.includes('\n')) { const parts = x.c[0].runs[0].t.split('\n'); x.c = parts.map((pp, k) => DX.p([DX.r(pp, { sz: 11.5, b: k > 0 && pp === 'Kết thúc' ? 1 : 0 })], { jc: 'center' })); } }));
+  out.push(DX.tbl(W, body, { mt: 2, center: 1 }));
+  out.push(DX.p(`*${gvPlace()}, ${GV.dmyText(c.tkbDate || c.hdDate)}*`, { jc: 'right', before: 160 }));
+  out.push(DX.tbl([3200, 3200, 3200], [{ cells: (g.tkbSign || GV.DEF.tkbSign).map(s => DX.c([DX.p(`**${s[0]}**`, { jc: 'center' }), DX.p(`**${s[1]}**`, { jc: 'center' }), DX.p(''), DX.p(''), DX.p(''), DX.p(s[2] ? `**${s[2]}**` : '', { jc: 'center' })], { va: 'top' })) }], { border: false }));
+  return out;
+}
+/* ---------- 3. NGHIỆM THU ---------- */
+const GV_NT = {
+  cols: [['hs1', '+ Số cột điểm hệ số 1'], ['hs2', '+ Số cột điểm hệ số 2'], ['tb', '+ Số cột điểm trung bình'], ['thi', '+ Điểm thi kết thúc HP'], ['dg', '+ Điểm đánh giá HP']],
+  ga: [['ga_du', 'Đủ GA', 'Thiếu GA'], ['ga_mau', 'GA đúng mẫu', 'GA chưa đúng mẫu'], ['ga_nt', 'GA đã được nghiệm thu', 'GA chưa được nghiệm thu']],
+  qd: [['qd_lich', '- Có lịch trình GD', 'Đủ', 'Thiếu'], ['qd_nghiem', '- Chấp hành nghiêm túc lịch giảng dạy', 'Đúng', 'Chưa đúng'], ['qd_tkb', '- Thực hiện đúng thời khóa biểu', 'Đúng', 'Chưa đúng'], ['qd_gio', '- Ra, vào lớp đúng giờ', 'Đúng', 'Chưa đúng'], ['qd_cham', '- Hoàn thành chấm thi đúng hạn', 'Đúng', 'Chưa đúng']],
+  bool: ['ga_du', 'ga_mau', 'ga_nt', 'st_dd', 'st_tt', 'sl_tt', 'de_han', 'qd_lich', 'qd_nghiem', 'qd_tkb', 'qd_gio', 'qd_cham'],
+  init(c) { const n = c.nt = c.nt || {}; ['gv', 'kt'].forEach(s => { n[s] = n[s] || {}; GV_NT.bool.forEach(k => { if (n[s][k] == null) n[s][k] = true; }); GV_NT.cols.forEach(([k]) => { ['st_', 'sl_'].forEach(p => { if (n[s][p + k] == null) n[s][p + k] = 1; }); }); if (n[s].de == null) n[s].de = 3; if (n[s].da == null) n[s].da = 3; }); n.req = n.req || {}; GV_NT.cols.forEach(([k]) => { if (n.req[k] == null) n.req[k] = 1; }); if (n.req.de == null) n.req.de = 3; if (n.req.da == null) n.req.da = 3; if (!n.kl) n.kl = ''; n.bs = n.bs || []; return n; }
+};
+function gvDocNT(c) {
+  const n = GV_NT.init(c), t = GV.teacher(c.teacherId) || {}, rg = GV.range(c), out = [], lt = +c.lt || 0, th = +c.th || 0, tot = +c.periods || lt + th, done = GV.periods(c);
+  const gLt = (c.tkb || []).length ? Math.round(done * (tot ? lt / tot : 1)) : lt, gTh = done - gLt;
+  const ktLt = n.ktLt != null ? +n.ktLt : gLt, ktTh = n.ktTh != null ? +n.ktTh : gTh;
+  out.push(gvHead([]));
+  out.push(DX.p('**BẢNG NGHIỆM THU KHỐI LƯỢNG GIẢNG DẠY HỌC PHẦN**', { jc: 'center', before: 240, after: 160 }));
+  const two = (a, b) => ({ cells: [DX.c(DX.p(DX.md(a, { sz: 12.5 }))), DX.c(DX.p(DX.md(b, { sz: 12.5 })))] });
+  out.push(DX.tbl([5000, 4700], [two(`**Trình độ đào tạo:** ${c.level || 'Cao đẳng'}`, `**Hệ đào tạo:** ${c.system || 'Chính qui'}`), two(`**Khóa:** ${c.cohort || ''}`, `**Năm học:** ${c.year || ''}\t**Học kỳ:** ${c.term || ''}`), two(`**Ngành:** ${c.major || ''}`, `**Mã ngành:** ${c.majorCode || '…………………'}`), two(`**Lớp:** ${c.classCode || ''}`, `**Mã lớp:** ${c.classId || c.classCode || ''}\t**Sĩ số:** ${c.size || ''}`),
+    { cells: [DX.c(DX.p(DX.md(`**Tên môn đun/ môn học:** ${c.subject || ''}`, { sz: 12.5 })), { span: 2 })] }, two(`**Số tiết (giờ):** ${tot}${lt && th ? ` (${lt} lý thuyết, ${th} thực hành)` : lt ? ' lý thuyết' : th ? ' thực hành' : ''}`, `**Số ĐVHT:** ${c.credits || ''}`),
+    { cells: [DX.c(DX.p(DX.md(`**Họ, tên giáo viên giảng dạy:** ${t.name || ''}`, { sz: 12.5 })), { span: 2 })] }, { cells: [DX.c(DX.p(DX.md(`**Thời gian giảng dạy học phần:** Từ ngày ${rg.from ? C.dmy(rg.from) : '……'} đến ngày ${rg.to ? C.dmy(rg.to) : '……'}`, { sz: 12.5 })), { span: 2 })] }], { border: false, pad: '0' }));
+  const S2 = 11.5, P = (s, o = {}) => DX.p(DX.md(s, { sz: S2 }), { lh: 1.1, ...o }), cb = (v, a, b) => P(`${a} ${DX.CB(v)}${b ? '   ' + b + ' ' + DX.CB(!v) : ''}`);
+  const num = (v, u) => P(`${String(v ?? '').padStart(2, '0')}   ${u}`, { jc: 'center' });
+  const W = [2700, 2350, 2300, 2300], rows = [{ hdr: 1, cells: ['Công việc', 'Yêu cầu của PĐT/Khoa/Bộ môn', 'GV ghi nhận công việc đã thực hiện', 'Kết quả kiểm tra của PĐT/Khoa/Bộ môn'].map(h => DX.c(P(`**${h}**`, { jc: 'center' }), { sh: 1 })) }];
+  rows.push({ cells: [DX.c([P('**1. Khối lượng giảng dạy**'), P(' 1.1. Lý thuyết'), P(' 1.2. Thực hành')]), DX.c([num(tot, 'tiết (giờ)'), num(lt, 'tiết'), num(th, 'giờ')]), DX.c([num(gLt + gTh, 'tiết (giờ)'), num(gLt, 'tiết'), num(gTh, 'giờ')]), DX.c([num(ktLt + ktTh, 'tiết (giờ)'), num(ktLt, 'tiết'), num(ktTh, 'giờ')])] });
+  const gaC = s => GV_NT.ga.map(([k, a, b]) => P(`${a} ${DX.CB(n[s][k])}   ${b} ${DX.CB(!n[s][k])}`));
+  rows.push({ cells: [DX.c(P('**2. Soạn giáo án**')), DX.c([P('- Trước mỗi buổi lên lớp, GV có đầy đủ giáo án (GA) theo đúng mẫu quy định của Nhà trường.', { jc: 'both' }), P('- Chậm nhất là 3 ngày sau khi kết thúc HP, GV nộp GA cho Khoa/Bộ môn để nghiệm thu.', { jc: 'both' })], { va: 'top' }), DX.c(gaC('gv'), { va: 'top' }), DX.c(gaC('kt'), { va: 'top' })] });
+  const colC = (s, p) => GV_NT.cols.map(([k]) => s === 'req' ? num(n.req[k], 'cột') : P(`${String(n[s][p + k]).padStart(2, '0')} cột ${n[s][p + k] >= n.req[k] ? 'Đủ☑ Thiếu☐' : 'Đủ☐ Thiếu☑'}`, { jc: 'center' }));
+  rows.push({ cells: [DX.c([P('**3. Ghi sổ tay giáo viên**'), P(' 3.1. Bảng điểm danh HS'), P(' 3.2. Bảng điểm HP'), ...GV_NT.cols.map(([, l]) => P('    ' + l)), P(' 3.3. Bảng tóm tắt nội dung HP')], { va: 'top' }),
+    DX.c([P(''), P('Điểm danh HS trong từng buổi học HP', { jc: 'center' }), ...colC('req'), P('Ghi đúng và đầy đủ tóm tắt nội dung HP', { jc: 'center' })], { va: 'top' }),
+    ...['gv', 'kt'].map(s => DX.c([P(''), cb(n[s].st_dd, 'Đủ', 'Thiếu'), P(''), ...colC(s, 'st_'), cb(n[s].st_tt, 'Đủ', 'Thiếu')], { va: 'top' }))] });
+  rows.push({ cells: [DX.c([P('**4. Ghi sổ lên lớp hàng ngày**'), P(' 4.1. Bảng điểm HP'), ...GV_NT.cols.map(([, l]) => P('    ' + l)), P(' 4.2. Bảng tóm tắt nội dung HP')], { va: 'top' }),
+    DX.c([P(''), P(''), ...colC('req'), P('Ghi đúng, đầy đủ tóm tắt nội dung HP', { jc: 'center' })], { va: 'top' }), ...['gv', 'kt'].map(s => DX.c([P(''), P(''), ...colC(s, 'sl_'), cb(n[s].sl_tt, 'Đủ', 'Thiếu')], { va: 'top' }))] });
+  const deC = s => [P(''), num(n[s].de, 'đề thi'), num(n[s].da, 'đáp án'), P(s === 'kt' ? `Đúng ${DX.CB(n.kt.de_han)}  Trễ ${DX.CB(!n.kt.de_han)}` : `Ngày ${n.deDate ? C.dmy(n.deDate) : '…/…/20…'}`, { jc: 'center' })];
+  rows.push({ cells: [DX.c([P('**5. Nộp đề thi kết thúc HP**'), P('    + Số lượng đề thi'), P('    + Số lượng đáp án'), P('    + Thời gian nộp đề, đáp án')], { va: 'top' }), DX.c([P(''), num(n.req.de, 'đề thi'), num(n.req.da, 'đáp án'), P(`Ngày ${n.deDue ? C.dmy(n.deDue) : '…/…/20…'}`, { jc: 'center' })], { va: 'top' }), DX.c(deC('gv'), { va: 'top' }), DX.c(deC('kt'), { va: 'top' })] });
+  rows.push({ cells: [DX.c(P('**6. Thực hiện các quy định khác**')), DX.c(GV_NT.qd.map(([, l]) => P(l)), { va: 'top' }), ...['gv', 'kt'].map(s => DX.c(GV_NT.qd.map(([k, , a, b]) => P(`${a} ${DX.CB(n[s][k])}   ${b} ${DX.CB(!n[s][k])}`)), { va: 'top' }))] });
+  out.push(DX.tbl(W, rows, { mt: 2, center: 1 }));
+  out.push(DX.p('**KẾT LUẬN CỦA PHÒNG ĐÀO TẠO:**', { before: 120, after: 40 }));
+  const sig4 = () => DX.tbl([2400, 2400, 2400, 2400], [{ cells: [['P.KH-TC'], ['P. Quản lý đào tạo'], ['Khoa/Bộ môn'], ['Giáo viên', t.name || '']].map(([a, nm]) => DX.c([P('*Ngày … / … /20…*', { jc: 'center' }), P(`**${a}**`, { jc: 'center' }), P('*(Ký và ghi rõ họ, tên)*', { jc: 'center' }), P(''), P(''), P(''), P(nm ? `**${nm}**` : '', { jc: 'center' })], { va: 'top' })) }], { border: false });
+  const dat = n.kl === 'dat', chua = n.kl === 'chua';
+  out.push(DX.tbl([9600], [{ cells: [DX.c([DX.p([DX.r('Nghiệm thu lần 1:', { b: 1, i: 1, u: 1, sz: 11.5 })]), P(`${DX.CB(dat)} *Giáo viên đã thực hiện nhiệm vụ chuyên môn theo đúng yêu cầu của phòng Đào tạo/Khoa/Bộ môn. Đề nghị phòng Tài vụ thanh toán khối lượng công tác của GV theo kết quả kiểm tra của phòng Đào tạo/Khoa/Bộ môn.*`, { jc: 'both', left: 200 }),
+    P(`${DX.CB(chua)} *Giáo viên thực hiện nhiệm vụ chuyên môn chưa đúng yêu cầu của phòng Đào tạo/Khoa/Bộ môn. Đề nghị giáo viên tiếp tục bổ sung và hoàn thiện các công việc sau đây để tổ chức nghiệm thu lần 2 (khoanh tròn vào các công việc tương ứng):* ${[1, 2, 3, 4, 5, 6].map(i => chua && n.bs.includes(i) ? `(${i})` : String(i)).join('  ')}`, { jc: 'both', left: 200 }), P(''), sig4(), P('')], { va: 'top' })] }], { border: true, pad: '2px 6px' }));
+  out.push(DX.p('', { after: 80 }));
+  out.push(DX.tbl([9600], [{ cells: [DX.c([DX.p([DX.r('Nghiệm thu lần 2:', { b: 1, i: 1, u: 1, sz: 11.5 })]), P('*Phòng Đào tạo/Khoa/Bộ môn kiểm tra và xác nhận GV đã bổ sung và hoàn thiện các công việc theo đúng yêu cầu của phòng Đào tạo/Khoa/Bộ môn (Ghi rõ nội dung công việc):*', { jc: 'both' }),
+    P(n.lan2 || '………………………………………………………………………………………………………………………………'), DX.p([DX.r('Đề nghị phòng Tài vụ thanh toán khối lượng công tác của GV như sau:', { b: 1, i: 1, sz: 11.5 })]), P(`**Tổng số tiết (giờ):** ${n.lan2Tiet || '….'}   (Trong đó: ${n.lan2Lt || '…'} tiết lý thuyết, ${n.lan2Th || '…'} giờ thực hành)`, { left: 500 }), P(''), sig4(), P('')], { va: 'top' })] }], { border: true, pad: '2px 6px' }));
+  return out;
+}
+/* ---------- 4. GIẤY ĐỀ NGHỊ THANH TOÁN ---------- */
+function gvDocPay(c) {
+  const t = GV.teacher(c.teacherId) || {}, g = GV.cfg(), m = GV.money(c), rg = GV.range(c), out = [], lt = +c.lt || 0, th = +c.th || 0;
+  out.push(gvHead([], `${gvPlace()}, ${GV.dmyText(c.payDate || rg.to)}`));
+  out.push(DX.p('**GIẤY ĐỀ NGHỊ THANH TOÁN TIỀN GIẢNG DẠY**', { jc: 'center', before: 280, after: 80 }));
+  out.push(DX.p(`**Kính gửi :  ${g.kinhGui}**`, { jc: 'center', after: 200 }));
+  const L = (s, o = {}) => DX.p(DX.md(s), { left: 570, after: 40, lh: 1.3, ...o });
+  const ty = t.kind || 'tg';
+  out.push(L('**I. THÔNG TIN NGƯỜI ĐỀ NGHỊ**'), L(`Họ và tên: **${t.name || ''}**\tChức vụ: ${t.position || 'Giáo viên'}`), L(`Ngày sinh: ${t.dob ? C.dmy(t.dob) : '……'}. CCCD: ${t.cccd || '……'}. Cấp ngày ${t.cccdDate ? C.dmy(t.cccdDate) : '……'}`),
+    L(`Chức danh:   ${DX.CB(ty === 'ch')} GV cơ hữu       ${DX.CB(ty === 'tg')} Thỉnh giảng       ${DX.CB(ty === 'kt')} Khoán tiết`), L(`Đơn vị/Khoa: ${c.dept || g.khoa || ''}`), L(`Số tài khoản: ${t.bankAcc || '……'}. Ngân hàng: ${t.bank || '……'}`), L(`Mã số thuế cá nhân: ${t.mst || '……'}`),
+    L('**II. NỘI DUNG GIẢNG DẠY**'), L(`Môn giảng dạy: ${c.subject || ''}`), L(`Cơ sở giảng dạy: ${c.coso || g.coso || ''}`), L(`Thời gian giảng dạy: Từ ngày ${rg.from ? C.dmy(rg.from) : '……'} đến ngày ${rg.to ? C.dmy(rg.to) : '……'}`),
+    L(`Lớp dạy: ${c.classCode || ''}. Hệ số lớp đông: ${+c.coef && +c.coef !== 1 ? String(c.coef).replace('.', ',') : ''}`), L(`Tổng số tiết dạy ( LT+TH): ${m.n} tiết${lt && th ? ` (${lt} LT + ${th} TH)` : ''}`), L(`Đơn giá ${c.rateType === 'khac' ? 'thỏa thuận' : 'chuẩn'}: ${C.vnd(m.rate)}đ/tiết.`), L(`Tổng số tiền dạy: ${C.vnd(m.amt)}đ`),
+    L(`Trừ thuế TNCN (${g.taxRate}%): ${m.tax ? C.vnd(m.tax) + 'đ' : '0đ' + (c.noTax ? ' (có cam kết 08/CK-TNCN)' : m.amt < +g.taxMin ? ` (dưới ${C.vnd(g.taxMin)}đ/lần – không khấu trừ)` : '')}`), L(`Số tiền còn phải thanh toán: ${C.vnd(m.net)}đ`), L(`(Bằng chữ: **${C.numToWords(m.net).replace(/ chẵn$/, '')}**)`),
+    L('**III. CĂN CỨ THANH TOÁN**'), L(`${DX.CB(c.cc_hd !== false)} Hợp đồng giảng dạy`), L(`${DX.CB(c.cc_nt !== false)} Bảng xác nhận giờ giảng`), L(`${DX.CB(c.cc_kh !== false)} Kế hoạch đào tạo`), L(`Hình thức thanh toán: ${c.payMethod || 'Chuyển khoản/Tiền mặt'}`), L('Xin chân thành cảm ơn!'));
+  out.push(DX.tbl([2400, 2400, 2400, 2400], [{ cells: ['DUYỆT HĐQT', 'KẾ TOÁN', 'PHÒNG ĐÀO TẠO', 'NGƯỜI ĐỀ NGHỊ'].map((h, i) => DX.c([DX.p(DX.md(`**${h}**`, { sz: 12 }), { jc: 'center', before: 120 }), DX.p(''), DX.p(''), DX.p(''), DX.p(''), DX.p(i === 3 ? `**${t.name || ''}**` : '', { jc: 'center' })], { va: 'top' })) }], { border: false }));
+  return out;
+}
+const GV_DOCS = { hd: ['Hợp đồng giảng dạy', gvDocContract, 'HopDong'], tkb: ['Thời khóa biểu', gvDocTKB, 'TKB'], nt: ['Bảng nghiệm thu khối lượng giảng dạy', gvDocNT, 'NghiemThu'], tt: ['Giấy đề nghị thanh toán', gvDocPay, 'DeNghiThanhToan'] };
+function gvFname(c, k) { const t = GV.teacher(c.teacherId) || {}; return `${GV_DOCS[k][2]}_${(t.name || 'GV').replace(/\s+/g, '')}_${(c.classCode || '').replace(/[^\w.-]+/g, '')}.docx`; }
+function gvPrint(c, k) { doPrint(DX.html(GV_DOCS[k][1](c), { size: k === 'tkb' || k === 'nt' ? 12.5 : 13 }), false); }
+function gvWord(c, k) { return DX.docx(GV_DOCS[k][1](c), gvFname(c, k), { size: k === 'tkb' || k === 'nt' ? 12.5 : 13, top: k === 'hd' ? 700 : k === 'nt' ? 800 : 1000, bottom: k === 'hd' ? 700 : 850, tabPos: k === 'nt' ? 2600 : 5600 }); }
+function gvPreview(c, k) {
+  modal({ title: GV_DOCS[k][0] + ' – xem trước', wide: true, body: `<div class="expv"><div class="expv-in" style="padding:0">${DX.html(GV_DOCS[k][1](c), { size: k === 'tkb' || k === 'nt' ? 12.5 : 13 })}</div></div>`,
+    foot: `<span class="small muted" style="flex:1">Bản Word giữ đúng bố cục để chỉnh sửa, ký và đóng dấu.</span><button class="btn" data-x2>Đóng</button><button class="btn" data-w>${ico('word')}Tải Word (.docx)</button><button class="btn pri" data-p>${ico('print')}In</button>`,
+    onMount: (el, close) => { $('[data-x2]', el).onclick = close; $('[data-w]', el).onclick = () => gvWord(c, k); $('[data-p]', el).onclick = () => gvPrint(c, k); } });
+}
+
+/* ================= GIAO DIỆN ================= */
+function vGVTG(ct) {
+  setTitle('Giảng viên thỉnh giảng', 'Hồ sơ mỗi lớp: ① Hợp đồng ② Thời khóa biểu ③ Nghiệm thu khối lượng ④ Đề nghị thanh toán');
+  GV.cfg(); UI.gvTab = UI.gvTab || 'list';
+  const c = UI.gvCls && GV.L().find(x => x.id === UI.gvCls);
+  if (c) return gvDetail(ct, c);
+  const tabs = [['list', 'Hồ sơ lớp'], ['gv', 'Giảng viên'], ['set', 'Đơn giá & mẫu']];
+  ct.innerHTML = `<div class="toolbar" style="flex-wrap:wrap"><div class="seg">${tabs.map(([k, l]) => `<button data-gt="${k}" class="${UI.gvTab === k ? 'on' : ''}">${l}</button>`).join('')}</div><span class="sp"></span>
+    ${UI.gvTab === 'list' ? `<input type="search" id="gvQ" placeholder="Tìm giảng viên, lớp, môn…" value="${esc(UI.gvQ || '')}" style="max-width:240px"><button class="btn" id="gvXls">${ico('xls')}Tổng hợp thanh toán</button><button class="btn pri" id="gvNew">${ico('plus')}Hồ sơ lớp mới</button>` : UI.gvTab === 'gv' ? `<button class="btn pri" id="gvTNew">${ico('plus')}Thêm giảng viên</button>` : ''}</div><div id="gvBody"></div>`;
+  $$('[data-gt]', ct).forEach(b => b.onclick = () => { UI.gvTab = b.dataset.gt; render(); });
+  const body = $('#gvBody', ct);
+  if (UI.gvTab === 'gv') return gvTeachersView(body);
+  if (UI.gvTab === 'set') return gvSettingsView(body);
+  $('#gvNew', ct).onclick = () => gvClassModal(null);
+  $('#gvXls', ct).onclick = gvExcel;
+  const q = $('#gvQ', ct); q.oninput = () => { UI.gvQ = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const p = q.selectionStart; render(); const n = $('#gvQ'); if (n) { n.focus(); n.setSelectionRange(p, p); } }, 250); };
+  const f = C.fold(UI.gvQ || ''), list = GV.L().filter(x => { const t = GV.teacher(x.teacherId) || {}; return !f || C.fold([t.name, x.classCode, x.subject].join(' ')).includes(f); }).sort((a, b) => (b.hdDate || b.created || '').localeCompare(a.hdDate || a.created || ''));
+  const sum = list.reduce((a, x) => { const m = GV.money(x); a.amt += m.amt; a.net += m.net; a.paid += x.paid ? m.net : 0; return a; }, { amt: 0, net: 0, paid: 0 });
+  body.innerHTML = `<div class="nbk">${[['Hồ sơ lớp', list.length, GV.T().length + ' giảng viên'], ['Đang dạy', list.filter(x => GV.steps(x).hd && !GV.steps(x).nt).length, 'chưa nghiệm thu'], ['Chờ thanh toán', list.filter(x => GV.steps(x).nt && !x.paid).length, 'đã nghiệm thu'], ['Tổng thù lao', GV.vnd(sum.amt), 'thực nhận ' + GV.vnd(sum.net)], ['Đã thanh toán', GV.vnd(sum.paid), '']].map(([l, v, s]) => `<div class="nbk-i"><div class="l">${l}</div><div class="v" style="font-size:19px">${v}</div><div class="s">${s}</div></div>`).join('')}</div>
+  ${list.length ? `<div class="gvlist">${list.map(x => { const t = GV.teacher(x.teacherId) || {}, s = GV.steps(x), m = GV.money(x), rg = GV.range(x);
+    return `<div class="card gvcard" data-open="${x.id}"><div class="gvc-top"><div><b>${esc(t.name || '(chưa chọn GV)')}</b><div class="small t2">${esc(x.subject || '')} · lớp <b>${esc(x.classCode || '')}</b> · ${x.periods || 0} tiết · ${esc(GV.TYPES[x.rateType || 'chung'])}</div></div><div style="text-align:right"><b>${GV.vnd(m.amt)}</b><div class="small t2">${m.n} tiết × ${C.vnd(m.rate)}đ</div></div></div>
+      <div class="gvsteps">${[['hd', '① Hợp đồng' + (x.hdNo ? ' số ' + x.hdNo : '')], ['tkb', '② TKB ' + (x.tkb || []).length + ' buổi'], ['nt', '③ Nghiệm thu'], ['tt', '④ Thanh toán']].map(([k, l]) => `<span class="${s[k] ? 'ok' : ''}">${s[k] ? '✓ ' : ''}${l}</span>`).join('')}<span class="small t2" style="margin-left:auto">${rg.from ? C.dmy(rg.from) + ' – ' + C.dmy(rg.to) : ''}</span></div></div>`; }).join('')}</div>`
+    : `<div class="card empty" style="line-height:1.7">Chưa có hồ sơ giảng viên thỉnh giảng.<br>Bấm <b>Hồ sơ lớp mới</b>: chọn/nhập giảng viên, môn, lớp, số tiết và loại đơn giá (môn chung ${C.vnd(GV.cfg().rateChung)}đ · chuyên ngành ${C.vnd(GV.cfg().rateChuyen)}đ · thỏa thuận riêng). Sau đó lập lần lượt 4 giấy tờ.</div>`}`;
+  $$('[data-open]', body).forEach(b => b.onclick = () => { UI.gvCls = b.dataset.open; UI.gvStep = 'hd'; render(); });
+}
+function gvTeachersView(body) {
+  const L = GV.T().slice().sort((a, b) => (a.name || '').localeCompare(b.name || '', 'vi'));
+  body.innerHTML = L.length ? `<div class="tblwrap"><table class="t"><thead><tr><th>Họ tên</th><th>Ngày sinh</th><th>Trình độ</th><th>CCCD</th><th>MST</th><th>Điện thoại</th><th>Nơi công tác</th><th>Ngân hàng</th><th>Số lớp</th><th></th></tr></thead><tbody>${L.map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${t.dob ? C.dmy(t.dob) : ''}</td><td>${esc(t.qual || '')}</td><td>${esc(t.cccd || '')}</td><td>${esc(t.mst || '')}</td><td>${esc(t.phone || '')}</td><td>${esc(t.workplace || '')}</td><td>${esc((t.bank || '') + (t.bankAcc ? ' · ' + t.bankAcc : ''))}</td><td>${GV.L().filter(c => c.teacherId === t.id).length}</td><td><button class="btn sm" data-ed="${t.id}">${ico('edit')}</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="card empty">Chưa có giảng viên. Bấm <b>Thêm giảng viên</b> (hoặc thêm ngay khi tạo hồ sơ lớp).</div>';
+  $$('[data-ed]', body).forEach(b => b.onclick = () => gvTeacherModal(GV.teacher(b.dataset.ed)));
+  const nb = $('#gvTNew'); if (nb) nb.onclick = () => gvTeacherModal(null);
+}
+function gvTeacherModal(t, after) {
+  const x = t || { gender: 'Ông', nation: 'Việt Nam', kind: 'tg', position: 'Giáo viên' };
+  const F = (k, l, ty = 'text', ph = '') => `<label class="f">${l}<input id="t_${k}" type="${ty}" value="${esc(x[k] || '')}" placeholder="${ph}"></label>`;
+  modal({ title: t ? 'Sửa giảng viên' : 'Thêm giảng viên thỉnh giảng', wide: true, body: `<div class="gvgrid">
+    <label class="f">Danh xưng<select id="t_gender">${['Ông', 'Bà'].map(v => `<option ${x.gender === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>${F('name', 'Họ và tên *')}${F('title', 'Học vị viết tắt (in TKB)', 'text', 'CN. / ThS.')}
+    ${F('dob', 'Ngày sinh', 'date')}${F('nation', 'Quốc tịch')}${F('qual', 'Trình độ chuyên môn', 'text', 'Đại học Tây Nguyên')}
+    ${F('cccd', 'Số CCCD')}${F('cccdDate', 'Ngày cấp CCCD', 'date')}${F('mst', 'Mã số thuế cá nhân')}
+    ${F('phone', 'Số điện thoại')}${F('address', 'Địa chỉ liên hệ')}${F('workplace', 'Nơi công tác')}
+    ${F('bankAcc', 'Số tài khoản')}${F('bank', 'Ngân hàng')}${F('position', 'Chức vụ (giấy đề nghị)')}
+    <label class="f">Chức danh<select id="t_kind">${[['tg', 'Thỉnh giảng'], ['ch', 'GV cơ hữu'], ['kt', 'Khoán tiết']].map(([k, l]) => `<option value="${k}" ${x.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <div class="small muted" style="margin-top:6px">Thông tin cá nhân chỉ lưu trong dữ liệu của bạn (và đồng bộ nếu bạn bật đồng bộ) để điền hợp đồng, giấy đề nghị thanh toán.</div>`,
+    foot: `${t ? '<button class="btn danger" data-del>Xoá</button>' : ''}<span style="flex:1"></span><button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>Lưu</button>`,
+    onMount: (el, close) => {
+      $('[data-x2]', el).onclick = close;
+      if ($('[data-del]', el)) $('[data-del]', el).onclick = () => { if (GV.L().some(c => c.teacherId === t.id)) return toast('Giảng viên đang có hồ sơ lớp – xoá hồ sơ trước'); confirmBox(`Xoá giảng viên ${esc(t.name)}?`, () => { S.gvTeachers = GV.T().filter(y => y.id !== t.id); changed(); close(); render(); }); };
+      $('[data-ok]', el).onclick = () => { const v = {}; ['gender', 'name', 'title', 'dob', 'nation', 'qual', 'cccd', 'cccdDate', 'mst', 'phone', 'address', 'workplace', 'bankAcc', 'bank', 'position', 'kind'].forEach(k => v[k] = $('#t_' + k, el).value.trim());
+        if (!v.name) return toast('Nhập họ tên giảng viên'); let r = t; if (r) Object.assign(r, v); else { r = { id: C.uid(), ...v }; GV.T().push(r); } changed(); close(); if (after) after(r); else render(); };
+    } });
+}
+function gvClassModal(c) {
+  const x = c || { rateType: 'chung', level: 'Cao đẳng', system: 'Chính qui', term: 'I', year: C.schoolYear(TODAY()), coso: GV.cfg().coso, dept: GV.cfg().khoa, coef: 1, major: S.settings.major || '' };
+  const T2 = GV.T().slice().sort((a, b) => (a.name || '').localeCompare(b.name || '', 'vi'));
+  const F = (k, l, ty = 'text', ph = '') => `<label class="f">${l}<input id="c_${k}" type="${ty}" value="${esc(x[k] == null ? '' : x[k])}" placeholder="${ph}" ${ty === 'number' ? 'step="any"' : ''}></label>`;
+  modal({ title: c ? 'Thông tin hồ sơ lớp' : 'Hồ sơ lớp mới – giảng viên thỉnh giảng', wide: true, body: `<div class="gvgrid">
+    <label class="f" style="grid-column:span 2">Giảng viên *<div style="display:flex;gap:6px"><select id="c_teacherId" style="flex:1"><option value="">— chọn giảng viên —</option>${T2.map(t => `<option value="${t.id}" ${x.teacherId === t.id ? 'selected' : ''}>${esc(t.name)}${t.workplace ? ' – ' + esc(t.workplace) : ''}</option>`).join('')}</select><button class="btn sm" id="c_tnew" type="button">${ico('plus')}GV mới</button></div></label>
+    ${F('subject', 'Môn học / mô đun *')}${F('classCode', 'Lớp *', 'text', '26LT.TH.01A')}${F('size', 'Sĩ số', 'number')}
+    ${F('periods', 'Tổng số tiết *', 'number')}${F('lt', 'Trong đó lý thuyết (tiết)', 'number')}${F('th', 'Thực hành (giờ)', 'number')}
+    ${F('credits', 'Số tín chỉ / ĐVHT', 'number')}${F('room', 'Phòng học', 'text', 'B302 / Sân trường')}${F('coso', 'Cơ sở giảng dạy')}
+    <label class="f">Loại đơn giá *<select id="c_rateType">${Object.entries(GV.TYPES).map(([k, l]) => `<option value="${k}" ${x.rateType === k ? 'selected' : ''}>${l}${k === 'chung' ? ' – ' + C.vnd(GV.cfg().rateChung) + 'đ' : k === 'chuyen' ? ' – ' + C.vnd(GV.cfg().rateChuyen) + 'đ' : ''}</option>`).join('')}</select></label>
+    ${F('rate', 'Đơn giá thỏa thuận (đ/tiết)', 'number')}${F('coef', 'Hệ số lớp đông', 'number')}
+    ${F('major', 'Ngành', 'text', 'Công nghệ thông tin')}${F('majorCode', 'Mã ngành')}${F('classId', 'Mã lớp')}
+    ${F('level', 'Trình độ đào tạo')}${F('system', 'Hệ đào tạo')}${F('cohort', 'Khóa', 'text', '2026 – 2028')}
+    ${F('year', 'Năm học', 'text', '2026-2027')}${F('term', 'Học kỳ', 'text', 'I')}${F('dept', 'Đơn vị/Khoa')}</div>`,
+    foot: `${c ? '<button class="btn danger" data-del>Xoá hồ sơ</button>' : ''}<span style="flex:1"></span><button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>${c ? 'Lưu' : 'Tạo hồ sơ'}</button>`,
+    onMount: (el, close) => {
+      const rt = () => { $('#c_rate', el).closest('label').style.opacity = $('#c_rateType', el).value === 'khac' ? 1 : .45; }; $('#c_rateType', el).onchange = rt; rt();
+      $('#c_tnew', el).onclick = () => gvTeacherModal(null, t => { const s = $('#c_teacherId', el); s.insertAdjacentHTML('beforeend', `<option value="${t.id}">${esc(t.name)}</option>`); s.value = t.id; });
+      const sync = () => { const p = +$('#c_periods', el).value || 0, l = $('#c_lt', el), h = $('#c_th', el); if (document.activeElement === l && p) h.value = Math.max(0, p - (+l.value || 0)); if (document.activeElement === h && p) l.value = Math.max(0, p - (+h.value || 0)); };
+      $('#c_lt', el).oninput = sync; $('#c_th', el).oninput = sync;
+      $('[data-x2]', el).onclick = close;
+      if ($('[data-del]', el)) $('[data-del]', el).onclick = () => confirmBox('Xoá hồ sơ lớp này cùng TKB, nghiệm thu, thanh toán?', () => { S.gvClasses = GV.L().filter(y => y.id !== c.id); UI.gvCls = null; changed(); close(); render(); });
+      $('[data-ok]', el).onclick = () => { const v = {}; ['teacherId', 'subject', 'classCode', 'size', 'periods', 'lt', 'th', 'credits', 'room', 'coso', 'rateType', 'rate', 'coef', 'major', 'majorCode', 'classId', 'level', 'system', 'cohort', 'year', 'term', 'dept'].forEach(k => { const e = $('#c_' + k, el); v[k] = e.type === 'number' ? (e.value === '' ? '' : +e.value) : e.value.trim(); });
+        if (!v.teacherId) return toast('Chọn giảng viên'); if (!v.subject || !v.classCode || !v.periods) return toast('Nhập môn học, lớp và tổng số tiết'); if (v.rateType === 'khac' && !v.rate) return toast('Nhập đơn giá thỏa thuận');
+        if (!v.lt && !v.th) v.th = v.periods; if (!+v.coef) v.coef = 1;
+        let r = c; if (r) Object.assign(r, v); else { r = { id: C.uid(), created: TODAY(), tkb: [], ...v }; GV.L().push(r); UI.gvCls = r.id; UI.gvStep = 'hd'; } changed(); close(); render(); };
+    } });
+}
+function gvDetail(ct, c) {
+  const t = GV.teacher(c.teacherId) || {}, s = GV.steps(c), m = GV.money(c), st = UI.gvStep || 'hd';
+  ct.innerHTML = `<div class="toolbar"><button class="btn" id="gvBack">${ico('left')}Danh sách</button><div style="min-width:0"><b>${esc(t.name || '')}</b> <span class="t2">· ${esc(c.subject || '')} · lớp ${esc(c.classCode || '')} · ${c.periods || 0} tiết · ${C.vnd(m.rate)}đ/tiết</span></div><span class="sp"></span><button class="btn sm" id="gvInfo">${ico('edit')}Thông tin lớp</button><button class="btn sm" id="gvTEd">${ico('edit')}Hồ sơ GV</button></div>
+  <div class="exsteps">${[['hd', '① Hợp đồng'], ['tkb', '② Thời khóa biểu'], ['nt', '③ Nghiệm thu'], ['tt', '④ Đề nghị thanh toán']].map(([k, l]) => `<button data-gs="${k}" class="${st === k ? 'on' : ''} ${s[k] ? 'ok' : ''}">${s[k] ? '✓ ' : ''}${l}</button>`).join('')}</div>
+  <div id="gvPane"></div>`;
+  $('#gvBack', ct).onclick = () => { UI.gvCls = null; render(); }; $('#gvInfo', ct).onclick = () => gvClassModal(c); $('#gvTEd', ct).onclick = () => t.id && gvTeacherModal(t);
+  $$('[data-gs]', ct).forEach(b => b.onclick = () => { UI.gvStep = b.dataset.gs; render(); });
+  const P = $('#gvPane', ct);
+  const docBar = k => `<div class="nbbar" style="margin-top:10px"><button class="btn" data-pv="${k}">👁 Xem trước</button><button class="btn" data-wd="${k}">${ico('word')}Tải Word (.docx)</button><button class="btn" data-pr="${k}">${ico('print')}In</button>${gvFilesHTML(c, k)}</div>`;
+  const bindDoc = () => { $$('[data-pv]', P).forEach(b => b.onclick = () => gvPreview(c, b.dataset.pv)); $$('[data-wd]', P).forEach(b => b.onclick = () => gvWord(c, b.dataset.wd)); $$('[data-pr]', P).forEach(b => b.onclick = () => gvPrint(c, b.dataset.pr)); gvFilesBind(P, c); };
+  if (st === 'hd') {
+    if (!c.hdNo) c.hdNo = String(GV.nextNo());
+    P.innerHTML = `<div class="card"><div class="gvgrid"><label class="f">Số hợp đồng<input id="h_no" value="${esc(c.hdNo || '')}"></label><label class="f">Ngày ký hợp đồng<input type="date" id="h_date" value="${esc(c.hdDate || '')}"></label><label class="f">Số hiệu in trên HĐ<input disabled value="${esc(T(GV.cfg().soFmt, { n: c.hdNo || '…' }))}"></label></div>
+      <div class="small t2" style="margin-top:6px">Điều 1 lấy môn, lớp, tổng số tiết từ hồ sơ lớp; Điều 4 lấy đơn giá ở thẻ <b>Đơn giá & mẫu</b>${c.rateType === 'khac' ? ` và thêm dòng đơn giá thỏa thuận riêng ${C.vnd(GV.rate(c))}đ/tiết` : ''}. Nội dung các điều khoản sửa ở thẻ <b>Đơn giá & mẫu</b>.</div>${docBar('hd')}</div>`;
+    $('#h_no', P).onchange = e => { c.hdNo = e.target.value.trim(); changed(); render(); }; $('#h_date', P).onchange = e => { c.hdDate = e.target.value; changed(); render(); };
+    return bindDoc();
+  }
+  if (st === 'tkb') return gvTkbPane(P, c, docBar, bindDoc);
+  if (st === 'nt') return gvNtPane(P, c, docBar, bindDoc);
+  // thanh toán
+  const g = GV.cfg(), rg = GV.range(c), mism = (c.tkb || []).length && GV.taught(c) !== +c.periods;
+  P.innerHTML = `<div class="card"><div class="gvpay">
+    <div><div class="small t2">Số tiết thanh toán</div><b>${m.n}</b> tiết ${(c.tkb || []).length ? '(theo TKB đã dạy)' : '(theo hợp đồng)'}</div><div><div class="small t2">Đơn giá</div><b>${C.vnd(m.rate)}đ</b>/tiết${+c.coef !== 1 ? ` × hệ số ${String(c.coef).replace('.', ',')}` : ''}</div>
+    <div><div class="small t2">Tổng tiền</div><b>${GV.vnd(m.amt)}</b></div><div><div class="small t2">Thuế TNCN ${g.taxRate}%</div><b>${GV.vnd(m.tax)}</b></div><div><div class="small t2">Thực nhận</div><b style="color:var(--good);font-size:18px">${GV.vnd(m.net)}</b><div class="small">${esc(C.numToWords(m.net).replace(/ chẵn$/, ''))}</div></div></div>
+    ${mism ? `<div class="banner warn" style="margin-top:10px">TKB đã dạy ${GV.taught(c)} tiết, hợp đồng ${c.periods} tiết – giấy đề nghị tính theo số tiết thực dạy trên TKB.</div>` : ''}
+    ${!s.nt ? `<div class="banner warn" style="margin-top:10px">Chưa có kết luận "Đạt" ở bước ③ Nghiệm thu – thường phải nghiệm thu xong mới đề nghị thanh toán.</div>` : ''}
+    <div class="gvgrid" style="margin-top:10px"><label class="f">Ngày lập giấy đề nghị<input type="date" id="p_date" value="${esc(c.payDate || rg.to || '')}"></label><label class="f">Hình thức thanh toán<input id="p_m" value="${esc(c.payMethod || 'Chuyển khoản/Tiền mặt')}"></label>
+      <label class="f" style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="p_nt" ${c.noTax ? 'checked' : ''} style="width:auto"> GV có cam kết 08/CK-TNCN (không khấu trừ)</label></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px" class="small"><b>Căn cứ thanh toán:</b>${[['cc_hd', 'Hợp đồng giảng dạy'], ['cc_nt', 'Bảng xác nhận giờ giảng'], ['cc_kh', 'Kế hoạch đào tạo']].map(([k, l]) => `<label><input type="checkbox" data-cc="${k}" ${c[k] !== false ? 'checked' : ''} style="width:auto"> ${l}</label>`).join('')}</div>
+    <div class="nbbar" style="margin-top:10px">${c.paid ? `<span class="tag good">✓ Đã thanh toán ${C.dmy(c.paid)}</span><button class="btn sm" id="p_un">Bỏ đánh dấu</button>` : `<button class="btn sm pri" id="p_paid">✓ Đánh dấu đã thanh toán</button>`}</div>${docBar('tt')}</div>`;
+  $('#p_date', P).onchange = e => { c.payDate = e.target.value; changed(); }; $('#p_m', P).onchange = e => { c.payMethod = e.target.value; changed(); };
+  $('#p_nt', P).onchange = e => { c.noTax = e.target.checked; changed(); render(); };
+  $$('[data-cc]', P).forEach(b => b.onchange = () => { c[b.dataset.cc] = b.checked; changed(); });
+  if ($('#p_paid', P)) $('#p_paid', P).onclick = () => { c.paid = TODAY(); changed(); render(); }; if ($('#p_un', P)) $('#p_un', P).onclick = () => { delete c.paid; changed(); render(); };
+  bindDoc();
+}
+/* ---------- TKB ---------- */
+function gvTkbPane(P, c, docBar, bindDoc) {
+  const rows = (c.tkb = c.tkb || []).sort((a, b) => a.date.localeCompare(b.date) || C.shiftOrd(a.shift) - C.shiftOrd(b.shift)), taught = GV.taught(c);
+  P.innerHTML = `<div class="card"><div class="nbbar"><button class="btn pri sm" id="k_gen">${ico('wand')}Sinh lịch tự động</button><button class="btn sm" id="k_paste">${ico('clip')}Dán từ TKB</button><button class="btn sm" id="k_add">${ico('plus')}Thêm buổi</button><button class="btn sm" id="k_rn">Đánh lại tiết</button>
+    <span class="sp"></span><span class="small ${taught === +c.periods ? '' : 'warn'}"><b>${taught}</b>/${c.periods} tiết${taught === +c.periods ? ' ✓' : taught < +c.periods ? ` – còn thiếu ${c.periods - taught}` : ` – vượt ${taught - c.periods}`}</span></div>
+    <label class="f" style="max-width:260px">Ngày ký TKB<input type="date" id="k_date" value="${esc(c.tkbDate || '')}"></label>
+    ${rows.length ? `<div class="tblwrap"><table class="t gvtkb"><thead><tr><th>#</th><th>Ngày</th><th>Thứ</th><th>Buổi</th><th>Từ tiết</th><th>Đến tiết</th><th>Phòng</th><th>Tình trạng</th><th>Ghi chú</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr data-i="${i}" class="${r.st === 'nghi' ? 'muted' : ''}"><td>${i + 1}</td><td><input type="date" data-f="date" value="${r.date}"></td><td>${GV_TH[new Date(r.date + 'T00:00').getDay()] === 'CN' ? 'CN' : 'T' + GV_TH[new Date(r.date + 'T00:00').getDay()]}</td>
+      <td><select data-f="shift">${Object.entries(C.SHIFTS).map(([k, l]) => `<option value="${k}" ${r.shift === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td><td><input type="number" data-f="from" value="${r.from}" style="width:64px"></td><td><input type="number" data-f="to" value="${r.to}" style="width:64px"></td>
+      <td><input data-f="room" value="${esc(r.room || '')}" placeholder="${esc(c.room || '')}" style="width:90px"></td><td><select data-f="st"><option value="">Dạy</option><option value="nghi" ${r.st === 'nghi' ? 'selected' : ''}>Nghỉ / hoãn</option></select></td><td><input data-f="note" value="${esc(r.note || '')}" style="width:120px"></td><td><button class="btn sm ghost" data-del="${i}">${ico('trash')}</button></td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">Chưa có buổi dạy. Dùng <b>Sinh lịch tự động</b>, <b>Dán từ TKB</b> (copy bảng TKB của phòng đào tạo) hoặc <b>Thêm buổi</b>.</div>'}
+    ${docBar('tkb')}</div>`;
+  $('#k_date', P).onchange = e => { c.tkbDate = e.target.value; changed(); };
+  $$('tr[data-i] [data-f]', P).forEach(inp => inp.onchange = () => { const r = rows[+inp.closest('tr').dataset.i], f = inp.dataset.f; r[f] = inp.type === 'number' ? +inp.value : inp.value; if (!r.st) delete r.st; changed(); render(); });
+  $$('[data-del]', P).forEach(b => b.onclick = () => { rows.splice(+b.dataset.del, 1); changed(); render(); });
+  $('#k_add', P).onclick = () => { const last = rows[rows.length - 1]; const n = last ? +last.to + 1 : 1; rows.push({ id: C.uid(), date: last ? C.addDays(last.date, 7) : TODAY(), shift: last ? last.shift : 'S', from: n, to: Math.min(+c.periods || n + 3, n + 3) }); changed(); render(); };
+  $('#k_rn', P).onclick = () => { let n = 1; rows.forEach(r => { const len = Math.max(1, (+r.to || 0) - (+r.from || 0) + 1); r.from = n; r.to = n + len - 1; if (r.st !== 'nghi') n += len; }); changed(); render(); toast('Đã đánh lại tiết liên tục'); };
+  $('#k_gen', P).onclick = () => modal({ title: 'Sinh lịch tự động', body: `<div class="gvgrid"><label class="f">Ngày bắt đầu<input type="date" id="g_s" value="${TODAY()}"></label><label class="f">Buổi<select id="g_b">${Object.entries(C.GEN_NAMES || { S: 'Sáng', C: 'Chiều', SC: 'Cả ngày' }).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label><label class="f">Tiết / buổi<input type="number" id="g_n" value="4"></label></div>
+      <div style="margin:8px 0">Học các thứ: ${[1, 2, 3, 4, 5, 6, 0].map(d => `<label style="margin-right:10px"><input type="checkbox" class="g_w" value="${d}" style="width:auto"> ${d ? 'T' + (d + 1) : 'CN'}</label>`).join('')}</div><div class="small t2">Sinh đủ ${c.periods} tiết, tiết nối tiếp; ghi đè lịch hiện có.</div>`,
+    foot: '<button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>Sinh lịch</button>',
+    onMount: (el, close) => { $('[data-x2]', el).onclick = close; $('[data-ok]', el).onclick = () => { const wd = $$('.g_w:checked', el).map(x => +x.value); if (!wd.length) return toast('Chọn ít nhất 1 thứ'); const n = +$('#g_n', el).value || 4;
+      const r = C.generateSchedule({ start: $('#g_s', el).value, weekdays: wd, shift: $('#g_b', el).value, perSession: n, perSessionC: n, perSessionT: n, startPeriod: 1, total: +c.periods, skip: [] });
+      c.tkb = r.map(x => ({ id: C.uid(), date: x.date, shift: x.shift, from: x.pFrom, to: x.pTo })); changed(); close(); render(); toast(`Đã sinh ${c.tkb.length} buổi`); }; } });
+  $('#k_paste', P).onclick = () => modal({ title: 'Dán từ thời khóa biểu', wide: true, body: `<div class="small t2" style="margin-bottom:6px">Copy các dòng TKB (Excel/Word/PDF) rồi dán vào đây. Mỗi dòng cần có <b>ngày</b> (dd/mm/yyyy), <b>buổi</b> (Sáng/Chiều/Tối) và <b>tiết</b> dạng (1-4). Chỉ lấy các dòng có tên môn “${esc(c.subject)}” nếu tích ô lọc.</div>
+      <textarea id="k_txt" rows="10" style="width:100%;font-family:monospace" placeholder="07/11/2026  7  Sáng  ${esc(c.subject)}(1-4)  CN. ...  ST"></textarea><label class="small"><input type="checkbox" id="k_only" checked style="width:auto"> Chỉ lấy dòng có tên môn này</label><div id="k_pv" class="small" style="margin-top:6px"></div>`,
+    foot: '<button class="btn" data-x2>Huỷ</button><button class="btn pri" data-ok>Nhập vào TKB</button>',
+    onMount: (el, close) => { const parse = () => { const sub = C.fold(c.subject || ''), only = $('#k_only', el).checked, out = [], bad = [];
+        $('#k_txt', el).value.split(/\r?\n/).forEach((ln, i) => { if (!ln.trim()) return; const f = C.fold(ln); if (only && sub && !f.includes(sub)) return; const d = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(ln), p = /\((\d+)\s*[-–]\s*(\d+)\)|tiet\s*(\d+)\s*[-–]\s*(\d+)/.exec(f), sh = /\bsang\b/.test(f) ? 'S' : /\bchieu\b/.test(f) ? 'C' : /\btoi\b/.test(f) ? 'T' : null;
+          if (!d || !p || !sh) { bad.push(i + 1); return; } out.push({ id: C.uid(), date: `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}`, shift: sh, from: +(p[1] || p[3]), to: +(p[2] || p[4]), ...(/ket thuc/.test(f) ? { note: 'Kết thúc' } : {}) }); });
+        $('#k_pv', el).innerHTML = `Nhận <b>${out.length}</b> buổi · ${out.reduce((a, r) => a + r.to - r.from + 1, 0)} tiết${bad.length ? ` · <span style="color:var(--warn)">bỏ qua dòng ${bad.slice(0, 10).join(', ')} (thiếu ngày/buổi/tiết)</span>` : ''}`; return out; };
+      $('#k_txt', el).oninput = parse; $('#k_only', el).onchange = parse; $('[data-x2]', el).onclick = close;
+      $('[data-ok]', el).onclick = () => { const out = parse(); if (!out.length) return toast('Không nhận được dòng nào'); c.tkb = out; changed(); close(); render(); toast(`Đã nhập ${out.length} buổi`); }; } });
+  bindDoc();
+}
+/* ---------- NGHIỆM THU ---------- */
+function gvNtPane(P, c, docBar, bindDoc) {
+  const n = GV_NT.init(c), done = GV.periods(c), tot = +c.periods || 0, lt = +c.lt || 0;
+  const gLt = (c.tkb || []).length ? Math.round(done * (tot ? lt / tot : 1)) : lt;
+  const tg = (s, k, a, b) => `<div class="seg sm gvtg"><button data-b="${s}|${k}|1" class="${n[s][k] ? 'on' : ''}">${a}</button><button data-b="${s}|${k}|0" class="${!n[s][k] ? 'on bad' : ''}">${b}</button></div>`;
+  const nm = (s, k) => `<input type="number" min="0" data-n="${s}|${k}" value="${s === 'req' ? n.req[k] : n[s][k]}" style="width:56px">`;
+  const row = (l, req, gv, kt) => `<tr><td>${l}</td><td>${req}</td><td>${gv}</td><td>${kt}</td></tr>`;
+  P.innerHTML = `<div class="card"><div class="nbbar"><span class="small t2">Cột <b>GV ghi nhận</b> và <b>Kết quả kiểm tra</b> mặc định "Đủ/Đúng" – chỉ sửa mục thiếu.</span><span class="sp"></span><button class="btn sm" id="n_cp">Chép GV ghi nhận → Kết quả kiểm tra</button></div>
+  <div class="tblwrap"><table class="t gvnt"><thead><tr><th>Công việc</th><th>Yêu cầu</th><th>GV ghi nhận</th><th>Kết quả kiểm tra (PĐT/Khoa/BM)</th></tr></thead><tbody>
+  ${row('<b>1. Khối lượng giảng dạy</b>', `${tot} tiết (${lt} LT · ${tot - lt} TH)`, `${done} tiết (${gLt} LT · ${done - gLt} TH)`, `LT <input type="number" data-k="ktLt" value="${n.ktLt ?? gLt}" style="width:60px"> TH <input type="number" data-k="ktTh" value="${n.ktTh ?? done - gLt}" style="width:60px">`)}
+  ${GV_NT.ga.map(([k, a, b], i) => row(i ? '' : '<b>2. Soạn giáo án</b>', i ? '' : 'Đủ GA theo mẫu; nộp GA chậm nhất 3 ngày sau khi kết thúc HP', tg('gv', k, a, b), tg('kt', k, a, b))).join('')}
+  ${row('<b>3. Sổ tay GV</b> – 3.1 Điểm danh', 'Điểm danh từng buổi', tg('gv', 'st_dd', 'Đủ', 'Thiếu'), tg('kt', 'st_dd', 'Đủ', 'Thiếu'))}
+  ${GV_NT.cols.map(([k, l]) => row('3.2 ' + l.replace('+ ', ''), nm('req', k) + ' cột', nm('gv', 'st_' + k) + ' cột', nm('kt', 'st_' + k) + ' cột')).join('')}
+  ${row('3.3 Bảng tóm tắt nội dung HP', 'Ghi đúng, đầy đủ', tg('gv', 'st_tt', 'Đủ', 'Thiếu'), tg('kt', 'st_tt', 'Đủ', 'Thiếu'))}
+  ${GV_NT.cols.map(([k, l]) => row('<b>4. Sổ lên lớp</b> – ' + l.replace('+ ', ''), n.req[k] + ' cột', nm('gv', 'sl_' + k) + ' cột', nm('kt', 'sl_' + k) + ' cột')).join('')}
+  ${row('4.2 Bảng tóm tắt nội dung HP', 'Ghi đúng, đầy đủ', tg('gv', 'sl_tt', 'Đủ', 'Thiếu'), tg('kt', 'sl_tt', 'Đủ', 'Thiếu'))}
+  ${row('<b>5. Nộp đề thi kết thúc HP</b> – số đề / đáp án', nm('req', 'de') + ' đề · ' + nm('req', 'da') + ' đáp án', nm('gv', 'de') + ' đề · ' + nm('gv', 'da') + ' đáp án', nm('kt', 'de') + ' đề · ' + nm('kt', 'da') + ' đáp án')}
+  ${row('Thời gian nộp đề, đáp án', `Hạn <input type="date" data-k="deDue" value="${esc(n.deDue || '')}">`, `Nộp <input type="date" data-k="deDate" value="${esc(n.deDate || '')}">`, tg('kt', 'de_han', 'Đúng hạn', 'Trễ'))}
+  ${GV_NT.qd.map(([k, l, a, b], i) => row(i ? '' : '<b>6. Quy định khác</b>', l.replace('- ', ''), tg('gv', k, a, b), tg('kt', k, a, b))).join('')}
+  </tbody></table></div>
+  <div class="card" style="margin-top:10px;background:var(--surface-2)"><b>Kết luận của Phòng Đào tạo – nghiệm thu lần 1</b>
+   <div class="seg" style="margin:8px 0"><button data-kl="dat" class="${n.kl === 'dat' ? 'on' : ''}">✓ Đạt – đề nghị thanh toán</button><button data-kl="chua" class="${n.kl === 'chua' ? 'on' : ''}">Chưa đạt – bổ sung, nghiệm thu lần 2</button><button data-kl="" class="${!n.kl ? 'on' : ''}">Chưa kết luận</button></div>
+   ${n.kl === 'chua' ? `<div class="small">Công việc cần bổ sung: ${[1, 2, 3, 4, 5, 6].map(i => `<label style="margin-right:8px"><input type="checkbox" data-bs="${i}" ${n.bs.includes(i) ? 'checked' : ''} style="width:auto"> ${i}</label>`).join('')}</div>
+   <label class="f" style="margin-top:6px">Nghiệm thu lần 2 – nội dung đã bổ sung<input data-k="lan2" value="${esc(n.lan2 || '')}"></label><div class="gvgrid"><label class="f">Tổng tiết đề nghị thanh toán<input type="number" data-k="lan2Tiet" value="${esc(n.lan2Tiet || '')}"></label><label class="f">LT<input type="number" data-k="lan2Lt" value="${esc(n.lan2Lt || '')}"></label><label class="f">TH<input type="number" data-k="lan2Th" value="${esc(n.lan2Th || '')}"></label></div>
+   <div class="seg sm" style="margin-top:6px"><button data-kl="dat">✓ Lần 2 đạt</button></div>` : ''}</div>
+  ${docBar('nt')}</div>`;
+  $$('[data-b]', P).forEach(b => b.onclick = () => { const [s, k, v] = b.dataset.b.split('|'); n[s][k] = v === '1'; changed(); render(); });
+  $$('[data-n]', P).forEach(i => i.onchange = () => { const [s, k] = i.dataset.n.split('|'); (s === 'req' ? n.req : n[s])[k] = +i.value || 0; changed(); });
+  $$('[data-k]', P).forEach(i => i.onchange = () => { const k = i.dataset.k; n[k] = i.type === 'number' ? (i.value === '' ? null : +i.value) : i.value; if (n[k] == null || n[k] === '') delete n[k]; changed(); });
+  $$('[data-kl]', P).forEach(b => b.onclick = () => { n.kl = b.dataset.kl; changed(); render(); });
+  $$('[data-bs]', P).forEach(b => b.onchange = () => { const i = +b.dataset.bs; n.bs = b.checked ? [...new Set([...n.bs, i])].sort() : n.bs.filter(x => x !== i); changed(); });
+  $('#n_cp', P).onclick = () => { n.kt = JSON.parse(JSON.stringify({ ...n.gv, de_han: n.kt.de_han })); changed(); render(); toast('Đã chép sang cột kết quả kiểm tra'); };
+  bindDoc();
+}
+/* ---------- tệp đính kèm (bản scan HĐ/TKB đã ký…) ---------- */
+function gvFilesHTML(c, k) { const L = (c.files || []).filter(f => f.kind === k); return `<span class="sp"></span>${L.map((f, i) => `<span class="tag mute"><a href="#" data-fo="${f.blob}">${esc(f.name)}</a> <a href="#" data-fx="${f.blob}|${k}" style="color:var(--crit)">✕</a></span>`).join('')}<label class="btn sm">${ico('clip')}Đính kèm bản đã ký/scan<input type="file" data-fu="${k}" accept="image/*,application/pdf" hidden></label>`; }
+function gvFilesBind(P, c) {
+  $$('[data-fu]', P).forEach(i => i.onchange = async () => { const f = i.files[0]; if (!f) return; if (f.size > 15e6) return toast('Tệp quá lớn (tối đa 15 MB)'); const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }); const id = await putBlob(url); (c.files = c.files || []).push({ kind: i.dataset.fu, name: f.name, blob: id, at: TODAY() }); changed(); render(); toast('Đã đính kèm ' + f.name); });
+  $$('[data-fo]', P).forEach(a => a.onclick = e => { e.preventDefault(); const d = BLOB[a.dataset.fo]; if (!d) return toast('Tệp chưa tải về máy này (chờ đồng bộ)'); if (/^data:image/.test(d)) return lightbox([{ src: d, title: a.textContent }]); fetch(d).then(r => r.blob()).then(b => window.open(URL.createObjectURL(b), '_blank')); });
+  $$('[data-fx]', P).forEach(a => a.onclick = e => { e.preventDefault(); const [id, k] = a.dataset.fx.split('|'); confirmBox('Gỡ tệp đính kèm này?', () => { c.files = (c.files || []).filter(f => !(f.blob === id && f.kind === k)); changed(); render(); }); });
+}
+/* ---------- thiết lập ---------- */
+function gvSettingsView(body) {
+  const g = GV.cfg();
+  const F = (k, l, ty = 'text') => `<label class="f">${l}<input data-g="${k}" type="${ty}" value="${esc(g[k] == null ? '' : g[k])}"></label>`;
+  body.innerHTML = `<div class="card"><h3 style="margin:0 0 8px">Đơn giá & thuế</h3><div class="gvgrid">${F('rateChung', 'Môn chung / cơ sở ngành (đ/tiết)', 'number')}${F('rateChuyen', 'Môn chuyên ngành (đ/tiết)', 'number')}${F('taxRate', 'Thuế TNCN khấu trừ (%)', 'number')}${F('taxMin', 'Chỉ khấu trừ khi mỗi lần chi từ (đ)', 'number')}</div>
+    <div class="small t2" style="margin-top:6px">Đơn giá thỏa thuận riêng nhập trong từng hồ sơ lớp. Ngưỡng khấu trừ thuế: theo Nghị định 253/2026/NĐ-CP, thu nhập vãng lai khấu trừ 10% khi mỗi lần chi từ <b>5.000.000đ</b> (trước đây 2.000.000đ). Nếu phòng tài vụ vẫn khấu trừ mọi khoản, nhập <b>0</b>. GV có cam kết 08/CK-TNCN thì tích trong hồ sơ lớp.</div></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">Bên A (hợp đồng) · giấy đề nghị</h3><div class="gvgrid">${F('truongA', 'Tên đơn vị (Bên A)')}${F('daiDien', 'Đại diện (Bà/Ông …)')}${F('chucVuA', 'Chức vụ')}${F('hocViA', 'Người ký (in dưới chữ ký)')}${F('dtA', 'Điện thoại')}${F('dcA', 'Địa chỉ')}${F('soFmt', 'Mẫu số hợp đồng ({n} = số)')}${F('coso', 'Cơ sở giảng dạy mặc định')}${F('khoa', 'Đơn vị/Khoa mặc định')}</div>${F('kinhGui', 'Kính gửi (giấy đề nghị thanh toán)')}</div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">Người ký thời khóa biểu</h3><div class="gvgrid">${g.tkbSign.map((s, i) => `<div><label class="f">Dòng 1<input data-ts="${i}|0" value="${esc(s[0])}"></label><label class="f">Dòng 2<input data-ts="${i}|1" value="${esc(s[1])}"></label><label class="f">Họ tên<input data-ts="${i}|2" value="${esc(s[2])}"></label></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">Nội dung hợp đồng</h3><div class="small t2">Mỗi dòng là một đoạn. <code>**đậm**</code>, <code>*nghiêng*</code>; dòng bắt đầu bằng <code>#</code> thụt lề; dấu Tab tạo cột (Chức vụ, Quốc tịch). Biến: {ten} {danhxung} {ngaysinh} {trinhdo} {cccd} {mst} {dt} {diachi} {noicongtac} {quoctich} {nganh} {mon} {lop} {sotiet} {dieu4} {ngay_chu} {truongA} {daiDien} {chucVuA} {dtA} {dcA}.</div>
+    <textarea id="g_ct" rows="16" style="width:100%;font-family:inherit;margin-top:6px">${esc(g.contract)}</textarea><div class="nbbar"><button class="btn sm" id="g_ctr">Khôi phục mẫu gốc</button></div></div>`;
+  $$('[data-g]', body).forEach(i => i.onchange = () => { g[i.dataset.g] = i.type === 'number' ? +i.value : i.value; changed(); toast('Đã lưu'); });
+  $$('[data-ts]', body).forEach(i => i.onchange = () => { const [a, b] = i.dataset.ts.split('|').map(Number); g.tkbSign[a][b] = i.value; changed(); });
+  $('#g_ct', body).onchange = e => { g.contract = e.target.value; changed(); toast('Đã lưu nội dung hợp đồng'); };
+  $('#g_ctr', body).onclick = () => confirmBox('Khôi phục nội dung hợp đồng mẫu gốc?', () => { g.contract = GV.DEF.contract; changed(); render(); });
+}
+async function gvExcel() {
+  const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Thinh giang'); const L = GV.L();
+  ws.addRow(['TỔNG HỢP THANH TOÁN GIẢNG VIÊN THỈNH GIẢNG']).font = { bold: true, size: 13 }; ws.addRow([]);
+  const h = ws.addRow(['STT', 'Giảng viên', 'Số HĐ', 'Ngày HĐ', 'Môn học', 'Lớp', 'Từ ngày', 'Đến ngày', 'Số tiết HĐ', 'Số tiết dạy', 'Đơn giá', 'Hệ số', 'Thành tiền', 'Thuế TNCN', 'Thực nhận', 'Nghiệm thu', 'Đã thanh toán', 'Số TK', 'Ngân hàng']); h.font = { bold: true };
+  L.forEach((c, i) => { const t = GV.teacher(c.teacherId) || {}, m = GV.money(c), rg = GV.range(c); ws.addRow([i + 1, t.name, c.hdNo, c.hdDate ? C.dmy(c.hdDate) : '', c.subject, c.classCode, rg.from ? C.dmy(rg.from) : '', rg.to ? C.dmy(rg.to) : '', +c.periods || 0, m.n, m.rate, +c.coef || 1, m.amt, m.tax, m.net, (c.nt || {}).kl === 'dat' ? 'Đạt' : (c.nt || {}).kl === 'chua' ? 'Chưa đạt' : '', c.paid ? C.dmy(c.paid) : '', t.bankAcc || '', t.bank || '']); });
+  const tot = ws.addRow(['', 'TỔNG CỘNG', '', '', '', '', '', '', null, null, null, null, { formula: `SUM(M4:M${3 + L.length})` }, { formula: `SUM(N4:N${3 + L.length})` }, { formula: `SUM(O4:O${3 + L.length})` }]); tot.font = { bold: true };
+  ws.columns.forEach((col, i) => { col.width = [5, 24, 7, 11, 26, 13, 11, 11, 9, 9, 10, 7, 13, 11, 13, 10, 12, 16, 16][i]; if ([10, 12, 13, 14].includes(i)) col.numFmt = '#,##0'; });
+  const buf = await wb.xlsx.writeBuffer(); await shareOrDownload('TongHop_ThinhGiang.xlsx', new Blob([buf]), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+/* đăng ký màn hình vào render */
+const _renderGV0 = render;
+render = function () { if (UI.view === 'gvtg') { const ct = $('#ct'); if (!ct) return; vGVTG(ct); try { respTables(ct); } catch (e) { } try { auditBadgeSync(); } catch (e) { } return; } return _renderGV0.apply(this, arguments); };
+(() => { const st = document.createElement('style'); st.textContent = `.gvlist{display:grid;gap:10px}.gvcard{cursor:pointer;padding:12px 14px}.gvcard:hover{border-color:var(--brand-2)}.gvc-top{display:flex;justify-content:space-between;gap:10px}
+.gvsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.gvsteps span:not(.small){font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.gvsteps span.ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.gvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px}.gvpay{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gvpay>div{background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.gvnt td{vertical-align:middle}.gvtg button.bad.on{background:var(--crit);border-color:var(--crit);color:#fff}.gvtkb input,.gvtkb select{padding:4px 6px;min-height:30px}.gvtkb tr.muted td{opacity:.55}.small.warn{color:var(--warn)}
+.gvdoc p{orphans:1;widows:1}.expv-in .gvdoc{padding:15mm 15mm 15mm 22mm}`; document.head.appendChild(st); })();
+
 
 const evOn = (d, sh) => (S.events || []).filter(e => e.status !== 'cancel' && d >= e.date && d <= (e.dateTo || e.date) && (sh ? C.eventSlots(e, d).includes(sh) : C.eventSlots(e, d).length));
 function evChip(e) { return `<div class="evchip ${C.eventPeriods(e) ? '' : 'nc'} ${e.status === 'plan' ? 'plan' : ''}" data-evt="${e.id}" title="${esc(C.EVENT_KINDS[e.kind] || '')}"><span class="tg">${ico('cal').replace('<svg', '<svg width="11" height="11"')} ${esc((C.EVENT_KINDS[e.kind] || 'Sự kiện').split(' /')[0])}${C.eventPeriods(e) ? ` · ${C.eventPeriods(e)} tiết` : ' · không tính giờ'}</span><b>${esc(e.title)}</b><span class="small t2">${esc(C.eventTime(e))}${e.location ? ' · ' + esc(e.location) : ''}</span></div>`; }
